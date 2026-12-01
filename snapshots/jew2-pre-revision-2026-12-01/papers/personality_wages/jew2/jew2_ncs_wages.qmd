@@ -1,0 +1,661 @@
+---
+title: "Where do the returns to non-cognitive skills arise?"
+subtitle: "Education, jobs and direct returns in 19 high-income countries"
+# Journal of Education and Work (Taylor & Francis). Version WITH author details.
+# Limits: unstructured abstract of 200 words, 3-5 keywords, 8,000 words including tables, captions and references.
+# Started 30 November 2026 from econedu_ncs_wages_author.qmd; see ../reframing_2026-11-30.md.
+author:
+  - name: Garen Avanesian
+    affiliations:
+      - ref: sfedu
+    orcid: 0000-0002-0328-637X
+    email: avanesian@sfedu.ru
+affiliations:
+  - id: sfedu
+    name: Southern Federal University
+    department: Department of Human Resources Management
+    city: Rostov-on-Don
+    country: Russia
+abstract: |
+  Personality predicts pay, but where the returns arise is less clear. This study estimates the wage returns to the Big Five non-cognitive skills, shows where they arise, and identifies which part of education carries them. It uses PIAAC Cycle 2 data on 22,490 employees in 12 high-income countries, and on 39,559 employees in 19 countries with earnings deciles. Education, cognitive skills and job characteristics are treated as mediators, not controls. A mediation model splits each return into effects through education and jobs and a direct effect. Within education, it separates the level attained, the field of study and cognitive skills. A 1-standard-deviation higher score is associated with 3.9% higher wages for emotional stability, 2.9% for extraversion, 2.1% for conscientiousness and 2.0% for open-mindedness, and 0.7% lower for agreeableness. Education carries about two-thirds of the open-mindedness return but only 9% of the conscientiousness return. Open-minded workers gain through the level of education and cognitive skills and lose through the field of study. Conscientious workers reach higher levels of education but score lower on literacy, so their return runs through qualifications and not tested skills. Extraversion and emotional stability are rewarded mostly among workers with the same education and jobs.
+keywords:
+  - non-cognitive skills
+  - personality
+  - wages
+  - education
+  - PIAAC
+csl: harvard.csl
+bibliography:
+  - references.bib
+  - packages.bib
+link-citations: true
+format:
+  docx:
+    reference-doc: reference.docx
+    number-sections: true
+    tbl-cap-location: top
+  pdf:
+    documentclass: article
+    papersize: a4
+    fontsize: 12pt
+    geometry: margin=1in
+    pdf-engine: xelatex
+    # TeX Gyre loaded by file name: fontconfig does not always index the TeX Live fonts.
+    mainfont: texgyretermes
+    mainfontoptions: [Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+    sansfont: texgyreheros
+    sansfontoptions: [Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+    colorlinks: true
+    number-sections: true
+    include-in-header: preamble_econedu.tex
+    fig-pos: "htbp"
+    tbl-cap-location: top
+execute:
+  echo: false
+  warning: false
+  message: false
+params:
+  n_sim_median: 20000
+---
+
+```{r}
+#| label: setup
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+library(ggplot2)
+library(knitr)
+here::i_am("papers/personality_wages/jew2/jew2_ncs_wages.qmd")
+root <- here::here()
+source(file.path(root, "R", "piaac_prepare.R"))
+source(file.path(root, "R", "piaac_estimators.R"))
+paper <- file.path(root, "papers", "personality_wages")
+source(file.path(paper, "R", "article_estimators.R"))
+source(file.path(paper, "R", "country_summaries.R"))
+source(file.path(paper, "R", "figures.R"))
+summary_rows <- "Mean"   # this version reports the mean of countries only
+# Mediation vocabulary in the figures: the remainder is the direct effect.
+# 7 blocks: the level of education and the field of study are separate components.
+part_label <- c(education = "Education level", field = "Field of study", cognitive = "Cognitive skills",
+                experience = "Experience and tenure", job_sorting = "Occupation and sector",
+                industry = "Industry", tasks = "Tasks", direct = "Direct effect")
+pal$parts <- c("Education level" = "#2a78d6", "Field of study" = "#0f2d5c", "Cognitive skills" = "#1baf7a",
+               "Experience and tenure" = "#7cc4e8", "Occupation and sector" = "#eda100",
+               "Industry" = "#b5651d", "Tasks" = "#e87ba4", "Direct effect" = "#4a3aa7")
+source(file.path(paper, "R", "latex_tables.R"))
+fig_dir <- file.path(paper, "output", "figures_jew2")
+latex <- knitr::is_latex_output()
+knitr::opts_chunk$set(out.width = "100%")
+options(piaac.stars = "ilr")
+knitr::write_bib(c("base", "haven", "ggplot2", "patchwork", "knitr", "AER", "mediation"), file = "packages.bib")
+
+# Every number in this file is read from papers/personality_wages/results/,
+# written by `make paper` (personality_wages_paper.qmd) and
+# `make article-estimates` (R/run_article.R). Nothing is typed in.
+R <- function(f) readRDS(file.path(paper, "results", paste0(f, ".rds")))
+res <- list(
+  seq = R("art_sequence"), ch = R("art_channels"), rho = R("art_rho"), yard = R("art_yardstick"),
+  rv0 = R("rv_M0"), rv1 = R("rv_full"), sc = R("art_skills_compl"), pc = R("art_pc_variants"),
+  A = R("art_mp_A"), B = R("art_mp_B"), C = R("art_mp_C"), A0 = R("art_mp_nojob_A"), B0 = R("art_mp_nojob_B"),
+  own = R("art_alloc_own"), job = R("art_alloc_job"), cell = R("art_alloc_cell"), tenure = R("art_alloc_tenure"),
+  gch = R("art_g_channels"), gseq = R("art_g_sequence"), galloc = R("art_g_alloc"),
+  gap = R("art_gap"), gapt = R("art_gap_traits"),
+  sup = R("art_channels_sup"), occ2 = R("art_channels_occ2"), broadA = R("art_channels_broadA"),
+  m1 = R("m1"))
+# Extended sample: earnings decile in nineteen countries (papers/personality_wages/results_decile/,
+# written by run_article.R with PIAAC_VARIANT=decile). Coefficients on the decile (1-10) are
+# divided by ten, so that 100 x estimate is in percentile points of the national earnings
+# distribution. Allocation results have tasks as the outcome and are not rescaled.
+RD <- function(f, rescale = TRUE) {
+  x <- readRDS(file.path(paper, "results_decile", paste0("art_", f, ".rds")))
+  if (rescale) lapply(x, function(d) { d$estimate <- d$estimate / 10; d$se <- d$se / 10; d }) else x
+}
+res <- c(res, list(
+  d_seq = RD("sequence"), d_ch = RD("channels"), d_sc = RD("skills_compl"), d_pc = RD("pc_variants"),
+  d_A = RD("mp_A"), d_B = RD("mp_B"), d_C = RD("mp_C"), d_A0 = RD("mp_nojob_A"), d_B0 = RD("mp_nojob_B"),
+  d_own = RD("alloc_own", FALSE), d_cell = RD("alloc_cell", FALSE), d_tenure = RD("alloc_tenure", FALSE),
+  d_gch = RD("g_channels"), d_gseq = RD("g_sequence"), d_galloc = RD("g_alloc", FALSE),
+  d_gap = RD("gap"), d_gapt = RD("gap_traits")))
+val <- R("art_validation")
+# Channel estimates from mediation::mediate() (R/run_mediation.R): same terms as
+# art_channels.rds, mean of the 10 plausible values, quasi-Bayesian intervals.
+# 7-block run with the level of education and the field of study as separate blocks (R/run_mediation_field.R).
+# The 6-block run of the earlier version (results_mediation/) is kept as res$ch6 for comparison.
+med_dir <- file.path(paper, "results_mediation_field"); med_ddir <- file.path(paper, "results_mediation_field_decile")
+res$ch6 <- readRDS(file.path(paper, "results_mediation", "art_channels.rds"))
+# Education in total and jobs in total (R/run_mediation_groups.R); decile results divided by 10.
+res$gr <- readRDS(file.path(paper, "results_mediation_field", "art_groups.rds"))
+res$d_gr <- lapply(readRDS(file.path(paper, "results_mediation_field_decile", "art_groups.rds")),
+                   function(d) { d$estimate <- d$estimate / 10; d$se <- d$se / 10; d })
+use_mediate <- file.exists(file.path(med_dir, "art_channels.rds"))
+if (use_mediate) {
+  res$ch <- readRDS(file.path(med_dir, "art_channels.rds"))
+  if (file.exists(file.path(med_ddir, "art_channels.rds")))
+    res$d_ch <- lapply(readRDS(file.path(med_ddir, "art_channels.rds")),
+                       function(d) { d$estimate <- d$estimate / 10; d$se <- d$se / 10; d })
+  med_info <- readRDS(file.path(med_dir, "run_info.rds"))
+  # Every mediation quantity in the text comes from the mediate() run: the total effects also
+  # replace the baseline coefficients (M0) and the direct effects the full-model coefficients (M4).
+  med_into_seq <- function(seq_res, ch_res) {
+    for (cc in intersect(names(seq_res), names(ch_res))) for (tr in trait_names) {
+      for (pair in list(c("M0", "total"), c("M4", "direct"))) {
+        i <- seq_res[[cc]]$term == paste0(tr, "|", pair[1]); j <- ch_res[[cc]]$term == paste0("mean|", tr, "|", pair[2])
+        seq_res[[cc]]$estimate[i] <- ch_res[[cc]]$estimate[j]; seq_res[[cc]]$se[i] <- ch_res[[cc]]$se[j]
+      }
+    }
+    seq_res
+  }
+  res$seq <- med_into_seq(res$seq, res$ch)
+  if (file.exists(file.path(med_ddir, "art_channels.rds"))) res$d_seq <- med_into_seq(res$d_seq, res$d_ch)
+  for (v in c("sup", "occ2", "broadA")) {   # robustness variants of the occupation and employer block
+    f <- file.path(med_dir, paste0("art_channels_", v, ".rds")); if (file.exists(f)) res[[v]] <- readRDS(f)
+  }
+  # Sensitivity to unobserved confounding of the mediators, from medsens(): rho* by country and
+  # the ACME under each assumed error correlation rho.
+  res$rho  <- readRDS(file.path(med_dir, "art_rho.rds"))
+  res$sens <- readRDS(file.path(med_dir, "med_sens_grid.rds"))
+  res$ind  <- R("art_industry_split")   # industry ACME split by industry (design-based intervals)
+  lp <- "%"
+}
+flow <- utils::read.csv(file.path(paper, "results", "sample_flow.csv"))
+# Indirect effect through industry by sector, without the education industry and by country
+# (replicate weights and plausible values). Decile results are in percentile points / 100.
+dec10 <- function(x, pattern) lapply(x, function(d) { i <- grepl(pattern, d$term); d$estimate[i] <- d$estimate[i] / 10; d$se[i] <- d$se[i] / 10; d })
+res <- c(res, list(
+  e_all = R("art_effects_all"), e_noedu = R("art_effects_no_education"), e_sec = R("art_effects_sector"),
+  e_occ = R("art_effects_occ"), e_occ2 = R("art_effects_occ2"), e_noteach = R("art_effects_occ2_noteach"),
+  d_e_all = RD("effects_all"), d_e_noedu = RD("effects_no_education"), d_e_sec = RD("effects_sector"),
+  d_e_occ = RD("effects_occ"), d_e_occ2 = RD("effects_occ2"), d_e_noteach = RD("effects_occ2_noteach"),
+  d_ind = dec10(RD("industry_split", FALSE), "contrib$|^premium")))
+if (is.null(res$ind)) res$ind <- R("art_industry_split")
+gsize <- utils::read.csv(file.path(paper, "results", "group_sizes.csv"))
+gsize_d <- utils::read.csv(file.path(paper, "results_decile", "group_sizes.csv"))
+hom_edu <- utils::read.csv(file.path(paper, "results", "homogeneity_education.csv"))
+hom_edu_d <- utils::read.csv(file.path(paper, "results_decile", "homogeneity_education.csv"))
+hom_counts <- function(f) { h <- utils::read.csv(f)
+  list(premium = h$rejected[h$quantity == "premium"], industries = seq_len(h$tested[1]),
+       sorting = setNames(h$rejected[-1], sub("sorting[|]", "", h$quantity[-1]))) }
+hc <- hom_counts(file.path(paper, "results", "homogeneity_industries.csv"))
+hc_d <- hom_counts(file.path(paper, "results_decile", "homogeneity_industries.csv"))
+descr <- utils::read.csv(file.path(paper, "results", "descriptives.csv"))
+# Returns by education and literacy from generalized random forests (R/05_forest.R): country
+# estimates, summarized like every other result. d_fo12: deciles in the 12 countries of the
+# log-wage sample; d_fo7: the 7 countries that release deciles only.
+res$fo <- R("art_forest"); res$d_fo <- RD("forest")
+res$sq <- R("art_sequential"); res$d_sq <- RD("sequential")   # stepwise shares of education and literacy (R/03_estimate.R)
+res$d_fo12 <- res$d_fo[names(res$fo)]; res$d_fo7 <- res$d_fo[setdiff(names(res$d_fo), names(res$fo))]
+# Tertiary wage premium with and without the skills (R/03_estimate.R): share of the premium accounted for.
+edu_ret <- utils::read.csv(file.path(paper, "results", "education_return.csv"))
+edu_ret_d <- utils::read.csv(file.path(paper, "results_decile", "education_return.csv"))
+er_share <- function(version, measure = "tertiary", dec = FALSE) { x <- if (dec) edu_ret_d else edu_ret
+  -100 * x$share[x$measure == measure & x$version == version] }
+res$er <- R("art_education_return"); res$d_er <- RD("education_return")
+# RQ2: complementarity with cognitive skills (R/run_compl_cog.R, R/run_compl_cog_check.R). Decile results are
+# divided by 10, as above. Coefficient-stability bounds: R/run_oster.R.
+rq2_dir <- file.path(paper, "results_rq2check")
+dec_scale <- function(x) lapply(x, function(d) { d$estimate <- d$estimate / 10; d$se <- d$se / 10; d })
+res$cc  <- readRDS(file.path(rq2_dir, "compl_cog.rds"));       res$d_cc  <- dec_scale(readRDS(file.path(rq2_dir, "compl_cog_decile.rds")))
+res$ccx <- readRDS(file.path(rq2_dir, "compl_cog_check.rds")); res$d_ccx <- dec_scale(readRDS(file.path(rq2_dir, "compl_cog_check_decile.rds")))
+oster <- utils::read.csv(file.path(paper, "results_oster", "oster_summary.csv"))
+os <- function(tr, col, k = 1.3, spec = "total") oster[oster$spec == spec & oster$trait == tr & oster$rmax_mult == k, col]
+# Returns by level of education (R/run_rq2_level.R) and the validation of the rule for vocational upper secondary.
+res$lv <- readRDS(file.path(rq2_dir, "rq2_level.rds"))$res; res$d_lv <- dec_scale(readRDS(file.path(rq2_dir, "rq2_level_decile.rds"))$res)
+lv_sizes <- readRDS(file.path(rq2_dir, "rq2_level.rds"))$sizes
+# The same model with job characteristics held fixed (R/run_rq2_level_jobs.R).
+res$lj <- readRDS(file.path(rq2_dir, "rq2_level_jobs.rds"))$res; res$d_lj <- dec_scale(readRDS(file.path(rq2_dir, "rq2_level_jobs_decile.rds"))$res)
+lv_val <- utils::read.csv(file.path(rq2_dir, "level_validation.csv")); lv_val <- lv_val[lv_val$orientation_released, ]
+# Sorting into fields of study, from the full wage equation (R/run_field.R). Decile results: wage terms divided by 10.
+fld <- readRDS(file.path(paper, "results_field", "field.rds")); res$fld <- fld$res
+res$d_fld <- dec10(readRDS(file.path(paper, "results_field", "field_decile.rds"))$res, "direct|via_field|contrib|^pay")
+countries <- names(res$seq)
+K <- length(countries)
+A_countries <- names(res$A)
+countries_d <- names(res$d_seq)
+K_d <- length(countries_d)
+added_d <- setdiff(countries_d, countries)
+N_d <- sum(utils::read.csv(file.path(paper, "results_decile", "countries.csv"))$n)
+# Bridge between the outcomes: decomposition components in the twelve countries with both.
+bridge <- local({
+  a <- unlist(lapply(countries, function(cc) res$ch[[cc]]$estimate))
+  b <- unlist(lapply(countries, function(cc) res$d_ch[[cc]]$estimate[match(res$ch[[cc]]$term, res$d_ch[[cc]]$term)]))
+  c(r = cor(a, b), slope = sum(a * b) / sum(a^2)) })
+trait_names <- names(trait_label)
+
+# Summary rows (twelve countries, Mean, Median) for one term, memoised.
+.memo <- new.env()
+S <- function(r, term) {
+  key <- paste(r, term)
+  if (is.null(.memo[[key]])) .memo[[key]] <- country_and_summary(res[[r]], term)
+  .memo[[key]]
+}
+row_of <- function(r, term, stat = "Mean") { x <- S(r, term); x[x$country == stat, ] }
+# Numbers for display, with a true minus sign (U+2212).
+f <- function(x, d = 1) { x <- round(x, d); x[x == 0] <- 0
+  sub("^-", "−", formatC(x, format = "f", digits = d)) }
+# v(): estimate, x100 by default. Negative scale reverses the sign (e.g. to describe a gap that widens).
+v  <- function(r, term, stat = "Mean", d = 1, scale = 100) f(scale * row_of(r, term, stat)$estimate, d)
+# The text reports the significance level of an estimate, not its interval: p < 0.01, p < 0.05, p < 0.1,
+# otherwise the p-value itself (2 decimals).
+plev <- function(p) if (p < 0.01) "p < 0.01" else if (p < 0.05) "p < 0.05" else if (p < 0.10) "p < 0.1" else
+  paste0("p = ", formatC(p, format = "f", digits = 2))
+# vs(): "estimate (p < 0.05)"; inside = TRUE, for use within parentheses: "estimate, p < 0.05".
+# unit is pasted to the estimate (" points", " percentile points"); vsp() adds the % sign.
+vs <- function(r, term, stat = "Mean", d = 1, scale = 100, unit = "", inside = FALSE) {
+  x <- row_of(r, term, stat); e <- paste0(f(scale * x$estimate, d), unit)
+  if (inside) paste0(e, ", ", plev(x$p)) else paste0(e, " (", plev(x$p), ")")
+}
+vsp <- function(...) vs(..., unit = "%")
+# Table cells: estimate with stars over (SE); median over [95% interval].
+est_star <- function(x, d = 2, scale = 100) paste0(f(scale * x$estimate, d), sig(x$p))
+se_par   <- function(x, d = 2, scale = 100) paste0("(", f(scale * x$se, d), ")")
+ci_br    <- function(x, d = 2, scale = 100) {
+  b <- sort(scale * c(x$lo, x$hi)); paste0("[", f(b[1], d), ", ", f(b[2], d), "]") }
+npos <- function(r, term) row_of(r, term)$n_pos
+nneg <- function(r, term) row_of(r, term)$n_neg
+i2 <- function(r, term) round(100 * row_of(r, term)$I2)
+words <- c("none", "one", "two", "three", "four", "five", "six", "seven", "eight",
+           "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+           "seventeen", "eighteen", "nineteen")
+w <- function(n) format(n)   # JOB version: numbers as digits
+country_name <- function(cc) unname(country_label[cc])
+listc <- function(x) if (length(x) < 2) x else if (length(x) == 2) paste(x, collapse = " and ") else
+  paste0(paste(x[-length(x)], collapse = ", "), ", and ", x[length(x)])   # serial comma
+which_c <- function(r, term, side = c("pos", "neg")) {
+  side <- match.arg(side); x <- S(r, term); x <- x[!x$country %in% c("Mean", "Median"), ]
+  country_name(x$country[if (side == "pos") x$lo > 0 else x$hi < 0])
+}
+share <- function(num, den, r = "ch") round(100 * row_of(r, num)$estimate / row_of(r, den)$estimate)
+pp <- "percentile points"
+stars_note <- "\\* p < 0.10, \\*\\* p < 0.05, \\*\\*\\* p < 0.01."
+
+N_total <- sum(descr$n)
+fmtN <- function(n) format(n, big.mark = ",")
+
+# Causal mediation sensitivity (Imai, Keele and Yamamoto 2010) from medsens(): rho* of the cumulative
+# ACME through blocks 1..k (mean of countries) and the share of the ACME that remains at an error
+# correlation r (mean of the country shares).
+rs <- function(k) row_of("rho", paste0("rho_star|blocks_1to", k))$estimate
+sens_share <- function(g, k, r) { g <- g[g$blocks == k, ]; g$acme[which.min(abs(g$rho - r))] / g$acme[which.min(abs(g$rho))] }
+surv <- function(k, r) round(100 * mean(sapply(res$sens, sens_share, k = k, r = r)))
+rmin <- function(k) { x <- S("rho", paste0("rho_star|blocks_1to", k)); min(x$estimate[!x$country %in% c("Mean", "Median")]) }
+
+# In the PDF the table notes are part of the LaTeX table, where a citation key is not resolved:
+# the source is written out there (the Word version keeps the citation).
+ltable_docx <- ltable
+ltable <- function(..., notes = NULL) ltable_docx(..., notes = if (latex && !is.null(notes)) gsub(" \\[@oecd2024\\]", " (OECD 2024)", notes) else notes)
+# fig() saves the figure; show_fig() prints it. Tables and figures are printed in the body, after the
+# text that discusses them.
+show_fig <- function(name)
+  knitr::include_graphics(file.path(fig_dir, paste0(name, if (latex) ".pdf" else ".png")), dpi = if (latex) NA else if (knitr::pandoc_to("docx")) 300 else 110)
+fig <- function(p, name, width = 6.5, height = 4) {
+  save_figure(p, name, fig_dir, width, height)
+  invisible(NULL)
+}
+```
+
+**Keywords:** non-cognitive skills; personality; wages; education; PIAAC
+
+**Word count:** 7,993 (main text, tables, captions, statements and references; the abstract has 198 words).
+
+**Corresponding author:** Garen Avanesian, United Nations Children's Fund (UNICEF), Office of Strategy and Evidence, Education Data Unit. Email: kavanesian\@unicef.org; karen.avanesyan\@gmail.com. ORCID: 0000-0002-0328-637X.
+
+# Introduction
+
+```{r}
+#| label: intro-numbers
+# Statements of the introduction and the abstract, checked against the saved results.
+tot <- function(tr, r = "ch") 100 * row_of(r, paste0("mean|", tr, "|total"))$estimate
+shr <- function(tr, pt, r = "ch") share(paste0("mean|", tr, "|", pt), paste0("mean|", tr, "|total"), r)
+gshare <- function(tr, g, r = "gr") 100 * row_of(r, paste0("mean|", tr, "|", g))$estimate / row_of(sub("gr", "ch", r), paste0("mean|", tr, "|total"))$estimate
+nsign <- function(term, side = 1, r = "ch") sum(side * sapply(res[[r]], function(x) x$estimate[x$term == term]) > 0)
+opem_hc <- share("mean|OPEM|education", "mean|OPEM|total") + share("mean|OPEM|cognitive", "mean|OPEM|total")
+stopifnot(
+  # numbers typed in the abstract (YAML cannot read the results)
+  N_total == 22490, K == 12, N_d == 39559, K_d == 19, length(res$ch) == K, length(res$d_ch) == K_d,
+  f(tot("EMOS")) == "3.9", f(tot("EXTR")) == "2.9", f(tot("CONS")) == "2.1", f(tot("OPEM")) == "2.0", f(tot("AGRE")) == "−0.7",
+  shr("EXTR", "direct") == 72, shr("EMOS", "direct") == 56, shr("CONS", "direct") == 48,
+  gshare("OPEM", "edu_total") > 64, gshare("OPEM", "edu_total") < 70, round(gshare("EMOS", "edu_total")) == 28,
+  round(gshare("CONS", "edu_total")) == 9, gshare("EXTR", "edu_total") < 0,
+  shr("EXTR", "direct") > 50, shr("EMOS", "direct") > 50,   # "earned mostly among workers with the same education and jobs" (abstract)
+  # the group effects equal the sums of their blocks
+  all(sapply(trait_names, function(t) abs(row_of("gr", paste0("mean|", t, "|edu_total"))$estimate -
+      sum(sapply(c("education", "field", "cognitive"), function(b) row_of("ch", paste0("mean|", t, "|", b))$estimate)))) < 0.0005),
+  # statements made in words
+  row_of("ch", "mean|OPEM|education")$estimate > 0, row_of("ch", "mean|OPEM|cognitive")$estimate > 0,
+  row_of("ch", "mean|OPEM|field")$estimate < 0, row_of("ch", "mean|OPEM|field")$p < 0.01, row_of("d_ch", "mean|OPEM|field")$p < 0.01,
+  row_of("ch", "mean|CONS|education")$estimate > 0, row_of("ch", "mean|CONS|education")$p < 0.01,
+  row_of("ch", "mean|CONS|cognitive")$estimate < 0, row_of("ch", "mean|CONS|cognitive")$p < 0.01,
+  row_of("ch", "mean|EXTR|education")$p > 0.10, row_of("ch", "mean|EXTR|cognitive")$estimate < 0,
+  row_of("d_ch", "mean|OPEM|education")$estimate > 0, row_of("d_ch", "mean|OPEM|cognitive")$estimate > 0, row_of("d_ch", "mean|OPEM|field")$estimate < 0,
+  row_of("d_ch", "mean|CONS|education")$estimate > 0, row_of("d_ch", "mean|CONS|cognitive")$estimate < 0)
+```
+
+Personality predicts pay. Conscientious and emotionally stable workers earn more and agreeable workers earn less. These associations are of the same order as those of cognitive ability [@judge2012; @ng2005; @alderotti2023]. Economists call these traits non-cognitive skills because they raise productivity in school and at work and can be developed through education and experience [@heckman2006; @almlund2011].
+
+Cross-country evidence on the returns to skills has been built around cognitive skills. @hanushek2015 use the first cycle of the Programme for the International Assessment of Adult Competencies (PIAAC) to show that numeracy is rewarded in every participating country. They then add years of schooling, occupation and industry to the wage equation, one at a time, and read the fall in the numeracy coefficient as the part of the return that arises through each. They caution that a causal interpretation remains to be established, and they name non-cognitive skills among the omitted influences on earnings. The first cycle of PIAAC contained no personality inventory. @anghel2017 therefore built proxies for non-cognitive skills from self-reports, survey non-response and behavior during the computer-based test, and found that these proxies predict earnings after controlling for test scores.
+
+PIAAC Cycle 2, fielded in 2022–23, measures the Big Five personality traits with a validated inventory, alongside literacy, numeracy and the tasks workers perform. This study uses these data to answer 3 questions. How large are the wage returns to non-cognitive skills? Where do they arise: through education, through jobs, or directly among comparable workers? And which part of education carries them: the level attained, the field chosen or the cognitive skills acquired?
+
+The questions concern the interplay of education and work. They show whether the traits that schools develop and reward are paid through qualifications, through skills or outside education. As a comparative study of skill formation, the analysis covers employees aged 25–54 in `r w(K_d)` countries, after their transition from education to employment.
+
+The second question raises a problem of specification. Education, occupation and experience are outcomes of personality and determinants of wages. If they enter the wage equation as controls, the coefficient on a trait no longer measures its return, because part of the return has been removed with the control [@angrist2009]. If they are added one at a time, the share attributed to each depends on the order of entry. I therefore treat these characteristics as mediators. The total effect of a trait conditions only on characteristics that personality cannot change: age, gender, nativity and parental education. A mediation model [@imai2010; @imai2013] then splits the total effect into indirect effects through 7 blocks of mediators and a direct effect, in one step and independently of the order in which the blocks are listed. Three of the blocks describe education: its level, the field of study and assessed cognitive skills. They answer the third question.
+
+The analysis covers `r fmtN(N_total)` employees in `r w(K)` countries with continuous hourly wages, and `r fmtN(N_d)` employees in `r w(K_d)` countries when earnings deciles are used. A 1-standard-deviation (SD) higher score is associated with wages that are `r v("seq", "EMOS|M0")`% higher for emotional stability, `r v("seq", "EXTR|M0")`% for extraversion, `r v("seq", "CONS|M0")`% for conscientiousness and `r v("seq", "OPEM|M0")`% for open-mindedness, and `r f(abs(tot("AGRE")))`% lower for agreeableness. The returns arise in different places. Education carries about two-thirds of the open-mindedness return and `r f(gshare("EMOS", "edu_total"), 0)`% of the emotional-stability return, but only `r f(gshare("CONS", "edu_total"), 0)`% of the conscientiousness return and none of the extraversion return. For extraversion, emotional stability and conscientiousness, the direct effect is the largest component: `r shr("EXTR", "direct")`%, `r shr("EMOS", "direct")`% and `r shr("CONS", "direct")`% of the total. The 3 parts of education work differently. Open-mindedness gains through the level of education and through cognitive skills and loses through the field of study. Conscientious workers reach higher levels of education but score lower on the literacy assessment, so their return runs through the qualification and not through tested skills.
+
+The study makes 3 contributions. It provides cross-country estimates of the returns to the Big Five from a common instrument and a common specification. It treats education, cognitive skills and job characteristics as mediators. This design avoids conditioning on outcomes of the traits and yields an interval for each channel. It also separates 3 parts of education that earlier decompositions combine, which shows whether a trait is paid through qualifications, through the choice of field or through skills.
+
+The data are cross-sectional, so a causal reading requires assumptions. Section 4.3 states them in the terms of the returns literature: omitted variables, bad controls, endogenous mediators, reverse causality and measurement error. Two sensitivity analyses address the first and the third. Coefficient-stability bounds [@oster2019] assess selection into the traits, and the sensitivity analysis of @imai2010 assesses confounding of the mediators.
+
+# Background and research questions
+
+## Size of the returns
+
+A meta-analysis of the returns to the Big Five finds a premium for conscientiousness and a penalty for agreeableness [@alderotti2023]. The underlying estimates come from national surveys with different instruments, samples and controls, which makes them hard to compare across countries. Cross-country evidence from the first cycle of PIAAC relied on proxies for non-cognitive skills [@anghel2017]. PIAAC Cycle 2 applies one inventory and one survey design in every country.
+
+-   **RQ1. How large are the wage returns to the Big Five non-cognitive skills?**
+
+## Channels of the return
+
+A wage return to a non-cognitive skill can arise during schooling, when workers sort across jobs, and when pay is set among workers who hold comparable jobs. A characteristic qualifies as a mediator of the return if 3 conditions hold. Personality can affect it. It affects wages. It is determined after personality has largely formed. The level of education, the field of study, cognitive skills, experience and tenure, occupation and sector, industry, and job tasks meet all 3 conditions. Age, gender, nativity and parental education fail the first condition, so they are controls.
+
+*Education.* Non-cognitive skills raise educational attainment, and part of their wage return runs through it [@heckman2006]. Education enters the model in 3 parts: the level attained, the field of study and assessed cognitive skills. The next section treats them.
+
+*Experience and tenure.* Traits that keep workers employed, and employed in the same firm, raise accumulated experience and tenure, which the Mincer equation rewards [@mincer1974].
+
+*Occupation and sector.* Non-cognitive skills shape occupational attainment, and their returns differ across occupations [@cobbclark2011], as self-selection by comparative advantage implies [@heckman1985]. Workers also sort between public and private employment by personality [@maczulskij2024].
+
+*Industry.* Industries pay comparable workers differently [@krueger1988; @gibbons1992]. If a trait steers workers toward particular industries, part of its return, or of its penalty, is an industry wage differential.
+
+*Tasks.* Wages depend on the tasks workers perform, and tasks vary among workers in the same occupation [@autor2003; @autor2013]. Interpersonal tasks have gained in value [@deming2017], and interpersonal styles are expected to pay in jobs that require them [@borghans2008].
+
+Part of the return may remain among workers with comparable education, cognitive skills, jobs and tasks. Non-cognitive skills predict job performance, conscientiousness most consistently [@barrick1991]. Discretion in pay setting, negotiation and preferences for job attributes are further explanations [@castilla2008; @babcock2003; @rosen1986]. The direct effect measures this remaining association; the model cannot separate the processes behind it.
+
+Earlier studies decompose personality pay gaps with fewer channels and in single countries. @nandi2014 split British personality pay gaps into parts explained and unexplained by education and job characteristics. @cobbclark2011 examine occupational attainment in Australia. This study places education, experience, occupation, industry and tasks in one decomposition for `r w(K_d)` countries.
+
+-   **RQ2. Where do the returns arise: how much runs through education, how much through jobs, and how much is direct?**
+
+## Education: level, field and skills
+
+Education can carry a return in 3 ways, and each corresponds to a view of what education does.
+
+*Skills.* In the skill-formation framework, skills are self-productive: non-cognitive skills raise the productivity of investments in cognitive skills [@cunha2007; @cunha2008]. If education pays because of the skills it builds, the return to a trait should run through assessed cognitive skills. Open-mindedness overlaps with intelligence [@ackerman1997], so this channel is most plausible for open-minded workers.
+
+-   **H3a. The returns run through cognitive skills.**
+
+*Credentials.* Attainment reflects persistence and effort as well as ability, while an assessment reflects what a worker can do when tested. Conscientiousness predicts academic performance about as strongly as intelligence does [@poropat2009]. Yet it is unrelated or negatively related to measured intelligence, and @moutafi2004 interpret this pattern as compensation through effort. Schools reward persistence in its own right [@bowles1976], and employers use qualifications to screen applicants [@spence1973; @collins1979; @bills2003]. A trait can then be paid through the qualification itself, beyond tested skills. Recent work on returns to education likewise treats degrees and tested skills as distinct components of human capital [@busso2025].
+
+-   **H3b. The returns run through the level of education attained, beyond cognitive skills.**
+
+*Field of study.* Non-cognitive skills raise the chances that first-generation students reach university [@adamecz2024], and they influence what people study [@humburg2017]. Fields differ in pay. A trait can therefore raise the level of education and, at the same level, lead workers into fields that pay less.
+
+-   **H3c. The returns depend on the field of study chosen.**
+
+The 3 hypotheses are not exclusive, and they can hold with opposite signs for the same trait. A human-capital block that combines level, field and skills would then hide them, which is why I separate the 3.
+
+-   **RQ3. Which part of education carries the returns: the level attained, the field chosen or the cognitive skills acquired?**
+
+# Data
+
+PIAAC Cycle 2 interviewed probability samples of adults aged 16–65 in 2022–23 [@oecd2024]. The main sample comprises the 12 countries whose public-use files release continuous hourly earnings together with the personality and job-task modules: Chile, Croatia, Czechia, Estonia, France, Ireland, Italy, Latvia, Lithuania, New Zealand, Poland and Spain. The analysis includes employees aged 25–54 with positive hourly earnings and complete information on the required variables. I exclude the self-employed. Within each country, I drop the weighted bottom and top 1% of hourly earnings and implausible values, and all wage models use the same respondents. Appendix Table A1 reports the sample construction, and Table 1 describes the sample. The estimates describe employed adults in this age range. The study is a secondary analysis of anonymized public-use files and required no ethical approval.
+
+The outcome is log gross hourly earnings, including bonuses, in the main job. Returns are reported as approximate percentage wage differences, 100 times the log-wage coefficient. A further 7 countries, `r listc(country_name(added_d))`, release hourly earnings only as deciles of the national distribution. With them, the sample covers `r w(K_d)` countries and `r fmtN(N_d)` employees. For this sample the outcome is the earnings decile multiplied by 10, in percentile points of the national earnings distribution. The decile estimates are a separate replication on a coarser outcome and are never pooled with the log-wage estimates.
+
+The 15-item extra-short form of the Big Five Inventory-2 [@soto2017short] measures 5 non-cognitive skills: extraversion, conscientiousness, open-mindedness, emotional stability (the reverse of negative emotionality) and agreeableness. Each scale is standardized within country, so that 1 unit is 1 national SD, and the 5 traits always enter jointly.
+
+The mediators form 7 blocks. The *level of education* has 7 categories: the 6 categories of PIAAC, with upper secondary education split into general and vocational programmes. The *field of study* is the area of the highest qualification, in 16 fields, with a further category for respondents without a recorded field. PIAAC records a field only for programmes with a specialization, so I classify upper-secondary graduates who name a field as vocational. `r nrow(lv_val)` of the `r w(K_d)` countries release the official orientation of the programme. The rule agrees with it for at least `r floor(100 * min(lv_val$agreement[!lv_val$country %in% c("ITA", "KOR")]))`% of upper-secondary graduates in `r nrow(lv_val) - 2` of these countries, for `r round(100 * lv_val$agreement[lv_val$country == "ITA"])`% in Italy and for `r round(100 * lv_val$agreement[lv_val$country == "KOR"])`% in Korea. *Cognitive skills* are measured by assessed literacy, entered as a quadratic and computed with all 10 plausible values. *Experience and tenure* are the years of paid work during the respondent's lifetime and the years with the current employer, each with its square. *Occupation and sector* contains 4 occupational skill groups, the sector of employment (private, public or non-profit) and establishment size. *Industry* is the ISIC Rev. 4 section, with 21 categories. *Tasks* are 5 indices (0–1) of what the worker does on the job: influencing others, organizing one's own work, learning at work, working under time pressure and cooperating with colleagues. Missing values of experience, tenure and industry (at most 6% in a country) are kept with indicator variables. The baseline controls are age group, gender, nativity and parental education.
+
+```{r}
+#| label: desc-tbl-data
+desc <- do.call(rbind, lapply(countries, function(cc) { r <- descr[descr$country == cc, ]
+  data.frame(Country = country_name(cc), N = fmtN(r$n), women = round(r$women), tertiary = round(r$tertiary), literacy = round(r$literacy)) }))
+notes_desc <- paste("*Source:* PIAAC Cycle 2 public-use files [@oecd2024].", "*Notes:* Employees aged 25–54. Weighted means; N is the unweighted analysis sample. Literacy: mean of the 10 plausible values (0–500 scale).")
+tbl_desc <- ltable(desc, header = c("Country", "N", "Women\n(%)", "Tertiary\n(%)", "Literacy\n(mean)"),
+       align = "lrrrr", tabcolsep = 6, notes = notes_desc)
+```
+
+```{r}
+#| label: tbl-desc
+#| tbl-cap: "Analysis sample by country (12 countries with continuous hourly wages)"
+tbl_desc
+```
+
+`r table_notes(notes_desc)`
+
+# Empirical approach
+
+## Total, indirect and direct effects
+
+The starting point is a Mincer-type wage equation [@mincer1974] with the 5 non-cognitive skills. I estimate it separately for each country by weighted least squares with the final survey weight. For employee $i$,
+
+$$
+\ln w_{i} = \alpha + \sum_{j=1}^{5} \beta_j^{0}\, T_{ij} + \gamma' X_i + u_i,
+$$ {#eq-wage}
+
+where $T_{ij}$ are the 5 standardized traits and $X_i$ the baseline controls. The coefficient $\beta_j^{0}$ is the *total effect* of trait $j$: its return among workers of the same age group, gender, nativity and parental education. Schooling, experience and tenure, the human-capital terms of the Mincer equation, are left out of @eq-wage on purpose. They can depend on the traits, so they enter as mediators.
+
+The mediation model follows the linear structural equation approach of @imai2010, extended to several mediators by @imai2013. I regress each mediator $M_{im}$ on the traits and the baseline controls, and $a_{jm}$ denotes the coefficient on $T_{ij}$. I then regress log wages on the traits, the controls and all mediators at once. In this wage equation, $b_m$ is the coefficient on $M_{im}$ and $\beta_j$ is the coefficient on $T_{ij}$. The *indirect effect* of trait $j$ through block $k$ is the sum, over the mediators in the block, of the product of the 2 coefficients:
+
+$$
+\delta_{jk} = \sum_{m \in k} a_{jm} b_m.
+$$ {#eq-acme}
+
+The coefficient $\beta_j$ is the *direct effect*: the return among workers with comparable education, field of study, cognitive skills, experience and tenure, occupation, sector, industry and tasks. The effects add up:
+
+$$
+\hat\beta_j^{0} = \hat\beta_j + \sum_{k=1}^{7} \hat\delta_{jk}.
+$$ {#eq-additive}
+
+I report each component in % per SD and as a share of the total effect. PIAAC records a field of study only at some levels of education. I therefore measure the field component among workers at the same level of education, so that it reflects the choice of field and not the level. I also report 2 sums: education in total (level, field and cognitive skills) and jobs in total (experience and tenure, occupation and sector, industry, and tasks).
+
+This design differs from the stepwise practice of the returns literature in 2 respects. First, the total effect contains no control that the trait can change, so it is not reduced by conditioning on its own channels. Second, every indirect effect uses the same wage equation, so the components do not depend on the order in which the blocks are listed. Stepwise estimates do: Appendix Table A12 shows how the share attributed to education changes with the order of entry.
+
+I estimate the effects with the mediation package [version `r if (exists("med_info")) med_info$mediation_version else "4.5.1"`, @tingley2014], with the wage-weighted index of each block as the mediator and the mean of the 10 plausible values of literacy. I report them with quasi-Bayesian 95% intervals from `r if (exists("med_info")) format(med_info$sims, big.mark = ",") else "1,000"` draws of the model coefficients. All other standard errors follow the PIAAC design. The 80 replicate weights give the sampling variance, the 10 plausible values give the imputation variance, and Rubin's rule combines the 2 [@oecd2016tech]. The summary across countries is the mean of the country estimates, under which the effects remain additive. In the text, I report each estimate with its significance level (p \< 0.01, p \< 0.05 or p \< 0.1).
+
+The study follows the principles of literate statistical computing [@knuth1984]. The manuscript is written in Quarto [@allaire2024] with R [@R-base], and every number, table and figure is drawn from the code that computes it from the public-use files.
+
+## Identification
+
+The estimates are associations conditional on the stated controls. To read them as effects of personality, I consider 5 sources of bias.
+
+*Omitted variables.* A factor that the data do not record, such as early cognitive ability or family resources beyond parental education, may raise both a trait and wages. The total effect would then overstate the return. I assess this with the coefficient-stability approach of @oster2019. It compares the trait coefficient and the R² of the wage equation with and without the baseline controls. The result, δ, measures how strong selection on unobservables would have to be, relative to selection on the controls, to reduce the coefficient to zero. A value above 1 means that unobservables would have to be more strongly related to the trait than the observed controls are.
+
+*Bad controls.* Education, occupation and the other blocks are outcomes of the traits. Controlling for them would remove part of the return and would compare workers who differ in unobserved ways [@angrist2009]. The total effect does not condition on any of these blocks, so the problem does not arise for it.
+
+*Endogenous mediators.* To split the total effect into indirect and direct effects, I assume sequential ignorability [@imai2010]: among workers with the same traits and controls, the mediators are unrelated to unobserved determinants of wages. Family connections that bring both more education and better pay would violate it. Part of the indirect effect through education would then reflect the connections. With several mediators, the mediators in one block must also not confound the effects through another [@imai2013]. The sensitivity analysis of @imai2010 recomputes each indirect effect under an assumed correlation ρ between the errors of the mediator and wage equations, and it gives ρ\*, the correlation at which the indirect effect is zero. The 2 sensitivity analyses address different threats. The bounds of @oster2019 concern an unobserved factor behind a trait and wages, which would bias the total effect. The analysis of @imai2010 concerns an unobserved factor behind a mediator and wages, which would bias the split.
+
+*Reverse causality.* Personality is measured in adulthood, together with wages. Schooling and work may have shaped the reported traits [@roberts2005], although the Big Five are fairly stable during working age [@cobbclark2012]. The data offer no remedy. The concern is greatest for the education channel.
+
+*Measurement error.* Each trait is measured with 3 items. The resulting measurement error biases the returns toward zero and biases the interactions more strongly. In the 7 countries that release 6 items per trait, each 3-item half serves as an instrument for the other [@gillen2019]. The second half is reconstructed from the published 3-item and 6-item scores, so the check is approximate.
+
+*Returns that vary with the mediators.* The linear model assumes that the return to a trait is the same at every value of the mediators. I test this assumption with interactions between each trait and cognitive skills, and between each trait and the level of education (Appendix Sections H and K).
+
+# Results
+
+## Size of the returns
+
+```{r}
+#| label: rq1-numbers
+yd <- function(t, stat = "Mean") row_of("yard", t, stat)
+cons_neg <- listc(country_name(subset(S("seq", "CONS|M0"), !country %in% c("Mean", "Median") & estimate < 0)$country))
+ratio_lit <- function(tr) round(100 * yd(paste0("trait|", tr))$estimate / yd("literacy_sd")$estimate)
+ind_prem <- function(l) 100 * row_of("ind", paste0("premium|", l))$estimate   # industry wage differential, %
+shr <- function(tr, pt, r = "ch") share(paste0("mean|", tr, "|", pt), paste0("mean|", tr, "|total"), r)
+stopifnot(row_of("fld", "OPEM|sort_15")$p < 0.01, row_of("fld", "OPEM|sort_5")$p < 0.01,
+          row_of("fld", "OPEM|sort_15")$estimate > 0, row_of("fld", "OPEM|sort_5")$estimate > 0,
+          row_of("fld", "OPEM|sort_1")$estimate < 0, row_of("fld", "OPEM|sort_9")$estimate < 0,
+          row_of("fld", "OPEM|sort_1")$p < 0.01, row_of("fld", "OPEM|sort_9")$p < 0.01,
+          row_of("ch", "mean|CONS|field")$estimate > 0, row_of("ch", "mean|EMOS|field")$estimate > 0,
+          row_of("ch", "mean|CONS|field")$p < 0.01, row_of("ch", "mean|EMOS|field")$p < 0.01,
+          row_of("ch", "mean|EXTR|field")$p > 0.10, row_of("ch", "mean|AGRE|field")$p > 0.10,
+          row_of("ch6", "mean|OPEM|direct")$p < 0.01, row_of("ch", "mean|OPEM|direct")$estimate > row_of("ch6", "mean|OPEM|direct")$estimate)
+stopifnot(all(sapply(c("OPEM|edu_first", "OPEM|edu_after_lit"), function(t) row_of("sq", t)$p) < 0.01),
+          row_of("sq", "OPEM|edu_first")$estimate > row_of("sq", "OPEM|edu_after_lit")$estimate,
+          row_of("own", "EXTR|alloc")$p < 0.01, row_of("own", "OPEM|alloc")$p < 0.01)
+```
+
+Figure 1 shows the total effect of each non-cognitive skill in each country (country estimates in Appendix Table A2). Averaged across the 12 countries, a 1-SD higher score is associated with hourly wages that are `r vsp("seq", "EMOS|M0")` higher for emotional stability, `r vsp("seq", "EXTR|M0")` for extraversion, `r vsp("seq", "CONS|M0")` for conscientiousness and `r vsp("seq", "OPEM|M0")` for open-mindedness. Agreeableness carries a penalty of `r vsp("seq", "AGRE|M0")`. The signs agree with the meta-analytic pattern of a conscientiousness premium and an agreeableness penalty [@alderotti2023]. The magnitudes are modest next to the return to cognitive skills. In a model that also holds education fixed, the 2 most rewarded traits are worth about `r min(ratio_lit("EXTR"), ratio_lit("EMOS"))` to `r max(ratio_lit("EXTR"), ratio_lit("EMOS"))`% of the literacy return per SD. With earnings deciles in `r w(K_d)` countries (panel b), the ordering is the same.
+
+```{r}
+#| label: returns-fig-data
+fig(stack_panels(
+  fig_returns_by_country(res$seq, "M0", xlab = "Total effect per SD of the skill (%)", title = "a. Log hourly wages, 12 countries"),
+  fig_returns_by_country(res$d_seq, "M0", xlab = "Total effect per SD of the skill (percentile points)",
+                         title = "b. Earnings decile, 19 countries"),
+  heights = c(length(countries) + 3, K_d + 3)), "fig1_returns", 6.5, 7.6)
+```
+
+```{r}
+#| label: fig-returns
+#| fig-cap: "Total effect of each non-cognitive skill by country. Return per SD from a regression of wages on the 5 skills and the baseline controls, with 95% intervals (black circles: p < .05; gray: p < .10). Diamond: mean of countries with its 95% interval. Panel a: log hourly wages, 12 countries (%). Panel b: earnings decile, 19 countries (percentile points)."
+show_fig("fig1_returns")
+```
+
+## Where the returns arise
+
+Figure 2 and Table 2 split each total effect into the indirect effects through the 7 blocks and the direct effect (country estimates in Appendix Table A3). Table 2 groups the blocks into education and jobs.
+
+*Education, jobs and direct effects.* The 3 routes differ in weight across the traits. Education in total, the sum of the level, the field and cognitive skills, carries `r vsp("gr", "mean|OPEM|edu_total", d = 2)` of the open-mindedness return, about two-thirds of it, and `r vsp("gr", "mean|EMOS|edu_total", d = 2)` of the emotional-stability return (`r f(gshare("EMOS", "edu_total"), 0)`%). It carries only `r vsp("gr", "mean|CONS|edu_total", d = 2)` of the conscientiousness return (`r f(gshare("CONS", "edu_total"), 0)`%), and for extraversion it is negative (`r vsp("gr", "mean|EXTR|edu_total", d = 2, inside = TRUE)`). Jobs in total, the sum of experience and tenure, occupation and sector, industry, and tasks, carry `r f(gshare("CONS", "jobs_total"), 0)`% of the conscientiousness return, `r f(gshare("EXTR", "jobs_total"), 0)`% of the extraversion return and `r f(gshare("EMOS", "jobs_total"), 0)`% of the emotional-stability return. The rest is direct.
+
+*Experience and jobs.* Conscientious workers have more accumulated experience and tenure, which adds `r vsp("ch", "mean|CONS|experience", d = 2)` to their wages, `r shr("CONS", "experience")`% of the return. Sorting by occupation and sector adds `r vsp("ch", "mean|OPEM|job_sorting", d = 2)` for open-mindedness, `r vsp("ch", "mean|CONS|job_sorting", d = 2)` for conscientiousness and `r vsp("ch", "mean|EMOS|job_sorting", d = 2)` for emotional stability, in line with @cobbclark2011. Sorting by industry works in the opposite direction for 2 traits. Open-minded and agreeable workers hold jobs in lower-paying industries, with indirect effects of `r vsp("ch", "mean|OPEM|industry", d = 2)` and `r vsp("ch", "mean|AGRE|industry", d = 2)`. Most of this penalty comes from the education industry, where comparable workers earn about `r f(abs(ind_prem("P")), 0)`% less than in the average job, and it is concentrated in public employment (Appendix Tables A8–A11 and Figures A2 and A3).
+
+*Tasks.* The indirect effect through tasks is largest for extraversion (`r vsp("ch", "mean|EXTR|tasks", d = 2, inside = TRUE)`; `r shr("EXTR", "tasks")`% of the return) and open-mindedness (`r vsp("ch", "mean|OPEM|tasks", d = 2, inside = TRUE)`). Workers perform the tasks associated with their traits. A 1-SD higher extraversion score is associated with an influencing index that is `r v("own", "EXTR|alloc", d = 1)` points higher on a 0–100 scale, and open-mindedness with more learning at work (`r v("own", "OPEM|alloc", d = 1)` points; both p \< 0.01; Appendix Table A17).
+
+*Direct effects.* The direct effect is the largest component for 3 of the 5 traits. It accounts for `r shr("EXTR", "direct")`% of the extraversion return (`r vsp("ch", "mean|EXTR|direct", d = 2, inside = TRUE)`), `r shr("EMOS", "direct")`% of the emotional-stability return (`r vsp("ch", "mean|EMOS|direct", d = 2, inside = TRUE)`) and `r shr("CONS", "direct")`% of the conscientiousness return (`r vsp("ch", "mean|CONS|direct", d = 2, inside = TRUE)`). It carries the whole agreeableness penalty (`r vsp("ch", "mean|AGRE|direct", d = 2, inside = TRUE)`). For open-mindedness the direct effect is `r vsp("ch", "mean|OPEM|direct", d = 2)` in the `r w(K)` countries and `r vs("d_ch", "mean|OPEM|direct", d = 2, unit = " percentile points")` in the decile sample. In a model without the field of study it would be `r v("ch6", "mean|OPEM|direct", d = 2)`% (p \< 0.01), so the field accounts for part of the penalty that open-minded workers bear among workers with the same level of education, skills and jobs.
+
+In the decile sample, the decomposition gives the same picture (Figure 2, panel b; Table 2, Panel B; Appendix Tables A4 and A5).
+
+```{r}
+#| label: channels-fig-data
+fig(stack_panels(
+  fig_channels_by_country(res$ch, title = "a. Log hourly wages, 12 countries",
+                          xlab = "Indirect and direct effects per SD of the skill (%); circle = total effect"),
+  fig_channels_by_country(res$d_ch, pp, keep = added_d, mean_label = "Mean of 19",
+                          title = "b. Earnings decile, 7 added countries and mean of 19",
+                          xlab = "Indirect and direct effects per SD of the skill (percentile points); circle = total effect"),
+  heights = c(length(countries) + 2, length(added_d) + 2)), "fig2_channels", 6.5, 6.9)
+```
+
+```{r}
+#| label: fig-channels
+#| fig-cap: "Where the returns arise: indirect effects of each non-cognitive skill through the level of education, the field of study, cognitive skills, experience and tenure, occupation and sector, industry, and tasks, and the direct effect, by country. Bars to the right of zero raise the return and bars to the left lower it; they add up to the total effect (circle). Panel a: log hourly wages, 12 countries (%), with their mean in the bottom row. Panel b: earnings decile (percentile points) for the 7 added countries, with the mean of all 19 in the bottom row."
+show_fig("fig2_channels")
+```
+
+```{r}
+#| label: channels-tbl-data
+# Table 2: the blocks grouped into education and jobs; group rows from R/run_mediation_groups.R.
+t2_rows <- list(c("Total effect", "ch", "total"),
+  c("Education in total", "gr", "edu_total"), c(" Level of education", "ch", "education"),
+  c(" Field of study", "ch", "field"), c(" Cognitive skills", "ch", "cognitive"),
+  c("Jobs in total", "gr", "jobs_total"), c(" Experience and tenure", "ch", "experience"),
+  c(" Occupation and sector", "ch", "job_sorting"), c(" Industry", "ch", "industry"), c(" Tasks", "ch", "tasks"),
+  c("Direct effect", "ch", "direct"))
+t2_get <- function(rw, tr, d) row_of(paste0(d, rw[2]), paste0("mean|", tr, "|", rw[3]))
+t2_est <- function(d) do.call(rbind, lapply(t2_rows, function(rw) c(rw[1], sapply(trait_names, function(tr) est_star(t2_get(rw, tr, d))))))
+t2_sub <- function(d) do.call(rbind, lapply(t2_rows, function(rw) c("", sapply(trait_names, function(tr)
+  if (rw[3] == "total") ci_br(t2_get(rw, tr, d)) else paste0(f(100 * t2_get(rw, tr, d)$estimate / row_of(paste0(d, "ch"), paste0("mean|", tr, "|total"))$estimate, 0), "%")))))
+notes_ch <- paste("*Source:* PIAAC Cycle 2 public-use files [@oecd2024].", stars_note, "*Notes:* Mediation estimates (Imai, Keele and Yamamoto, 2010; Tingley et al., 2014) from weighted linear mediator and wage equations, estimated in each country; cells are the mean of the country estimates per SD of the skill. Under the total effect: 95% interval. Under each component: its share of the total effect. Education in total and jobs in total are the sums of the blocks listed below them; the 2 sums and the direct effect add up to the total effect up to simulation error. A share is negative where the component and the total effect have opposite signs, and it can exceed 100% where other components offset it. Field of study: differences between fields among workers at the same level of education. Experience and tenure: years of paid work and years with the current employer, each with its square. Occupation and sector: occupation group, sector (private, public or non-profit) and establishment size. Industry: ISIC Rev. 4 section.")
+tbl_channels <- ltable(rbind(t2_est(""), t2_est("d_")), sub = rbind(t2_sub(""), t2_sub("d_")),
+       header = c("", "Extraversion", "Conscientiousness", "Open-\nmindedness", "Emotional\nstability", "Agreeableness"),
+       align = "lccccc",
+       panels = c("A. Log hourly wages, mean of 12 countries (%)" = 1,
+                  "B. Earnings decile, mean of 19 countries (percentile points)" = length(t2_rows) + 1),
+       tabcolsep = 4, notes = notes_ch)
+```
+
+```{r}
+#| label: tbl-channels
+#| tbl-cap: "Where the returns arise: effects through education, through jobs and direct effects, with each component as a share of the total effect"
+tbl_channels
+```
+
+`r table_notes(notes_ch)`
+
+## Which part of education carries the returns
+
+Table 2 separates the 3 parts of education, and they point in different directions.
+
+*Skills (H3a).* The channel through cognitive skills is positive for open-mindedness (`r vsp("ch", "mean|OPEM|cognitive", d = 2, inside = TRUE)`) and emotional stability (`r vsp("ch", "mean|EMOS|cognitive", d = 2, inside = TRUE)`). It is negative for conscientiousness (`r vsp("ch", "mean|CONS|cognitive", d = 2, inside = TRUE)`) and extraversion (`r vsp("ch", "mean|EXTR|cognitive", d = 2, inside = TRUE)`): conscientious and extraverted workers score lower on the literacy assessment than other workers. H3a therefore holds for 2 of the 4 traits with a positive return.
+
+*Credentials (H3b).* The channel through the level of education is positive for open-mindedness (`r vsp("ch", "mean|OPEM|education", d = 2, inside = TRUE)`), emotional stability (`r vsp("ch", "mean|EMOS|education", d = 2, inside = TRUE)`) and conscientiousness (`r vsp("ch", "mean|CONS|education", d = 2, inside = TRUE)`), and it is not distinguishable from zero for extraversion. Conscientiousness shows the contrast between credentials and skills most clearly. Its channel through the level of education is positive in `r nsign("mean|CONS|education")` of the `r w(K)` countries, and its channel through cognitive skills is negative in `r nsign("mean|CONS|cognitive", -1)`. Conscientious workers reach higher levels of education and score lower on literacy, so the part of their return that education carries comes through the qualification. The 2 channels nearly offset, which is why education in total carries so little of the conscientiousness return.
+
+*Field of study (H3c).* The field of study works against open-mindedness. At the same level of education, open-minded workers studied fields that pay less, which lowers their return by `r f(abs(100 * row_of("ch", "mean|OPEM|field")$estimate), 2)`% (p \< 0.01). The component is negative in `r nsign("mean|OPEM|field", -1)` of the `r w(K)` countries. Open-minded workers more often studied humanities and arts (`r v("fld", "OPEM|sort_15", d = 1)` percentage points per SD) and social sciences, and less often business and engineering (Appendix Table A18). For conscientiousness and emotional stability the field component is positive (`r v("ch", "mean|CONS|field", d = 2)`% and `r v("ch", "mean|EMOS|field", d = 2)`%, both p \< 0.01). It is zero for extraversion and agreeableness.
+
+The separation matters for the conclusions. A stepwise analysis gives answers that depend on the order of entry (Appendix Table A12). Entered first, education absorbs `r v("sq", "OPEM|edu_first", d = 2)`% of the wage return to open-mindedness; entered after literacy, it absorbs `r v("sq", "OPEM|edu_after_lit", d = 2)`%. In the mediation model, the indirect effect through the level of education is `r v("ch", "mean|OPEM|education", d = 2)`% whatever the order of the blocks.
+
+The decile sample gives the same answers to RQ3 (Table 2, Panel B). Education in total carries `r f(gshare("OPEM", "edu_total", "d_gr"), 0)`% of the open-mindedness return and `r f(gshare("CONS", "edu_total", "d_gr"), 0)`% of the conscientiousness return. Open-mindedness again gains through the level of education and cognitive skills and loses through the field, and the 2 channels of conscientiousness again have opposite signs.
+
+## Sensitivity and robustness
+
+```{r}
+#| label: sens-data
+oriv <- lapply(R("rob_oriv"), function(r) transform(r, term = paste0("mean|", term)))
+B_c <- names(oriv)
+checks <- list("Six-item countries, uncorrected" = res$m1[B_c], "Six-item countries, split-half IV" = oriv)
+rob_m <- function(lab, tr) { x <- country_and_summary(checks[[lab]], paste0("mean|", tr)); x[x$country == "Mean", ] }
+rv_ <- function(lab, tr) f(100 * rob_m(lab, tr)$estimate)
+od <- function(tr, k = 1.3) os(tr, "pooled_delta", k)
+# Returns that vary with the mediators (Appendix Sections H and K): country estimates of an interaction,
+# how many are positive and individually significant, and the mean without the 2 largest estimates.
+ix <- function(r, term) { e <- sapply(res[[r]], function(x) x$estimate[x$term == term]); se <- sapply(res[[r]], function(x) x$se[x$term == term])
+  o <- order(-e)[-(1:2)]; m2 <- mean(e[o]); s2 <- sqrt(sum(se[o]^2)) / length(o)
+  list(pos = sum(e > 0), sig = sum(e / se > 1.96), k = length(e), p_drop2 = 2 * stats::pnorm(-abs(m2 / s2))) }
+cog_t <- "int|edu:cog|CONS"; cog12 <- ix("cc", cog_t); cog19 <- ix("d_cc", cog_t)
+lvl12 <- ix("lv", "CONS|voc_minus_sec"); lvh12 <- ix("lv", "CONS|high_minus_sec"); lvh19 <- ix("d_lv", "CONS|high_minus_sec")
+other_traits <- setdiff(trait_names, c("CONS", "OPEM"))
+stopifnot(row_of("cc", cog_t)$p < 0.01, row_of("d_cc", cog_t)$p < 0.01, cog19$p_drop2 < 0.05, cog12$p_drop2 > 0.05,
+          all(sapply(c("cc", "d_cc"), function(r) sapply(other_traits, function(t) row_of(r, paste0("int|edu:cog|", t))$p)) > 0.10),
+          row_of("lv", "CONS|voc_minus_sec")$p < 0.05, row_of("lv", "CONS|high_minus_sec")$p < 0.05,
+          lvl12$sig == 0, lvl12$p_drop2 > 0.10, lvh12$p_drop2 > 0.10, lvh19$p_drop2 > 0.10)
+stopifnot(all(sapply(trait_names, function(t) od(t) > 1 | od(t) < 0)), od("EXTR") < 0, od("CONS") < 0,
+          od("EXTR", 2) < 0, od("CONS", 2) < 0, od("OPEM", 2) > 1, od("EMOS", 2) > 1, od("AGRE", 2) < 1)
+```
+
+*Selection into the traits.* The total effects pass the coefficient-stability test (Appendix Table A13). The conventional bound sets the R² that a full set of controls could reach at 1.3 times the R² of the estimated equation. Under this bound, δ is `r f(od("OPEM"), 1)` for open-mindedness, `r f(od("EMOS"), 1)` for emotional stability and `r f(od("AGRE"), 1)` for agreeableness. Unobserved factors would have to be 2 to 5 times as strongly related to these traits as the baseline controls are to explain the returns away. For extraversion and conscientiousness, adding the controls moves the coefficient away from zero, so δ is negative. Selection on unobservables proportional to selection on the controls would raise these 2 returns. Under a stricter bound of twice the R², δ remains above 1 for open-mindedness (`r f(od("OPEM", 2), 1)`) and emotional stability (`r f(od("EMOS", 2), 1)`) and falls to `r f(od("AGRE", 2), 1)` for agreeableness. The agreeableness penalty is the least stable of the 5 returns.
+
+*Confounding of the mediators.* The indirect effects withstand moderate confounding (Appendix Figure A4). The indirect effect through the level of education reaches zero at an error correlation ρ\* of `r f(rs(1), 2)`, and the combined indirect effect through all 7 blocks at `r f(rs(7), 2)`. At a correlation of 0.2, `r surv(1, 0.2)`% of the indirect effect through the level of education and `r surv(7, 0.2)`% of the combined indirect effect remain. These calculations give the amount of confounding needed to remove each indirect effect. I cannot test sequential ignorability itself.
+
+*Returns that vary with the mediators.* For 4 of the 5 traits, the return does not vary with cognitive skills. The interactions of extraversion, emotional stability and agreeableness with a joint index of literacy and numeracy are small and not significant in either sample, and the interaction of open-mindedness is weakly negative (Appendix Table A14 and Figure A5). Conscientiousness is the exception. Among workers with the same education, its return is `r f(100 * row_of("cc", cog_t)$estimate, 2)` percentage points higher per SD of cognitive skills in the `r w(K)` countries (p \< 0.01) and `r f(100 * row_of("d_cc", cog_t)$estimate, 2)` percentile points higher in the `r w(K_d)` countries (p \< 0.01). The estimate is positive in `r cog12$pos` of the `r w(K)` countries and individually significant in `r cog12$sig`. It remains significant in the decile sample when the 2 countries with the largest estimates are left out, but not in the `r w(K)` countries. The return to conscientiousness is also larger among workers with a vocational or higher qualification than among workers with general secondary education or below (Appendix Tables A19 and A20). This difference is significant on average but in no single country for the vocational level, and it loses significance when 2 countries are left out. The indirect effects of conscientiousness are therefore averages over workers with different skills and qualifications, and the evidence that its return varies is suggestive.
+
+*Measurement error and specification.* In the 7 countries with 6-item scales, the split-half correction raises the extraversion return net of education and cognitive skills from `r rv_("Six-item countries, uncorrected", "EXTR")` to `r rv_("Six-item countries, split-half IV", "EXTR")`%. The main estimates, and still more the interactions, are therefore conservative. The returns change little with numeracy in place of literacy, with untrimmed earnings, with earnings net of bonuses and without each country in turn (Appendix Figure A1), and the decomposition changes little with supervisory responsibility or 2-digit occupations in the occupation block (Appendix Table A7).
+
+# Discussion
+
+## Findings and interpretation
+
+*Size.* The 5 traits are rewarded in the order that single-country studies and the meta-analysis of @alderotti2023 suggest, and a common instrument shows that the order holds across countries. Emotional stability and extraversion carry the largest returns, conscientiousness and open-mindedness about 2% per SD, and agreeableness a small penalty. The returns are modest next to those of cognitive skills.
+
+*Where the returns arise.* The traits are paid in different places. Open-mindedness is paid through education: about two-thirds of its return runs through the level of education, the field of study and cognitive skills. Extraversion and emotional stability are paid mostly among comparable workers in comparable jobs. The 7 blocks do not account for their direct effects, `r shr("EXTR", "direct")`% and `r shr("EMOS", "direct")`% of the returns. Possible explanations include productivity differences that the data do not record, discretion in appraisal and pay setting [@castilla2008], negotiation [@babcock2003] and preferences for job attributes traded against pay [@rosen1986]. The data cannot separate them. Conscientiousness lies between these patterns. About half of its return is direct, and jobs carry most of the rest through experience, tenure and occupation. The agreeableness penalty is direct.
+
+*Which part of education.* Education is the main route to pay for one trait only, open-mindedness. This result is notable for conscientiousness, the trait that schools reward most consistently [@poropat2009]. Education carries only `r f(gshare("CONS", "edu_total"), 0)`% of its wage return, because 2 parts of education work against each other. Conscientious workers reach higher levels of education, and they score lower on the literacy assessment, as @rammstedt2016 report for Germany. What a qualification certifies for these workers is persistence more than tested skill. This pattern supports the view that credentials are rewarded beyond the skills they certify [@spence1973; @collins1979; @bills2003], and it fits the argument that schools reward the traits that employers value [@bowles1976]. It does not fit a view in which education pays only through cognitive skills. The distinction matters for surveys without a skills assessment, where a single measure of education combines the 2 channels.
+
+For open-mindedness, the level of education and cognitive skills work together, and the field of study works against them. At the same level of education, open-minded workers chose fields that pay less, such as humanities, arts and social sciences. With the field of study in the model, little of a direct penalty remains. The direct effect is not distinguishable from zero in the `r w(K)` countries with hourly wages and is negative in the decile sample. Two explanations for a remaining penalty are consistent with the evidence. The first is compensating differentials. Open-minded workers may accept lower pay for work they find interesting [@rosen1986]. This explanation fits their sorting into the education industry and into jobs with more learning. The second is selection. Open-mindedness strongly raises education and literacy, so a less open-minded worker with the same education and literacy reached them by other means, such as ability or family resources, that also raise pay. The comparison among workers with the same education and skills is then tilted against the open-minded, and the direct effect is biased downward. This selection is the problem of endogenous mediators described in Section 4.3.
+
+## Limitations
+
+The estimates are causal only under the assumptions of Section 4.3, which cross-sectional data cannot secure. The total effects pass coefficient-stability bounds, and the indirect effects withstand moderate but not strong confounding of the mediators. Personality is measured in adulthood, so schooling and work may have shaped the reported traits, which matters most for the education channel. The mediators are causally ordered, and the model treats them symmetrically. The 3-item scales attenuate the returns. Vocational upper secondary education is identified from the field of study, which misclassifies a small share of graduates. The individual items are not released, so I cannot test measurement invariance across countries. PIAAC does not identify employers, so I cannot compare workers within firms. Finally, non-cognitive skills also affect whether people work and whether they become self-employed. The estimates do not cover these margins.
+
+# Conclusion
+
+This study estimates the wage returns to the Big Five in PIAAC Cycle 2 and locates them. Because education, cognitive skills, experience and job characteristics enter as mediators, the total return is not reduced by conditioning on its own channels, and the decomposition does not depend on the order of the controls. The total returns range from `r v("seq", "EMOS|M0")`% per SD for emotional stability to `r v("seq", "AGRE|M0")`% for agreeableness. Extraversion and emotional stability are rewarded mainly among workers with comparable qualifications and jobs. Open-mindedness is rewarded through education. It gains through the level attained and through cognitive skills, and it loses through the field of study. Conscientiousness is rewarded through qualifications and jobs and not through tested skills, so education as a whole carries little of its return.
+
+Two extensions would strengthen these conclusions. Personality measured before labor market entry would separate the effect of traits on schooling from the effect of schooling on traits. Linked employer–employee data would allow comparisons within firms and would show whether the direct effects reflect performance or pay setting.
+
+# Declaration of generative AI use {.unnumbered}
+
+Claude Code (Anthropic, 2026 releases) was used to edit the manuscript for language, style and readability and to develop the R code of the analytical pipeline that produces every number, table and figure from the public-use data. The research questions, design, model specifications, interpretation and conclusions are the author's. The author directed the tool, reviewed and tested the code, and reviewed and edited all text.
+
+# Disclosure statement {.unnumbered}
+
+The findings, interpretations, and conclusions expressed in this study are those of the author and do not necessarily reflect the views of any organization with which the author is affiliated.
+
+# Funding {.unnumbered}
+
+This research received no external funding.
+
+# Data availability statement {.unnumbered}
+
+This study uses the public-use files of the OECD Survey of Adult Skills (PIAAC), Cycle 2. The OECD provides them free of charge at <https://www.oecd.org/en/about/programmes/piaac/piaac-data.html>. The files are subject to the OECD terms of use and are not redistributed by the author. The R code that reproduces every number, table and figure from the downloaded files is available at <https://github.com/karavan88/LM-NonCognSkills-PIAAC>.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

@@ -1,0 +1,1086 @@
+{
+  "manifest_format_version": "1.0",
+  "base_draft_hash": "06c68709ebcd",
+  "blocks": [
+    {
+      "block_id": "B0001",
+      "old_hash": "26c605f5ed64",
+      "first_line_excerpt": "    Where do the returns to non-cognitive skills arise?"
+    },
+    {
+      "block_id": "B0002",
+      "old_hash": "6318dc62b7b0",
+      "first_line_excerpt": "                                         Garen Avanesian"
+    },
+    {
+      "block_id": "B0003",
+      "old_hash": "1ec99e88a184",
+      "first_line_excerpt": "                                                Abstract"
+    },
+    {
+      "block_id": "B0004",
+      "old_hash": "c6696d2e8056",
+      "first_line_excerpt": "          Personality predicts pay, but where the returns arise is less clear. …"
+    },
+    {
+      "block_id": "B0005",
+      "old_hash": "580310e6089e",
+      "first_line_excerpt": "Keywords: non-cognitive skills; personality; wages; education; PIAAC"
+    },
+    {
+      "block_id": "B0006",
+      "old_hash": "2dece45174fd",
+      "first_line_excerpt": "1    Introduction"
+    },
+    {
+      "block_id": "B0007",
+      "old_hash": "234481478221",
+      "first_line_excerpt": "                                                    1"
+    },
+    {
+      "block_id": "B0008",
+      "old_hash": "b509cc149a47",
+      "first_line_excerpt": "                                                2"
+    },
+    {
+      "block_id": "B0009",
+      "old_hash": "632ea7231524",
+      "first_line_excerpt": "2      Background and research questions"
+    },
+    {
+      "block_id": "B0010",
+      "old_hash": "dda1e83e93f2",
+      "first_line_excerpt": "2.2     Channels of the return"
+    },
+    {
+      "block_id": "B0011",
+      "old_hash": "12ee7be3b0ed",
+      "first_line_excerpt": "                                                  3"
+    },
+    {
+      "block_id": "B0012",
+      "old_hash": "be3e7fb27e46",
+      "first_line_excerpt": "2.3     Education: level, field and skills"
+    },
+    {
+      "block_id": "B0013",
+      "old_hash": "f727c0a06242",
+      "first_line_excerpt": "                                                 4"
+    },
+    {
+      "block_id": "B0014",
+      "old_hash": "266bc1ae1216",
+      "first_line_excerpt": "3    Data"
+    },
+    {
+      "block_id": "B0015",
+      "old_hash": "450fb6e27465",
+      "first_line_excerpt": "                                                 5"
+    },
+    {
+      "block_id": "B0016",
+      "old_hash": "8b567273ad66",
+      "first_line_excerpt": "4     Empirical approach"
+    },
+    {
+      "block_id": "B0017",
+      "old_hash": "b058729fad1a",
+      "first_line_excerpt": "                                               5"
+    },
+    {
+      "block_id": "B0018",
+      "old_hash": "21b3f0a65bb9",
+      "first_line_excerpt": "where 𝑇𝑖𝑗 are the 5 standardized traits and 𝑋𝑖 the baseline controls. The coeﬀi…"
+    },
+    {
+      "block_id": "B0019",
+      "old_hash": "a9ab004d9a4d",
+      "first_line_excerpt": "                                          𝛿𝑗𝑘 = ∑ 𝑎𝑗𝑚 𝑏𝑚 .                     …"
+    },
+    {
+      "block_id": "B0020",
+      "old_hash": "eb7cf1b6d1ef",
+      "first_line_excerpt": "The coeﬀicient 𝛽𝑗 is the direct effect: the return among workers with comparabl…"
+    },
+    {
+      "block_id": "B0021",
+      "old_hash": "f562c8ede4bf",
+      "first_line_excerpt": "                                                     6"
+    },
+    {
+      "block_id": "B0022",
+      "old_hash": "9b0acb1d399f",
+      "first_line_excerpt": "I report each component in % per SD and as a share of the total effect. PIAAC r…"
+    },
+    {
+      "block_id": "B0023",
+      "old_hash": "13d92ab13e02",
+      "first_line_excerpt": "4.2    Identification"
+    },
+    {
+      "block_id": "B0024",
+      "old_hash": "438625dea40f",
+      "first_line_excerpt": "                                                7"
+    },
+    {
+      "block_id": "B0025",
+      "old_hash": "cfe2cbb4df31",
+      "first_line_excerpt": "5     Results"
+    },
+    {
+      "block_id": "B0026",
+      "old_hash": "ce5733dfc8d9",
+      "first_line_excerpt": "5.2    Where the returns arise"
+    },
+    {
+      "block_id": "B0027",
+      "old_hash": "92f1db7ebae9",
+      "first_line_excerpt": "                                                8"
+    },
+    {
+      "block_id": "B0028",
+      "old_hash": "0074d370f439",
+      "first_line_excerpt": "          Mean"
+    },
+    {
+      "block_id": "B0029",
+      "old_hash": "788d1cc9cada",
+      "first_line_excerpt": "  b. Earnings decile, 19 countries"
+    },
+    {
+      "block_id": "B0030",
+      "old_hash": "ab3052fa4140",
+      "first_line_excerpt": "          Mean"
+    },
+    {
+      "block_id": "B0031",
+      "old_hash": "ff4b00103c40",
+      "first_line_excerpt": "                                      Country, p < .05        Country, p < .10 …"
+    },
+    {
+      "block_id": "B0032",
+      "old_hash": "8f94c9050f64",
+      "first_line_excerpt": "Figure 1: Total effect of each non-cognitive skill by country. Return per SD fr…"
+    },
+    {
+      "block_id": "B0033",
+      "old_hash": "4e9d25dfc7f5",
+      "first_line_excerpt": "                                                                    9"
+    },
+    {
+      "block_id": "B0034",
+      "old_hash": "df45f131861f",
+      "first_line_excerpt": "5.3    Which part of education carries the returns"
+    },
+    {
+      "block_id": "B0035",
+      "old_hash": "90e6ed6d0568",
+      "first_line_excerpt": "                                                10"
+    },
+    {
+      "block_id": "B0036",
+      "old_hash": "742ab5e25e07",
+      "first_line_excerpt": "         Mean"
+    },
+    {
+      "block_id": "B0037",
+      "old_hash": "a0674c56f52b",
+      "first_line_excerpt": "  b. Earnings decile, 7 added countries and mean of 19"
+    },
+    {
+      "block_id": "B0038",
+      "old_hash": "404ef8cfc2f8",
+      "first_line_excerpt": "    Mean of 19"
+    },
+    {
+      "block_id": "B0039",
+      "old_hash": "f1251ed880ed",
+      "first_line_excerpt": "                                         Education level                 Field …"
+    },
+    {
+      "block_id": "B0040",
+      "old_hash": "4c39e48cfd90",
+      "first_line_excerpt": "Figure 2: Where the returns arise: indirect effects of each non-cognitive skill…"
+    },
+    {
+      "block_id": "B0041",
+      "old_hash": "2aee372028af",
+      "first_line_excerpt": "                                                                               …"
+    },
+    {
+      "block_id": "B0042",
+      "old_hash": "d6aa2dfb56e5",
+      "first_line_excerpt": "5.4    Sensitivity and robustness"
+    },
+    {
+      "block_id": "B0043",
+      "old_hash": "51e757b9d541",
+      "first_line_excerpt": "                                                13"
+    },
+    {
+      "block_id": "B0044",
+      "old_hash": "633ee713e9b4",
+      "first_line_excerpt": "6     Discussion"
+    },
+    {
+      "block_id": "B0045",
+      "old_hash": "7e4d71604648",
+      "first_line_excerpt": "2003) and preferences for job attributes traded against pay (Rosen, 1986). The …"
+    },
+    {
+      "block_id": "B0046",
+      "old_hash": "64b97eb6ba0f",
+      "first_line_excerpt": "separate them. Conscientiousness lies between these patterns. About half of its…"
+    },
+    {
+      "block_id": "B0047",
+      "old_hash": "ca544b3061e1",
+      "first_line_excerpt": "                                                14"
+    },
+    {
+      "block_id": "B0048",
+      "old_hash": "d415d8f3e010",
+      "first_line_excerpt": "6.2    Limitations"
+    },
+    {
+      "block_id": "B0049",
+      "old_hash": "2c3f173a7105",
+      "first_line_excerpt": "7     Conclusion"
+    },
+    {
+      "block_id": "B0050",
+      "old_hash": "a2a07a74b52a",
+      "first_line_excerpt": "Declaration of generative AI use"
+    },
+    {
+      "block_id": "B0051",
+      "old_hash": "54a91acac7b0",
+      "first_line_excerpt": "                                                15"
+    },
+    {
+      "block_id": "B0052",
+      "old_hash": "5ad56655e5ff",
+      "first_line_excerpt": "Funding"
+    },
+    {
+      "block_id": "B0053",
+      "old_hash": "b9e4ee922995",
+      "first_line_excerpt": "Data availability statement"
+    },
+    {
+      "block_id": "B0054",
+      "old_hash": "9d20121b11c0",
+      "first_line_excerpt": "References"
+    },
+    {
+      "block_id": "B0055",
+      "old_hash": "f6bba42a9dac",
+      "first_line_excerpt": "Adamecz, A., Henderson, M. and Shure, N. (2024) “Intergenerational educational …"
+    },
+    {
+      "block_id": "B0056",
+      "old_hash": "236ec3707c8a",
+      "first_line_excerpt": "Alderotti, G., Rapallini, C. and Traverso, S. (2023) “The Big Five personality …"
+    },
+    {
+      "block_id": "B0057",
+      "old_hash": "dd6bdc6f1e1b",
+      "first_line_excerpt": "Allaire, J.J. et al. (2024) “Quarto.” Computer software. Available at: https://…"
+    },
+    {
+      "block_id": "B0058",
+      "old_hash": "d88b512ca0dd",
+      "first_line_excerpt": "Almlund, M. et al. (2011) “Personality psychology and economics,” in E.A. Hanus…"
+    },
+    {
+      "block_id": "B0059",
+      "old_hash": "f04a8e9262fd",
+      "first_line_excerpt": "Anghel, B. and Balart, P. (2017) “Non-cognitive skills and individual earnings:…"
+    },
+    {
+      "block_id": "B0060",
+      "old_hash": "d4dc93ab2407",
+      "first_line_excerpt": "Angrist, J.D. and Pischke, J.-S. (2009) Mostly harmless econometrics: An empiri…"
+    },
+    {
+      "block_id": "B0061",
+      "old_hash": "007b82679b2f",
+      "first_line_excerpt": "Autor, D.H. and Handel, M.J. (2013) “Putting tasks to the test: Human capital, …"
+    },
+    {
+      "block_id": "B0062",
+      "old_hash": "c1016fda1d17",
+      "first_line_excerpt": "                                                16"
+    },
+    {
+      "block_id": "B0063",
+      "old_hash": "bc61da0faa29",
+      "first_line_excerpt": "Babcock, L. and Laschever, S. (2003) Women don’t ask: Negotiation and the gende…"
+    },
+    {
+      "block_id": "B0064",
+      "old_hash": "837b70a7d00b",
+      "first_line_excerpt": "Barrick, M.R. and Mount, M.K. (1991) “The Big Five personality dimensions and j…"
+    },
+    {
+      "block_id": "B0065",
+      "old_hash": "e970552ed4cf",
+      "first_line_excerpt": "Bills, D.B. (2003) “Credentials, signals, and screens: Explaining the relations…"
+    },
+    {
+      "block_id": "B0066",
+      "old_hash": "28e36c60485e",
+      "first_line_excerpt": "Borghans, L., Weel, B. ter and Weinberg, B.A. (2008) “Interpersonal styles and …"
+    },
+    {
+      "block_id": "B0067",
+      "old_hash": "744ed21306b3",
+      "first_line_excerpt": "Bowles, S. and Gintis, H. (1976) Schooling in capitalist America: Educational r…"
+    },
+    {
+      "block_id": "B0068",
+      "old_hash": "ae457f5a3774",
+      "first_line_excerpt": "Busso, M., Montaño, S. and Muñoz-Morales, J. (2025) “Unbundling returns to post…"
+    },
+    {
+      "block_id": "B0069",
+      "old_hash": "e1dcf6ab130b",
+      "first_line_excerpt": "Castilla, E.J. (2008) “Gender, race, and meritocracy in organizational careers,…"
+    },
+    {
+      "block_id": "B0070",
+      "old_hash": "53e14c3ac7d2",
+      "first_line_excerpt": "Cobb-Clark, D.A. and Schurer, S. (2012) “The stability of big-five personality …"
+    },
+    {
+      "block_id": "B0071",
+      "old_hash": "f1537b0266c3",
+      "first_line_excerpt": "Cobb-Clark, D.A. and Tan, M. (2011) “Noncognitive skills, occupational attainme…"
+    },
+    {
+      "block_id": "B0072",
+      "old_hash": "d58d322b12fa",
+      "first_line_excerpt": "Collins, R. (1979) The credential society: An historical sociology of education…"
+    },
+    {
+      "block_id": "B0073",
+      "old_hash": "72eaefea4cb4",
+      "first_line_excerpt": "Cunha, F. and Heckman, J. (2007) “The technology of skill formation,” American …"
+    },
+    {
+      "block_id": "B0074",
+      "old_hash": "94d8ab79c3e5",
+      "first_line_excerpt": "Cunha, F. and Heckman, J.J. (2008) “Formulating, identifying and estimating the…"
+    },
+    {
+      "block_id": "B0075",
+      "old_hash": "d4611b80daf7",
+      "first_line_excerpt": "Deming, D.J. (2017) “The growing importance of social skills in the labor marke…"
+    },
+    {
+      "block_id": "B0076",
+      "old_hash": "6b113dfbf388",
+      "first_line_excerpt": "                                               17"
+    },
+    {
+      "block_id": "B0077",
+      "old_hash": "78cef99f09a7",
+      "first_line_excerpt": "Gillen, B., Snowberg, E. and Yariv, L. (2019) “Experimenting with measurement e…"
+    },
+    {
+      "block_id": "B0078",
+      "old_hash": "97d3b175e7f2",
+      "first_line_excerpt": "Hanushek, E.A. et al. (2015) “Returns to skills around the world: Evidence from…"
+    },
+    {
+      "block_id": "B0079",
+      "old_hash": "11822cec37f7",
+      "first_line_excerpt": "Heckman, J.J. and Sedlacek, G. (1985) “Heterogeneity, aggregation, and market w…"
+    },
+    {
+      "block_id": "B0080",
+      "old_hash": "ca0d866ba5a3",
+      "first_line_excerpt": "Heckman, J.J., Stixrud, J. and Urzua, S. (2006) “The effects of cognitive and n…"
+    },
+    {
+      "block_id": "B0081",
+      "old_hash": "136da2ae0a9a",
+      "first_line_excerpt": "Humburg, M. (2017) “Personality and field of study choice in university,” Educa…"
+    },
+    {
+      "block_id": "B0082",
+      "old_hash": "9aa0a5877e42",
+      "first_line_excerpt": "Imai, K., Keele, L. and Yamamoto, T. (2010) “Identification, inference and sens…"
+    },
+    {
+      "block_id": "B0083",
+      "old_hash": "e43f19c6d2ce",
+      "first_line_excerpt": "Imai, K. and Yamamoto, T. (2013) “Identification and sensitivity analysis for m…"
+    },
+    {
+      "block_id": "B0084",
+      "old_hash": "084693687106",
+      "first_line_excerpt": "Judge, T.A., Livingston, B.A. and Hurst, C. (2012) “Do nice guys—and gals—reall…"
+    },
+    {
+      "block_id": "B0085",
+      "old_hash": "cc0bddc099a6",
+      "first_line_excerpt": "Knuth, D.E. (1984) “Literate programming,” The Computer Journal, 27(2), pp. 97–…"
+    },
+    {
+      "block_id": "B0086",
+      "old_hash": "b28e325523cd",
+      "first_line_excerpt": "Krueger, A.B. and Summers, L.H. (1988) “Eﬀiciency wages and the inter-industry …"
+    },
+    {
+      "block_id": "B0087",
+      "old_hash": "83c5d02e6936",
+      "first_line_excerpt": "Maczulskij, T. and Viinikainen, J. (2024) “Personality and public sector employ…"
+    },
+    {
+      "block_id": "B0088",
+      "old_hash": "3e00d9d9625b",
+      "first_line_excerpt": "Mincer, J. (1974) Schooling, experience, and earnings. New York: National Burea…"
+    },
+    {
+      "block_id": "B0089",
+      "old_hash": "f5a209a7fe01",
+      "first_line_excerpt": "Moutafi, J., Furnham, A. and Paltiel, L. (2004) “Why is conscientiousness negat…"
+    },
+    {
+      "block_id": "B0090",
+      "old_hash": "feac44c57e78",
+      "first_line_excerpt": "                                              18"
+    },
+    {
+      "block_id": "B0091",
+      "old_hash": "f21db4cd2abc",
+      "first_line_excerpt": "Ng, T.W.H. et al. (2005) “Predictors of objective and subjective career success…"
+    },
+    {
+      "block_id": "B0092",
+      "old_hash": "2d63c00b85b2",
+      "first_line_excerpt": "OECD (2016) Technical report of the survey of adult skills (PIAAC). 2nd ed. Par…"
+    },
+    {
+      "block_id": "B0093",
+      "old_hash": "cc14d1e76ba6",
+      "first_line_excerpt": "OECD (2024) Do adults have the skills they need to thrive in a changing world? …"
+    },
+    {
+      "block_id": "B0094",
+      "old_hash": "f0cef2ae35a1",
+      "first_line_excerpt": "Oster, E. (2019) “Unobservable selection and coeﬀicient stability: Theory and e…"
+    },
+    {
+      "block_id": "B0095",
+      "old_hash": "e77599fcb4bb",
+      "first_line_excerpt": "Poropat, A.E. (2009) “A meta-analysis of the five-factor model of personality a…"
+    },
+    {
+      "block_id": "B0096",
+      "old_hash": "cc05504d3e4c",
+      "first_line_excerpt": "R Core Team (2026) R: A language and environment for statistical computing. Vie…"
+    },
+    {
+      "block_id": "B0097",
+      "old_hash": "93fa162ed878",
+      "first_line_excerpt": "Rammstedt, B., Danner, D. and Martin, S. (2016) “The association between person…"
+    },
+    {
+      "block_id": "B0098",
+      "old_hash": "6d8cdce4b01e",
+      "first_line_excerpt": "Roberts, B.W., Wood, D. and Smith, J.L. (2005) “Evaluating five factor theory a…"
+    },
+    {
+      "block_id": "B0099",
+      "old_hash": "507f020482c5",
+      "first_line_excerpt": "Rosen, S. (1986) “The theory of equalizing differences,” in O. Ashenfelter and …"
+    },
+    {
+      "block_id": "B0100",
+      "old_hash": "0c16d7a0ddc3",
+      "first_line_excerpt": "Soto, C.J. and John, O.P. (2017) “Short and extra-short forms of the Big Five I…"
+    },
+    {
+      "block_id": "B0101",
+      "old_hash": "364b6f3e00b7",
+      "first_line_excerpt": "Spence, M. (1973) “Job market signaling,” Quarterly Journal of Economics, 87(3)…"
+    },
+    {
+      "block_id": "B0102",
+      "old_hash": "a7d6f331444e",
+      "first_line_excerpt": "374. Available at: https://doi.org/10.2307/1882010."
+    },
+    {
+      "block_id": "B0103",
+      "old_hash": "11c1c1ea3970",
+      "first_line_excerpt": "Tingley, D. et al. (2014) “Mediation: R package for causal mediation analysis,”…"
+    },
+    {
+      "block_id": "B0104",
+      "old_hash": "50c2fcfb54d2",
+      "first_line_excerpt": "                                              19"
+    },
+    {
+      "block_id": "B0105",
+      "old_hash": "c7d7d0ad74ae",
+      "first_line_excerpt": "APPENDIX"
+    },
+    {
+      "block_id": "B0106",
+      "old_hash": "75c7613dc75e",
+      "first_line_excerpt": "Appendix"
+    },
+    {
+      "block_id": "B0107",
+      "old_hash": "fad3b1e904a1",
+      "first_line_excerpt": "A. Sample construction"
+    },
+    {
+      "block_id": "B0108",
+      "old_hash": "a09d31b01f0c",
+      "first_line_excerpt": "B. Country-level estimates"
+    },
+    {
+      "block_id": "B0109",
+      "old_hash": "364af0e60943",
+      "first_line_excerpt": "                                                              1"
+    },
+    {
+      "block_id": "B0110",
+      "old_hash": "9436d68b5084",
+      "first_line_excerpt": "Notes: Total effect (regression with the baseline controls and the 5 non-cognit…"
+    },
+    {
+      "block_id": "B0111",
+      "old_hash": "43a94d2d72db",
+      "first_line_excerpt": "                                                                 2"
+    },
+    {
+      "block_id": "B0112",
+      "old_hash": "a87b98223d97",
+      "first_line_excerpt": "    Notes: Average indirect effect through each block of mediators and average …"
+    },
+    {
+      "block_id": "B0113",
+      "old_hash": "8e672fbfa80f",
+      "first_line_excerpt": "5"
+    },
+    {
+      "block_id": "B0114",
+      "old_hash": "a0f29635b196",
+      "first_line_excerpt": "Notes: Total effect (regression with the baseline controls and the 5 non-cognit…"
+    },
+    {
+      "block_id": "B0115",
+      "old_hash": "d59547c9f485",
+      "first_line_excerpt": "                                                                 6"
+    },
+    {
+      "block_id": "B0116",
+      "old_hash": "fd4ae8845358",
+      "first_line_excerpt": "     Notes: Average indirect effect through each block of mediators and average…"
+    },
+    {
+      "block_id": "B0117",
+      "old_hash": "60882115543c",
+      "first_line_excerpt": "10"
+    },
+    {
+      "block_id": "B0118",
+      "old_hash": "f2e1aa3301dc",
+      "first_line_excerpt": "                                                              11"
+    },
+    {
+      "block_id": "B0119",
+      "old_hash": "6de18eda2e93",
+      "first_line_excerpt": "D. Robustness"
+    },
+    {
+      "block_id": "B0120",
+      "old_hash": "f3687acc1e45",
+      "first_line_excerpt": "                                                             12"
+    },
+    {
+      "block_id": "B0121",
+      "old_hash": "ea359ecced60",
+      "first_line_excerpt": "                  Main estimate"
+    },
+    {
+      "block_id": "B0122",
+      "old_hash": "1952b38d711a",
+      "first_line_excerpt": "   Numeracy instead of literacy"
+    },
+    {
+      "block_id": "B0123",
+      "old_hash": "edb2a8ca80cc",
+      "first_line_excerpt": "         Literacy and numeracy"
+    },
+    {
+      "block_id": "B0124",
+      "old_hash": "8205b87526db",
+      "first_line_excerpt": "           Untrimmed earnings"
+    },
+    {
+      "block_id": "B0125",
+      "old_hash": "569b0a86b79d",
+      "first_line_excerpt": "      Earnings without bonuses"
+    },
+    {
+      "block_id": "B0126",
+      "old_hash": "f87b13d1a572",
+      "first_line_excerpt": "                 Without Poland"
+    },
+    {
+      "block_id": "B0127",
+      "old_hash": "015b687a1f93",
+      "first_line_excerpt": " Six-item countries, uncorrected"
+    },
+    {
+      "block_id": "B0128",
+      "old_hash": "13dd84305f8b",
+      "first_line_excerpt": " Six-item countries, split-half IV"
+    },
+    {
+      "block_id": "B0129",
+      "old_hash": "b7ea64235207",
+      "first_line_excerpt": "                                     0          5        0   2    4    6     −4…"
+    },
+    {
+      "block_id": "B0130",
+      "old_hash": "bb7c47bc1f06",
+      "first_line_excerpt": "Figure A1: Adjusted wage-regression estimates (net of education and cognitive s…"
+    },
+    {
+      "block_id": "B0131",
+      "old_hash": "90e353423767",
+      "first_line_excerpt": "                                                                      13"
+    },
+    {
+      "block_id": "B0132",
+      "old_hash": "be57821a6bb1",
+      "first_line_excerpt": " Indirect effect through industry (mediate)"
+    },
+    {
+      "block_id": "B0133",
+      "old_hash": "22822de92bdb",
+      "first_line_excerpt": "                           Mining (+19%)"
+    },
+    {
+      "block_id": "B0134",
+      "old_hash": "7a84dd69767b",
+      "first_line_excerpt": "               Finance, insurance (+16%)"
+    },
+    {
+      "block_id": "B0135",
+      "old_hash": "21738c2e740a",
+      "first_line_excerpt": "     Information, communication (+13%)"
+    },
+    {
+      "block_id": "B0136",
+      "old_hash": "e8d8913a8cf6",
+      "first_line_excerpt": "                   Electricity, gas (+13%)"
+    },
+    {
+      "block_id": "B0137",
+      "old_hash": "f7b9674ea3f6",
+      "first_line_excerpt": "                    Extraterritorial (+12%)"
+    },
+    {
+      "block_id": "B0138",
+      "old_hash": "49a3fdafefdb",
+      "first_line_excerpt": "                       Construction (+6%)"
+    },
+    {
+      "block_id": "B0139",
+      "old_hash": "ad5f12cb805b",
+      "first_line_excerpt": "                 Transport, storage (+3%)"
+    },
+    {
+      "block_id": "B0140",
+      "old_hash": "6b2afad1822e",
+      "first_line_excerpt": "                     Manufacturing (+2%)"
+    },
+    {
+      "block_id": "B0141",
+      "old_hash": "4ca61c76c82d",
+      "first_line_excerpt": "              Professional, scientific (0%)"
+    },
+    {
+      "block_id": "B0142",
+      "old_hash": "ec477ba7af76",
+      "first_line_excerpt": "                        Water, waste (0%)"
+    },
+    {
+      "block_id": "B0143",
+      "old_hash": "5e53ad638e00",
+      "first_line_excerpt": "                         Real estate (0%)"
+    },
+    {
+      "block_id": "B0144",
+      "old_hash": "b6fdcc7744ab",
+      "first_line_excerpt": "                  Wholesale, retail (−2%)"
+    },
+    {
+      "block_id": "B0145",
+      "old_hash": "8cb0aa2fa40f",
+      "first_line_excerpt": "                     Other services (−3%)"
+    },
+    {
+      "block_id": "B0146",
+      "old_hash": "2df7ef1ba1b8",
+      "first_line_excerpt": "             Public administration (−3%)"
+    },
+    {
+      "block_id": "B0147",
+      "old_hash": "6af3bc8cb00a",
+      "first_line_excerpt": "            Administrative support (−4%)"
+    },
+    {
+      "block_id": "B0148",
+      "old_hash": "9278331a714a",
+      "first_line_excerpt": "                Health, social work (−4%)"
+    },
+    {
+      "block_id": "B0149",
+      "old_hash": "3df9d0174927",
+      "first_line_excerpt": "             Accommodation, food (−6%)"
+    },
+    {
+      "block_id": "B0150",
+      "old_hash": "f0ad432d8aba",
+      "first_line_excerpt": "                        Agriculture (−7%)"
+    },
+    {
+      "block_id": "B0151",
+      "old_hash": "5a115a8b4cef",
+      "first_line_excerpt": "                         Education (−8%)"
+    },
+    {
+      "block_id": "B0152",
+      "old_hash": "db744658ee42",
+      "first_line_excerpt": "                   Arts, recreation (−11%)"
+    },
+    {
+      "block_id": "B0153",
+      "old_hash": "b2ea4d5d1023",
+      "first_line_excerpt": "        Households as employers (−12%)"
+    },
+    {
+      "block_id": "B0154",
+      "old_hash": "9f6d36a1e86a",
+      "first_line_excerpt": "                                              −0.2   0     0.2      −0.2   0   …"
+    },
+    {
+      "block_id": "B0155",
+      "old_hash": "8d33719acfa1",
+      "first_line_excerpt": "Figure A2: Indirect effect through industry, split by industry. For each ISIC R…"
+    },
+    {
+      "block_id": "B0156",
+      "old_hash": "4d9a1139727a",
+      "first_line_excerpt": "                                                                            14"
+    },
+    {
+      "block_id": "B0157",
+      "old_hash": "a8b124a9c646",
+      "first_line_excerpt": "Table A8: Indirect effect of each non-cognitive skill through industry: without…"
+    },
+    {
+      "block_id": "B0158",
+      "old_hash": "40e060d97cd4",
+      "first_line_excerpt": "                                                               15"
+    },
+    {
+      "block_id": "B0159",
+      "old_hash": "971d2ff6a3fa",
+      "first_line_excerpt": "                                                                  16"
+    },
+    {
+      "block_id": "B0160",
+      "old_hash": "d40eed698d1b",
+      "first_line_excerpt": "                                                                17"
+    },
+    {
+      "block_id": "B0161",
+      "old_hash": "f87a00efbc37",
+      "first_line_excerpt": "                                                            18"
+    },
+    {
+      "block_id": "B0162",
+      "old_hash": "684f4df6f528",
+      "first_line_excerpt": "                                                                               …"
+    },
+    {
+      "block_id": "B0163",
+      "old_hash": "5ffdd33d77ff",
+      "first_line_excerpt": " Education term of the indirect effect"
+    },
+    {
+      "block_id": "B0164",
+      "old_hash": "3ff3544c47e7",
+      "first_line_excerpt": "                                                       −15             −10     …"
+    },
+    {
+      "block_id": "B0165",
+      "old_hash": "38ab9b2b984e",
+      "first_line_excerpt": " through industry, per SD of the skill"
+    },
+    {
+      "block_id": "B0166",
+      "old_hash": "ebdcf524afe2",
+      "first_line_excerpt": "                                                                               …"
+    },
+    {
+      "block_id": "B0167",
+      "old_hash": "8403ee6cd3c2",
+      "first_line_excerpt": "                                                                               …"
+    },
+    {
+      "block_id": "B0168",
+      "old_hash": "d97d04c4586f",
+      "first_line_excerpt": "Figure A3: Education term of the indirect effect through industry and the wage …"
+    },
+    {
+      "block_id": "B0169",
+      "old_hash": "92ec49a782df",
+      "first_line_excerpt": "F. Stepwise estimates and the order of entry"
+    },
+    {
+      "block_id": "B0170",
+      "old_hash": "90c31b42e35e",
+      "first_line_excerpt": "                                                                               …"
+    },
+    {
+      "block_id": "B0171",
+      "old_hash": "b246a8345002",
+      "first_line_excerpt": "G. Sensitivity to unobserved confounding"
+    },
+    {
+      "block_id": "B0172",
+      "old_hash": "14867ba3539f",
+      "first_line_excerpt": "                                                              20"
+    },
+    {
+      "block_id": "B0173",
+      "old_hash": "d16d55e63392",
+      "first_line_excerpt": "Figure A4 reports the sensitivity analysis of Imai, Keele and Yamamoto (2010) f…"
+    },
+    {
+      "block_id": "B0174",
+      "old_hash": "ad28dd5e1d0f",
+      "first_line_excerpt": "                                                              21"
+    },
+    {
+      "block_id": "B0175",
+      "old_hash": "78a34ac21087",
+      "first_line_excerpt": "                                                         Chile"
+    },
+    {
+      "block_id": "B0176",
+      "old_hash": "b5859fc62178",
+      "first_line_excerpt": "                                                         Mean"
+    },
+    {
+      "block_id": "B0177",
+      "old_hash": "bde759ef3d28",
+      "first_line_excerpt": "                                                                  b. How much o…"
+    },
+    {
+      "block_id": "B0178",
+      "old_hash": "2a995877561f",
+      "first_line_excerpt": "  Share of the indirect effect that remains (%)"
+    },
+    {
+      "block_id": "B0179",
+      "old_hash": "4a6f34748f1d",
+      "first_line_excerpt": "                                                            75"
+    },
+    {
+      "block_id": "B0180",
+      "old_hash": "96aa06cb003a",
+      "first_line_excerpt": "                                                            50"
+    },
+    {
+      "block_id": "B0181",
+      "old_hash": "f0cda8217390",
+      "first_line_excerpt": "                                                            25"
+    },
+    {
+      "block_id": "B0182",
+      "old_hash": "77022cd77294",
+      "first_line_excerpt": "                                                             0"
+    },
+    {
+      "block_id": "B0183",
+      "old_hash": "8c5fa0d20f87",
+      "first_line_excerpt": "                                                                               …"
+    },
+    {
+      "block_id": "B0184",
+      "old_hash": "38cce5c327a7",
+      "first_line_excerpt": "                                                                              E…"
+    },
+    {
+      "block_id": "B0185",
+      "old_hash": "59e88b9e116f",
+      "first_line_excerpt": "Figure A4: Sensitivity of the indirect effects to unobserved confounding of the…"
+    },
+    {
+      "block_id": "B0186",
+      "old_hash": "a9343dd7362d",
+      "first_line_excerpt": "                                                                               …"
+    },
+    {
+      "block_id": "B0187",
+      "old_hash": "e9359492f7fa",
+      "first_line_excerpt": "Table A14: Interactions between each non-cognitive skill and cognitive skills, …"
+    },
+    {
+      "block_id": "B0188",
+      "old_hash": "67d4c298e5ef",
+      "first_line_excerpt": "                                                                23"
+    },
+    {
+      "block_id": "B0189",
+      "old_hash": "ea041e856f04",
+      "first_line_excerpt": "          Mean"
+    },
+    {
+      "block_id": "B0190",
+      "old_hash": "de147ff58870",
+      "first_line_excerpt": "  b. Earnings decile, 19 countries"
+    },
+    {
+      "block_id": "B0191",
+      "old_hash": "f31044cbf385",
+      "first_line_excerpt": "          Mean"
+    },
+    {
+      "block_id": "B0192",
+      "old_hash": "b58080d1ab47",
+      "first_line_excerpt": "                                      Country, p < .05       Country, p < .10  …"
+    },
+    {
+      "block_id": "B0193",
+      "old_hash": "8bf13830a408",
+      "first_line_excerpt": "Figure A5: Interaction between each non-cognitive skill and the joint index of …"
+    },
+    {
+      "block_id": "B0194",
+      "old_hash": "332a748a14ad",
+      "first_line_excerpt": "                                                                   24"
+    },
+    {
+      "block_id": "B0195",
+      "old_hash": "7a2f01bb0363",
+      "first_line_excerpt": "Table A16 asks whether a skill pays more in jobs that demand it. Each skill is …"
+    },
+    {
+      "block_id": "B0196",
+      "old_hash": "4c90a0db0214",
+      "first_line_excerpt": "Table A16: Does the return to a non-cognitive skill depend on job demands? Matc…"
+    },
+    {
+      "block_id": "B0197",
+      "old_hash": "03fd6aed1e11",
+      "first_line_excerpt": "* p < 0.10, ** p < 0.05, *** p < 0.01. Notes: Positive control: numeracy (per 5…"
+    },
+    {
+      "block_id": "B0198",
+      "old_hash": "f65c9d56bc1b",
+      "first_line_excerpt": "The match premium is the mean of the 5 matched skill × demand interactions minu…"
+    },
+    {
+      "block_id": "B0199",
+      "old_hash": "5ef930d1489f",
+      "first_line_excerpt": "                                                                 25"
+    },
+    {
+      "block_id": "B0200",
+      "old_hash": "b4512da2e1b5",
+      "first_line_excerpt": "Table A17: Do workers with a non-cognitive skill perform its matched task? Asso…"
+    },
+    {
+      "block_id": "B0201",
+      "old_hash": "0cdf24dd3a8e",
+      "first_line_excerpt": "* p < 0.10, ** p < 0.05, *** p < 0.01. Notes: Coeﬀicient on the non-cognitive s…"
+    },
+    {
+      "block_id": "B0202",
+      "old_hash": "138b57d2060f",
+      "first_line_excerpt": "non-cognitive skills, the baseline, education, and the literacy quadratic; mean…"
+    },
+    {
+      "block_id": "B0203",
+      "old_hash": "c3ad2086da62",
+      "first_line_excerpt": "J. Fields of study"
+    },
+    {
+      "block_id": "B0204",
+      "old_hash": "0de14b672f90",
+      "first_line_excerpt": "                                                              26"
+    },
+    {
+      "block_id": "B0205",
+      "old_hash": "0dbebe666242",
+      "first_line_excerpt": "K. Do the returns vary with the level of education?"
+    },
+    {
+      "block_id": "B0206",
+      "old_hash": "01f030f8ec60",
+      "first_line_excerpt": "                                                              27"
+    },
+    {
+      "block_id": "B0207",
+      "old_hash": "5726c6ab7a53",
+      "first_line_excerpt": "                                                               28"
+    },
+    {
+      "block_id": "B0208",
+      "old_hash": "aeb55e52c9cb",
+      "first_line_excerpt": "                                                               29"
+    },
+    {
+      "block_id": "B0209",
+      "old_hash": "f969e393a5e3",
+      "first_line_excerpt": "Deming, D.J. (2017) “The growing importance of social skills in the labor marke…"
+    },
+    {
+      "block_id": "B0210",
+      "old_hash": "8ad3b1c14ec0",
+      "first_line_excerpt": "Gillen, B., Snowberg, E. and Yariv, L. (2019) “Experimenting with measurement e…"
+    },
+    {
+      "block_id": "B0211",
+      "old_hash": "21abd13c9005",
+      "first_line_excerpt": "Imai, K., Keele, L. and Yamamoto, T. (2010) “Identification, inference and sens…"
+    },
+    {
+      "block_id": "B0212",
+      "old_hash": "8078d8ff3f35",
+      "first_line_excerpt": "Nizalova, O.Y. and Murtazashvili, I. (2016) “Exogenous treatment and endogenous…"
+    },
+    {
+      "block_id": "B0213",
+      "old_hash": "e47babf4ddea",
+      "first_line_excerpt": "Oster, E. (2019) “Unobservable selection and coeﬀicient stability: Theory and e…"
+    },
+    {
+      "block_id": "B0214",
+      "old_hash": "5d0a39e9ec71",
+      "first_line_excerpt": "Roberts, B.W., Wood, D. and Smith, J.L. (2005) “Evaluating five factor theory a…"
+    },
+    {
+      "block_id": "B0215",
+      "old_hash": "22d298c9b3fc",
+      "first_line_excerpt": "Weinberger, C.J. (2014) “The increasing complementarity between cognitive and s…"
+    },
+    {
+      "block_id": "B0216",
+      "old_hash": "36269727928f",
+      "first_line_excerpt": "                                                   30"
+    }
+  ]
+}

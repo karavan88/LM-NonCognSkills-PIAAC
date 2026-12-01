@@ -1,0 +1,2242 @@
+{
+  "editorial_decision": "Major Revision",
+  "reviewer_reports": [
+    {
+      "reviewer_id": "EIC",
+      "role": "eic",
+      "criterion_judgements": [
+        {
+          "criterion_id": "D1",
+          "criterion_source": "reviewer/reviewer_full/v2#D1",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D2",
+          "criterion_source": "reviewer/reviewer_full/v2#D2",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D3",
+          "criterion_source": "reviewer/reviewer_full/v2#D3",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D4",
+          "criterion_source": "reviewer/reviewer_full/v2#D4",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D5",
+          "criterion_source": "reviewer/reviewer_full/v2#D5",
+          "judgement_scale": "sprint_contract",
+          "judgement": "warn",
+          "evidence_anchors": [
+            {
+              "anchor_type": "text",
+              "locator": "§6.1, “What a qualification certifies for these workers is persistence more than tested skill.”",
+              "quote": "What a qualification certifies for these workers is persistence more than tested skill."
+            },
+            {
+              "anchor_type": "text",
+              "locator": "§6.1, “a common instrument shows that the order holds across countries.”",
+              "quote": "a common instrument shows that the order holds across countries."
+            },
+            {
+              "anchor_type": "text",
+              "locator": "§6.2, “The estimates are causal only under the assumptions of Section 4.3”.",
+              "quote": "The estimates are causal only under the assumptions of Section 4.3"
+            },
+            {
+              "anchor_type": "text",
+              "locator": "§7, “The total returns range from 3.9% per SD for emotional stability to −0.7% for agreeableness.”",
+              "quote": "The total returns range from 3.9% per SD for emotional stability to −0.7% for agreeableness."
+            }
+          ],
+          "rationale": "See original report dimension trigger and Review Body.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": true,
+          "decision_bearing_reason": "Eligible assessed value enters role-scoped sprint arithmetic."
+        },
+        {
+          "criterion_id": "D6",
+          "criterion_source": "reviewer/reviewer_full/v2#D6",
+          "judgement_scale": "sprint_contract",
+          "judgement": "block",
+          "evidence_anchors": [
+            {
+              "anchor_type": "text",
+              "locator": "§6.1, “What a qualification certifies for these workers is persistence more than tested skill.”",
+              "quote": "What a qualification certifies for these workers is persistence more than tested skill."
+            },
+            {
+              "anchor_type": "text",
+              "locator": "§6.1, “a common instrument shows that the order holds across countries.”",
+              "quote": "a common instrument shows that the order holds across countries."
+            },
+            {
+              "anchor_type": "text",
+              "locator": "§6.2, “The estimates are causal only under the assumptions of Section 4.3”.",
+              "quote": "The estimates are causal only under the assumptions of Section 4.3"
+            },
+            {
+              "anchor_type": "text",
+              "locator": "§7, “The total returns range from 3.9% per SD for emotional stability to −0.7% for agreeableness.”",
+              "quote": "The total returns range from 3.9% per SD for emotional stability to −0.7% for agreeableness."
+            }
+          ],
+          "rationale": "See original report dimension trigger and Review Body.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": true,
+          "decision_bearing_reason": "Eligible assessed value enters role-scoped sprint arithmetic."
+        }
+      ],
+      "strengths": [
+        {
+          "description": "A useful disaggregation of education",
+          "evidence_anchor": {
+            "anchor_type": "table",
+            "locator": "Table 2, Panel A, education total and the level, field and cognitive-skills rows for conscientiousness and open-mindedness."
+          }
+        },
+        {
+          "description": "Readers can distinguish the two earnings samples",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "§3, “The decile estimates are a separate replication on a coarser outcome”.",
+            "quote": "The decile estimates are a separate replication on a coarser outcome"
+          }
+        },
+        {
+          "description": "The unexplained component is not given a single mechanism",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "§2.2, “the model cannot separate the processes behind it.”",
+            "quote": "the model cannot separate the processes behind it."
+          }
+        }
+      ],
+      "weaknesses": [
+        {
+          "description": "The headline substantive contribution outruns its descriptive basis",
+          "type": "writing",
+          "severity": "major",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "§6.1, “What a qualification certifies for these workers is persistence more than tested skill.”",
+            "quote": "What a qualification certifies for these workers is persistence more than tested skill."
+          },
+          "confidence": 5,
+          "competence_basis": "editorial assessment of the claimed contribution against the manuscript's own limits."
+        },
+        {
+          "description": "The comparative claim should distinguish country means from common country patterns",
+          "type": "writing",
+          "severity": "minor",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "§6.1, “a common instrument shows that the order holds across countries.”",
+            "quote": "a common instrument shows that the order holds across countries."
+          },
+          "confidence": 5,
+          "competence_basis": "comparison of the claim with displayed country estimates."
+        },
+        {
+          "description": "Broken identification cross-references impede verification",
+          "type": "writing",
+          "severity": "minor",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "§6.2, “The estimates are causal only under the assumptions of Section 4.3”.",
+            "quote": "The estimates are causal only under the assumptions of Section 4.3"
+          },
+          "confidence": 5,
+          "competence_basis": "direct section-number check."
+        },
+        {
+          "description": "Repeated results displace interpretation under the word ceiling",
+          "type": "writing",
+          "severity": "minor",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "§7, “The total returns range from 3.9% per SD for emotional stability to −0.7% for agreeableness.”",
+            "quote": "The total returns range from 3.9% per SD for emotional stability to −0.7% for agreeableness."
+          },
+          "confidence": 5,
+          "competence_basis": "comparison of the introduction, results, discussion and conclusion."
+        }
+      ],
+      "questions": []
+    },
+    {
+      "reviewer_id": "R1",
+      "role": "methodology",
+      "criterion_judgements": [
+        {
+          "criterion_id": "D1",
+          "criterion_source": "reviewer/reviewer_full/v2#D1",
+          "judgement_scale": "sprint_contract",
+          "judgement": "block",
+          "evidence_anchors": [
+            {
+              "anchor_type": "text",
+              "locator": "§4.1, \"All other standard errors follow the PIAAC design.\"",
+              "quote": "All other standard errors follow the PIAAC design."
+            },
+            {
+              "anchor_type": "absence",
+              "locator": "§4.1 equations 2–3 and field-of-study paragraph",
+              "absence_scope": "an explicit field-adjustment transformation and corresponding allocation to education level",
+              "check_performed": "main methods, Table 2 notes, Tables A3 and A5 notes, and Appendix J with Table A18."
+            },
+            {
+              "anchor_type": "text",
+              "locator": "§6.2, \"The mediators are causally ordered, and the model treats them symmetrically.\"",
+              "quote": "The mediators are causally ordered, and the model treats them symmetrically."
+            },
+            {
+              "anchor_type": "figure",
+              "locator": "Figure A4, cumulative-block panels and caption, with the immediately preceding Appendix G model description."
+            },
+            {
+              "anchor_type": "table",
+              "locator": "Table A7, six-block model note and occupation/sector rows; Table A8, six-block note; Table A12, education categories and six-block note."
+            },
+            {
+              "anchor_type": "text",
+              "locator": "§5.4, \"The main estimates, and still more the interactions, are therefore conservative.\"",
+              "quote": "The main estimates, and still more the interactions, are therefore conservative."
+            },
+            {
+              "anchor_type": "table",
+              "locator": "Table A14, model-definition note and conscientiousness interaction rows, Panels A and B."
+            },
+            {
+              "anchor_type": "table",
+              "locator": "Table A13, pooled-sample delta note and country-specific sign-retention column."
+            }
+          ],
+          "rationale": "See original report dimension trigger and Review Body.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": true,
+          "decision_bearing_reason": "Eligible assessed value enters role-scoped sprint arithmetic."
+        },
+        {
+          "criterion_id": "D2",
+          "criterion_source": "reviewer/reviewer_full/v2#D2",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D3",
+          "criterion_source": "reviewer/reviewer_full/v2#D3",
+          "judgement_scale": "sprint_contract",
+          "judgement": "block",
+          "evidence_anchors": [
+            {
+              "anchor_type": "text",
+              "locator": "§4.1, \"All other standard errors follow the PIAAC design.\"",
+              "quote": "All other standard errors follow the PIAAC design."
+            },
+            {
+              "anchor_type": "absence",
+              "locator": "§4.1 equations 2–3 and field-of-study paragraph",
+              "absence_scope": "an explicit field-adjustment transformation and corresponding allocation to education level",
+              "check_performed": "main methods, Table 2 notes, Tables A3 and A5 notes, and Appendix J with Table A18."
+            },
+            {
+              "anchor_type": "text",
+              "locator": "§6.2, \"The mediators are causally ordered, and the model treats them symmetrically.\"",
+              "quote": "The mediators are causally ordered, and the model treats them symmetrically."
+            },
+            {
+              "anchor_type": "figure",
+              "locator": "Figure A4, cumulative-block panels and caption, with the immediately preceding Appendix G model description."
+            },
+            {
+              "anchor_type": "table",
+              "locator": "Table A7, six-block model note and occupation/sector rows; Table A8, six-block note; Table A12, education categories and six-block note."
+            },
+            {
+              "anchor_type": "text",
+              "locator": "§5.4, \"The main estimates, and still more the interactions, are therefore conservative.\"",
+              "quote": "The main estimates, and still more the interactions, are therefore conservative."
+            },
+            {
+              "anchor_type": "table",
+              "locator": "Table A14, model-definition note and conscientiousness interaction rows, Panels A and B."
+            },
+            {
+              "anchor_type": "table",
+              "locator": "Table A13, pooled-sample delta note and country-specific sign-retention column."
+            }
+          ],
+          "rationale": "See original report dimension trigger and Review Body.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": true,
+          "decision_bearing_reason": "Eligible assessed value enters role-scoped sprint arithmetic."
+        },
+        {
+          "criterion_id": "D4",
+          "criterion_source": "reviewer/reviewer_full/v2#D4",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D5",
+          "criterion_source": "reviewer/reviewer_full/v2#D5",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D6",
+          "criterion_source": "reviewer/reviewer_full/v2#D6",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        }
+      ],
+      "strengths": [
+        {
+          "description": "Comparable samples and transparent units",
+          "evidence_anchor": {
+            "anchor_type": "table",
+            "locator": "Table A1, sample-construction stages and wage-quality notes."
+          }
+        },
+        {
+          "description": "Visibility of offsetting components and country variation",
+          "evidence_anchor": {
+            "anchor_type": "table",
+            "locator": "Table 2, education components and signed shares, Panels A and B."
+          }
+        },
+        {
+          "description": "Interaction evidence is accompanied by sensitivity to influential countries",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "§5.4, \"The estimate is positive in 10 of the 12 countries and individually significant in 2.\"",
+            "quote": "The estimate is positive in 10 of the 12 countries and individually significant in 2."
+          }
+        }
+      ],
+      "weaknesses": [
+        {
+          "description": "Central mediation estimates require the survey and plausible-value inference used elsewhere",
+          "type": "methodology",
+          "severity": "major",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "§4.1, \"All other standard errors follow the PIAAC design.\"",
+            "quote": "All other standard errors follow the PIAAC design."
+          },
+          "confidence": 5,
+          "competence_basis": "PIAAC variance estimation and generated-regressor inference."
+        },
+        {
+          "description": "Reconcile the within-level field component with the stated additive identity",
+          "type": "methodology",
+          "severity": "major",
+          "evidence_anchor": {
+            "anchor_type": "absence",
+            "locator": "§4.1 equations 2–3 and field-of-study paragraph",
+            "absence_scope": "an explicit field-adjustment transformation and corresponding allocation to education level",
+            "check_performed": "main methods, Table 2 notes, Tables A3 and A5 notes, and Appendix J with Table A18."
+          },
+          "confidence": 5,
+          "competence_basis": "linear projection decompositions."
+        },
+        {
+          "description": "Order invariance does not identify independent educational pathways",
+          "type": "methodology",
+          "severity": "major",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "§6.2, \"The mediators are causally ordered, and the model treats them symmetrically.\"",
+            "quote": "The mediators are causally ordered, and the model treats them symmetrically."
+          },
+          "confidence": 5,
+          "competence_basis": "observational mediation and identification."
+        },
+        {
+          "description": "The reported mediator-sensitivity thresholds do not validate Table 2's separate channels",
+          "type": "methodology",
+          "severity": "major",
+          "evidence_anchor": {
+            "anchor_type": "figure",
+            "locator": "Figure A4, cumulative-block panels and caption, with the immediately preceding Appendix G model description."
+          },
+          "confidence": 5,
+          "competence_basis": "mediation sensitivity estimands."
+        },
+        {
+          "description": "Robustness descriptions overstate correspondence with the main specification",
+          "type": "methodology",
+          "severity": "minor",
+          "evidence_anchor": {
+            "anchor_type": "table",
+            "locator": "Table A7, six-block model note and occupation/sector rows; Table A8, six-block note; Table A12, education categories and six-block note."
+          },
+          "confidence": 5,
+          "competence_basis": "comparison of stated specifications and reported cells."
+        },
+        {
+          "description": "The split-half check does not establish conservative bias for every reported effect",
+          "type": "methodology",
+          "severity": "minor",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "§5.4, \"The main estimates, and still more the interactions, are therefore conservative.\"",
+            "quote": "The main estimates, and still more the interactions, are therefore conservative."
+          },
+          "confidence": 4,
+          "competence_basis": "errors-in-variables interpretation, without item-level validation."
+        },
+        {
+          "description": "Interaction checks do not make additive coefficients identified averages of heterogeneous effects",
+          "type": "methodology",
+          "severity": "minor",
+          "evidence_anchor": {
+            "anchor_type": "table",
+            "locator": "Table A14, model-definition note and conscientiousness interaction rows, Panels A and B."
+          },
+          "confidence": 4,
+          "competence_basis": "linear projection interpretation under omitted interactions."
+        },
+        {
+          "description": "Coefficient stability is conditional evidence, not a general pass on confounding",
+          "type": "methodology",
+          "severity": "minor",
+          "evidence_anchor": {
+            "anchor_type": "table",
+            "locator": "Table A13, pooled-sample delta note and country-specific sign-retention column."
+          },
+          "confidence": 4,
+          "competence_basis": "selection-sensitivity estimands."
+        }
+      ],
+      "questions": []
+    },
+    {
+      "reviewer_id": "R2",
+      "role": "domain",
+      "criterion_judgements": [
+        {
+          "criterion_id": "D1",
+          "criterion_source": "reviewer/reviewer_full/v2#D1",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D2",
+          "criterion_source": "reviewer/reviewer_full/v2#D2",
+          "judgement_scale": "sprint_contract",
+          "judgement": "block",
+          "evidence_anchors": [
+            {
+              "anchor_type": "text",
+              "locator": "§6.1, “What a qualification certifies for these workers is persistence more than tested skill.”",
+              "quote": "What a qualification certifies for these workers is persistence more than tested skill."
+            },
+            {
+              "anchor_type": "text",
+              "locator": "Appendix §K, “secondary vocational education (vocational upper secondary, post-secondary non-tertiary and professional tertiary programmes)”",
+              "quote": "secondary vocational education (vocational upper secondary, post-secondary non-tertiary and professional tertiary programmes)"
+            }
+          ],
+          "rationale": "See original report dimension trigger and Review Body.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": true,
+          "decision_bearing_reason": "Eligible assessed value enters role-scoped sprint arithmetic."
+        },
+        {
+          "criterion_id": "D3",
+          "criterion_source": "reviewer/reviewer_full/v2#D3",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D4",
+          "criterion_source": "reviewer/reviewer_full/v2#D4",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D5",
+          "criterion_source": "reviewer/reviewer_full/v2#D5",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D6",
+          "criterion_source": "reviewer/reviewer_full/v2#D6",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        }
+      ],
+      "strengths": [
+        {
+          "description": "Distinguishing attainment from field makes the educational contribution concrete",
+          "evidence_anchor": {
+            "anchor_type": "table",
+            "locator": "Table 2, Panel A, open-mindedness column, level of education, field of study and cognitive skills rows."
+          }
+        },
+        {
+          "description": "The educational heterogeneity analysis acknowledges its limits",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "Appendix §K, “these are descriptive comparisons of returns among workers at each level.”",
+            "quote": "these are descriptive comparisons of returns among workers at each level."
+          }
+        }
+      ],
+      "weaknesses": [
+        {
+          "description": "Attainment and adult literacy do not identify what credentials certify",
+          "type": "theory",
+          "severity": "major",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "§6.1, “What a qualification certifies for these workers is persistence more than tested skill.”",
+            "quote": "What a qualification certifies for these workers is persistence more than tested skill."
+          },
+          "confidence": 5,
+          "competence_basis": "substantive expertise in credential explanations and educational measurement; judgement concerns the meaning of the observed constructs, not estimator computation."
+        },
+        {
+          "description": "The supplementary vocational label includes post-secondary and tertiary qualifications",
+          "type": "theory",
+          "severity": "minor",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "Appendix §K, “secondary vocational education (vocational upper secondary, post-secondary non-tertiary and professional tertiary programmes)”",
+            "quote": "secondary vocational education (vocational upper secondary, post-secondary non-tertiary and professional tertiary programmes)"
+          },
+          "confidence": 5,
+          "competence_basis": "the inconsistency is explicit in the manuscript's own category definition."
+        }
+      ],
+      "questions": []
+    },
+    {
+      "reviewer_id": "R3",
+      "role": "perspective",
+      "criterion_judgements": [
+        {
+          "criterion_id": "D1",
+          "criterion_source": "reviewer/reviewer_full/v2#D1",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D2",
+          "criterion_source": "reviewer/reviewer_full/v2#D2",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D3",
+          "criterion_source": "reviewer/reviewer_full/v2#D3",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D4",
+          "criterion_source": "reviewer/reviewer_full/v2#D4",
+          "judgement_scale": "sprint_contract",
+          "judgement": "warn",
+          "evidence_anchors": [
+            {
+              "anchor_type": "text",
+              "locator": "§1, opening paragraph, \"because they raise productivity in school and at work\"",
+              "quote": "because they raise productivity in school and at work"
+            },
+            {
+              "anchor_type": "text",
+              "locator": "§5.4, measurement error paragraph, \"main estimates, and still more the interactions, are therefore conservative.\"",
+              "quote": "main estimates, and still more the interactions, are therefore conservative."
+            },
+            {
+              "anchor_type": "text",
+              "locator": "§5.2, tasks paragraph, \"Workers perform the tasks associated with their traits.\"",
+              "quote": "Workers perform the tasks associated with their traits."
+            },
+            {
+              "anchor_type": "text",
+              "locator": "Appendix §I, before Table A17, \"more consistent with selection into jobs\"",
+              "quote": "more consistent with selection into jobs"
+            }
+          ],
+          "rationale": "See original report dimension trigger and Review Body.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": true,
+          "decision_bearing_reason": "Eligible assessed value enters role-scoped sprint arithmetic."
+        },
+        {
+          "criterion_id": "D5",
+          "criterion_source": "reviewer/reviewer_full/v2#D5",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D6",
+          "criterion_source": "reviewer/reviewer_full/v2#D6",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        }
+      ],
+      "strengths": [
+        {
+          "description": "Residual wage differences are not equated with performance",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "§6.1, workplace explanations, \"The data cannot separate them.\"",
+            "quote": "The data cannot separate them."
+          }
+        },
+        {
+          "description": "The sample boundary is explicit",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "§6.2, employment and self-employment, \"The estimates do not cover these margins.\"",
+            "quote": "The estimates do not cover these margins."
+          }
+        },
+        {
+          "description": "Alternative task measures improve the substantive comparison",
+          "evidence_anchor": {
+            "anchor_type": "table",
+            "locator": "Appendix Table A17, own-report and job-cell demand columns for extraversion and open-mindedness."
+          }
+        }
+      ],
+      "weaknesses": [
+        {
+          "description": "Define the trait-to-skill translation without assuming productivity or trainability",
+          "type": "writing",
+          "severity": "minor",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "§1, opening paragraph, \"because they raise productivity in school and at work\"",
+            "quote": "because they raise productivity in school and at work"
+          },
+          "confidence": 5,
+          "competence_basis": "personality measurement and construct interpretation."
+        },
+        {
+          "description": "Limit the measurement-error conclusion to the evidence supplied",
+          "type": "writing",
+          "severity": "minor",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "§5.4, measurement error paragraph, \"main estimates, and still more the interactions, are therefore conservative.\"",
+            "quote": "main estimates, and still more the interactions, are therefore conservative."
+          },
+          "confidence": 4,
+          "competence_basis": "psychometric interpretation; estimator implementation not audited."
+        },
+        {
+          "description": "Restrict the task-sorting statement to the patterns that replicate",
+          "type": "writing",
+          "severity": "minor",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "§5.2, tasks paragraph, \"Workers perform the tasks associated with their traits.\"",
+            "quote": "Workers perform the tasks associated with their traits."
+          },
+          "confidence": 5,
+          "competence_basis": "occupational task and personality interpretation."
+        },
+        {
+          "description": "Tenure comparisons cannot resolve selection versus personality change",
+          "type": "writing",
+          "severity": "minor",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "Appendix §I, before Table A17, \"more consistent with selection into jobs\"",
+            "quote": "more consistent with selection into jobs"
+          },
+          "confidence": 4,
+          "competence_basis": "longitudinal personality and occupational selection interpretation."
+        }
+      ],
+      "questions": []
+    },
+    {
+      "reviewer_id": "DA",
+      "role": "da",
+      "criterion_judgements": [
+        {
+          "criterion_id": "D1",
+          "criterion_source": "reviewer/reviewer_full/v2#D1",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D2",
+          "criterion_source": "reviewer/reviewer_full/v2#D2",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D3",
+          "criterion_source": "reviewer/reviewer_full/v2#D3",
+          "judgement_scale": "sprint_contract",
+          "judgement": "block",
+          "evidence_anchors": [
+            {
+              "anchor_type": "text",
+              "locator": "Section 6.2, \"The mediators are causally ordered, and the model treats them symmetrically.\"",
+              "quote": "The mediators are causally ordered, and the model treats them symmetrically."
+            },
+            {
+              "anchor_type": "text",
+              "locator": "Section 6.1, \"What a qualification certifies for these workers is persistence more than tested skill.\"",
+              "quote": "What a qualification certifies for these workers is persistence more than tested skill."
+            },
+            {
+              "anchor_type": "text",
+              "locator": "Appendix G, Figure A4 introduction, \"these effects are not the block components of Table 2.\"",
+              "quote": "these effects are not the block components of Table 2."
+            }
+          ],
+          "rationale": "See original report dimension trigger and Review Body.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": true,
+          "decision_bearing_reason": "Eligible assessed value enters role-scoped sprint arithmetic."
+        },
+        {
+          "criterion_id": "D4",
+          "criterion_source": "reviewer/reviewer_full/v2#D4",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D5",
+          "criterion_source": "reviewer/reviewer_full/v2#D5",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        },
+        {
+          "criterion_id": "D6",
+          "criterion_source": "reviewer/reviewer_full/v2#D6",
+          "judgement_scale": "sprint_contract",
+          "judgement": "not_assessed",
+          "evidence_anchors": [],
+          "rationale": "Structurally outside this seat’s eligible roles.",
+          "uncertainty_or_scope_limit": "criteria_binding_unavailable; NOT_CALIBRATED; see original report for competence and coverage.",
+          "decision_bearing": false,
+          "decision_bearing_reason": "Excluded from arithmetic."
+        }
+      ],
+      "strengths": [],
+      "weaknesses": [
+        {
+          "description": "Order-independent components do not establish where a return originates. If personality relates to schooling, schooling affects occupational allocation, and occupation predicts wages, part of an educational pathway can appear in the jobs component because the education coefficient holds jobs fixed. Thus the reported education share is not established as the complete route through education. This is a central interpretive problem even after accepting the paper's explicit observational caveat; the causal ordering it acknowledges is precisely what the symmetric allocation does not resolve.",
+          "type": "theory",
+          "severity": "major",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "Section 6.2, \"The mediators are causally ordered, and the model treats them symmetrically.\"",
+            "quote": "The mediators are causally ordered, and the model treats them symmetrically."
+          },
+          "confidence": 5,
+          "competence_basis": "direct comparison of the stated limitation with Equations 2–3 and the education-share interpretation"
+        },
+        {
+          "description": "The credentials interpretation requires an unsupported premise that assessed adult literacy exhausts the relevant skill content of qualifications. A positive attainment component and negative literacy component do not identify what qualifications certify or establish employer reward for persistence rather than unmeasured learned skills. The conclusion about conscientiousness therefore exceeds the specific measured-skill contrast; the same data remain compatible with qualifications capturing skills outside the assessment.",
+          "type": "theory",
+          "severity": "major",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "Section 6.1, \"What a qualification certifies for these workers is persistence more than tested skill.\"",
+            "quote": "What a qualification certifies for these workers is persistence more than tested skill."
+          },
+          "confidence": 5,
+          "competence_basis": "construct-to-conclusion comparison using the paper's stated literacy measure"
+        },
+        {
+          "description": "The sensitivity evidence concerns a different estimand from the headline block shares. The main text's general assurance that indirect effects withstand confounding invites readers to treat Table 2's distinct education, literacy, field, and job components as stress-tested. Appendix G explicitly says the cumulative mediator models are not those block components. Consequently the sensitivity exercise does not establish robustness of the allocation central to RQ2 and RQ3.",
+          "type": "theory",
+          "severity": "major",
+          "evidence_anchor": {
+            "anchor_type": "text",
+            "locator": "Appendix G, Figure A4 introduction, \"these effects are not the block components of Table 2.\"",
+            "quote": "these effects are not the block components of Table 2."
+          },
+          "confidence": 5,
+          "competence_basis": "explicit main-text versus appendix estimand comparison"
+        }
+      ],
+      "questions": []
+    }
+  ],
+  "consensus": "CONSENSUS-3",
+  "revision_roadmap": {
+    "schema_version": "revision-roadmap/1.1",
+    "revision_round": 1,
+    "base_draft_sha256": "06c68709ebcd2283aad43cb2c964b99bb51e9e54efe6bfa73266161a90ec425b",
+    "block_manifest_sha256": "2f6174dd2b9edffbe3e7bc299c309516b0910bce0a879628eac1568fac6b93a2",
+    "items": [
+      {
+        "id": "REV-01",
+        "source_refs": [
+          {
+            "seat": "EIC",
+            "channel": "finding",
+            "ordinal": 1,
+            "subclaim_ordinal": 1
+          },
+          {
+            "seat": "R1",
+            "channel": "finding",
+            "ordinal": 3,
+            "subclaim_ordinal": 1
+          },
+          {
+            "seat": "DA",
+            "channel": "finding",
+            "ordinal": 1,
+            "subclaim_ordinal": 0
+          }
+        ],
+        "description": "Define components as conditional associations, not identified origins",
+        "reviewer": "EIC, R1, DA",
+        "sub_claim_ids": [
+          "SC-1"
+        ],
+        "obligation_class": "must_fix",
+        "cost_scope": {
+          "kind": "section",
+          "locator": "Abstract; §§1, 2.3, 4.1–4.2, 6–7"
+        },
+        "consequence_if_unaddressed": {
+          "code": "claim_scope_unsupported",
+          "target": {
+            "kind": "claim",
+            "locator": "Abstract; §§1, 2.3, 4.1–4.2, 6–7"
+          }
+        },
+        "target_section": "Abstract; §§1, 2.3, 4.1–4.2, 6–7",
+        "suggested_action": "Define total/direct/indirect labels as statistical terminology and describe education/jobs shares as allocations under the joint model. Explain that an education-to-job pathway need not be allocated wholly to education; retain order invariance without calling it identification.",
+        "consensus_level": "CORROBORATED",
+        "verification_criteria": "Abstract, hypotheses, contribution, discussion and conclusion consistently describe conditional associations; no share is presented as an exhaustive causal origin.",
+        "proposed_targets": [
+          {
+            "block_id": "B0004",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0007",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0008",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0012",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0013",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0016",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0018",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0019",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0020",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0023",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0024",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0044",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0046",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0048",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0049",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          }
+        ],
+        "severity": "major",
+        "evidence_anchor": {
+          "anchor_type": "text",
+          "locator": "§6.1, “What a qualification certifies for these workers is persistence more than tested skill.”",
+          "quote": "What a qualification certifies for these workers is persistence more than tested skill."
+        },
+        "confidence": 5,
+        "competence_basis": "editorial assessment of the claimed contribution against the manuscript's own limits.",
+        "corroborating_sources": [
+          {
+            "reviewer": "R1",
+            "severity": "major",
+            "evidence_anchor": {
+              "anchor_type": "text",
+              "locator": "§6.2, \"The mediators are causally ordered, and the model treats them symmetrically.\"",
+              "quote": "The mediators are causally ordered, and the model treats them symmetrically."
+            },
+            "confidence": 5,
+            "competence_basis": "observational mediation and identification."
+          },
+          {
+            "reviewer": "DA",
+            "severity": "major",
+            "evidence_anchor": {
+              "anchor_type": "text",
+              "locator": "Section 6.2, \"The mediators are causally ordered, and the model treats them symmetrically.\"",
+              "quote": "The mediators are causally ordered, and the model treats them symmetrically."
+            },
+            "confidence": 5,
+            "competence_basis": "direct comparison of the stated limitation with Equations 2–3 and the education-share interpretation"
+          }
+        ]
+      },
+      {
+        "id": "REV-02",
+        "source_refs": [
+          {
+            "seat": "EIC",
+            "channel": "finding",
+            "ordinal": 1,
+            "subclaim_ordinal": 2
+          },
+          {
+            "seat": "R1",
+            "channel": "finding",
+            "ordinal": 3,
+            "subclaim_ordinal": 2
+          },
+          {
+            "seat": "R2",
+            "channel": "finding",
+            "ordinal": 1,
+            "subclaim_ordinal": 0
+          },
+          {
+            "seat": "DA",
+            "channel": "finding",
+            "ordinal": 2,
+            "subclaim_ordinal": 0
+          }
+        ],
+        "description": "Do not infer what qualifications certify from attainment and literacy components",
+        "reviewer": "EIC, R1, R2, DA",
+        "sub_claim_ids": [
+          "SC-2"
+        ],
+        "obligation_class": "must_fix",
+        "cost_scope": {
+          "kind": "section",
+          "locator": "Abstract; §§1, 2.3, 6.1 and 7"
+        },
+        "consequence_if_unaddressed": {
+          "code": "claim_scope_unsupported",
+          "target": {
+            "kind": "claim",
+            "locator": "Abstract; §§1, 2.3, 6.1 and 7"
+          }
+        },
+        "target_section": "Abstract; §§1, 2.3, 6.1 and 7",
+        "suggested_action": "Replace persistence/signalling conclusions with the opposite-signed attainment and assessed-adult-literacy components. State that literacy does not exhaust productive skills, that education in total is an analytical grouping, and that H3a–H3c distinguish components rather than adjudicate credential theories. Retain skill formation, signalling and credential closure as alternatives using existing sources.",
+        "consensus_level": "CONSENSUS-3",
+        "verification_criteria": "The certification claim is removed across headline passages; literacy scope and the limits of theory discrimination are explicit without changing the descriptive result.",
+        "proposed_targets": [
+          {
+            "block_id": "B0004",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0007",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0008",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0012",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0013",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0044",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0046",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0049",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          }
+        ],
+        "severity": "major",
+        "evidence_anchor": {
+          "anchor_type": "text",
+          "locator": "§6.1, “What a qualification certifies for these workers is persistence more than tested skill.”",
+          "quote": "What a qualification certifies for these workers is persistence more than tested skill."
+        },
+        "confidence": 5,
+        "competence_basis": "editorial assessment of the claimed contribution against the manuscript's own limits.",
+        "corroborating_sources": [
+          {
+            "reviewer": "R1",
+            "severity": "major",
+            "evidence_anchor": {
+              "anchor_type": "text",
+              "locator": "§6.2, \"The mediators are causally ordered, and the model treats them symmetrically.\"",
+              "quote": "The mediators are causally ordered, and the model treats them symmetrically."
+            },
+            "confidence": 5,
+            "competence_basis": "observational mediation and identification."
+          },
+          {
+            "reviewer": "R2",
+            "severity": "major",
+            "evidence_anchor": {
+              "anchor_type": "text",
+              "locator": "§6.1, “What a qualification certifies for these workers is persistence more than tested skill.”",
+              "quote": "What a qualification certifies for these workers is persistence more than tested skill."
+            },
+            "confidence": 5,
+            "competence_basis": "substantive expertise in credential explanations and educational measurement; judgement concerns the meaning of the observed constructs, not estimator computation."
+          },
+          {
+            "reviewer": "DA",
+            "severity": "major",
+            "evidence_anchor": {
+              "anchor_type": "text",
+              "locator": "Section 6.1, \"What a qualification certifies for these workers is persistence more than tested skill.\"",
+              "quote": "What a qualification certifies for these workers is persistence more than tested skill."
+            },
+            "confidence": 5,
+            "competence_basis": "construct-to-conclusion comparison using the paper's stated literacy measure"
+          }
+        ]
+      },
+      {
+        "id": "REV-03",
+        "source_refs": [
+          {
+            "seat": "EIC",
+            "channel": "finding",
+            "ordinal": 2,
+            "subclaim_ordinal": 0
+          }
+        ],
+        "description": "Distinguish country means from universal national patterns",
+        "reviewer": "EIC",
+        "sub_claim_ids": [
+          "SC-3"
+        ],
+        "obligation_class": "should_fix",
+        "cost_scope": {
+          "kind": "sentence",
+          "locator": "§6.1 and Appendix Table A2"
+        },
+        "consequence_if_unaddressed": {
+          "code": "interpretive_ambiguity_remains",
+          "target": {
+            "kind": "claim",
+            "locator": "§6.1 and Appendix Table A2"
+          }
+        },
+        "target_section": "§6.1 and Appendix Table A2",
+        "suggested_action": "Describe the ordering as an average of country estimates and acknowledge varying signs and rankings; define the comparison as harmonised description, without attributing differences to institutions.",
+        "consensus_level": "SINGLE-REVIEWER",
+        "verification_criteria": "The sentence no longer asserts that the ordering holds in every country.",
+        "proposed_targets": [
+          {
+            "block_id": "B0044",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          }
+        ],
+        "severity": "minor",
+        "evidence_anchor": {
+          "anchor_type": "text",
+          "locator": "§6.1, “a common instrument shows that the order holds across countries.”",
+          "quote": "a common instrument shows that the order holds across countries."
+        },
+        "confidence": 5,
+        "competence_basis": "comparison of the claim with displayed country estimates.",
+        "corroborating_sources": []
+      },
+      {
+        "id": "REV-04",
+        "source_refs": [
+          {
+            "seat": "EIC",
+            "channel": "finding",
+            "ordinal": 3,
+            "subclaim_ordinal": 0
+          }
+        ],
+        "description": "Repair identification cross-references",
+        "reviewer": "EIC",
+        "sub_claim_ids": [
+          "SC-4"
+        ],
+        "obligation_class": "should_fix",
+        "cost_scope": {
+          "kind": "sentence",
+          "locator": "§§1, 6.1 and 6.2"
+        },
+        "consequence_if_unaddressed": {
+          "code": "reader_traceability_reduced",
+          "target": {
+            "kind": "section",
+            "locator": "§§1, 6.1 and 6.2"
+          }
+        },
+        "target_section": "§§1, 6.1 and 6.2",
+        "suggested_action": "Replace incorrect references to Section 4.3 with the actual identification section, preferably through generated cross-references.",
+        "consensus_level": "SINGLE-REVIEWER",
+        "verification_criteria": "Every identification reference resolves to §4.2 in the rendered manuscript.",
+        "proposed_targets": [
+          {
+            "block_id": "B0008",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0044",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0046",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0048",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          }
+        ],
+        "severity": "minor",
+        "evidence_anchor": {
+          "anchor_type": "text",
+          "locator": "§6.2, “The estimates are causal only under the assumptions of Section 4.3”.",
+          "quote": "The estimates are causal only under the assumptions of Section 4.3"
+        },
+        "confidence": 5,
+        "competence_basis": "direct section-number check.",
+        "corroborating_sources": []
+      },
+      {
+        "id": "REV-05",
+        "source_refs": [
+          {
+            "seat": "EIC",
+            "channel": "finding",
+            "ordinal": 4,
+            "subclaim_ordinal": 0
+          }
+        ],
+        "description": "Release word space by removing repeated results",
+        "reviewer": "EIC",
+        "sub_claim_ids": [
+          "SC-5"
+        ],
+        "obligation_class": "should_fix",
+        "cost_scope": {
+          "kind": "section",
+          "locator": "§§1, 6 and 7"
+        },
+        "consequence_if_unaddressed": {
+          "code": "editorial_conformance_unmet",
+          "target": {
+            "kind": "manuscript",
+            "locator": "§§1, 6 and 7"
+          }
+        },
+        "target_section": "§§1, 6 and 7",
+        "suggested_action": "Keep detailed estimates in §5/Table 2, shorten the introduction preview and replace discussion/conclusion recaps with bounded implications. Preserve uncertainty and sensitivity qualifications; recount main text and abstract under the existing convention.",
+        "consensus_level": "SINGLE-REVIEWER",
+        "verification_criteria": "The revised main-paper count stays at or below 8,000 and abstract at or below 198 words, with uncertainty retained; proposed cuts are verified rather than assumed.",
+        "proposed_targets": [
+          {
+            "block_id": "B0007",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0008",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0044",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0046",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0049",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          }
+        ],
+        "severity": "minor",
+        "evidence_anchor": {
+          "anchor_type": "text",
+          "locator": "§7, “The total returns range from 3.9% per SD for emotional stability to −0.7% for agreeableness.”",
+          "quote": "The total returns range from 3.9% per SD for emotional stability to −0.7% for agreeableness."
+        },
+        "confidence": 5,
+        "competence_basis": "comparison of the introduction, results, discussion and conclusion.",
+        "corroborating_sources": []
+      },
+      {
+        "id": "REV-06",
+        "source_refs": [
+          {
+            "seat": "R1",
+            "channel": "finding",
+            "ordinal": 1,
+            "subclaim_ordinal": 0
+          }
+        ],
+        "description": "Repair plausible-value and survey-design inference for the central decomposition",
+        "reviewer": "R1",
+        "sub_claim_ids": [
+          "SC-6"
+        ],
+        "obligation_class": "must_fix",
+        "cost_scope": {
+          "kind": "re_analysis",
+          "locator": "§4.1; Table 2; Appendix Tables A2–A5"
+        },
+        "consequence_if_unaddressed": {
+          "code": "method_reproducibility_unresolved",
+          "target": {
+            "kind": "table",
+            "locator": "§4.1; Table 2; Appendix Tables A2–A5"
+          }
+        },
+        "target_section": "§4.1; Table 2; Appendix Tables A2–A5",
+        "suggested_action": "Recalculate the existing decomposition separately by literacy plausible value and appropriate replicate weights, repeating index construction and combining component vectors/covariances. Verify propagation of generated-index uncertainty rather than presuming a code error; document country-mean variance and replace affected intervals/stars. Put implementation detail in the appendix.",
+        "consensus_level": "SINGLE-REVIEWER",
+        "verification_criteria": "The algorithm accounts for sampling and plausible-value uncertainty, documents generated-index/component covariance and country averaging, and reproduces updated central estimates and inference; no direction of estimate or interval change is assumed.",
+        "proposed_targets": [
+          {
+            "block_id": "B0022",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0033",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0041",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0110",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0111",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0112",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0113",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0114",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0115",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0116",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          }
+        ],
+        "severity": "major",
+        "evidence_anchor": {
+          "anchor_type": "text",
+          "locator": "§4.1, \"All other standard errors follow the PIAAC design.\"",
+          "quote": "All other standard errors follow the PIAAC design."
+        },
+        "confidence": 5,
+        "competence_basis": "PIAAC variance estimation and generated-regressor inference.",
+        "corroborating_sources": []
+      },
+      {
+        "id": "REV-07",
+        "source_refs": [
+          {
+            "seat": "R1",
+            "channel": "finding",
+            "ordinal": 2,
+            "subclaim_ordinal": 0
+          }
+        ],
+        "description": "Document and verify the adjusted field component and additive identity",
+        "reviewer": "R1",
+        "sub_claim_ids": [
+          "SC-7"
+        ],
+        "obligation_class": "must_fix",
+        "cost_scope": {
+          "kind": "re_analysis",
+          "locator": "§4.1 equations 2–3; Table 2; Appendix J/Table A18"
+        },
+        "consequence_if_unaddressed": {
+          "code": "method_reproducibility_unresolved",
+          "target": {
+            "kind": "section",
+            "locator": "§4.1 equations 2–3; Table 2; Appendix J/Table A18"
+          }
+        },
+        "target_section": "§4.1 equations 2–3; Table 2; Appendix J/Table A18",
+        "suggested_action": "Supply actual field-index and conditioning equations, including any residualisation or reassignment to attainment. Derive and check that components reproduce the same reduced-form coefficient on identical respondents and weights before simulation. Clarify whether A18 is explanatory rather than a Table 2 constituent.",
+        "consensus_level": "SINGLE-REVIEWER",
+        "verification_criteria": "An appendix derivation and numerical identity check reconcile the implemented field transformation with Equation 3; this resolves a documentation gap without asserting estimates currently fail to add up.",
+        "proposed_targets": [
+          {
+            "block_id": "B0018",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0019",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0020",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0021",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0022",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0203",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0204",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          }
+        ],
+        "severity": "major",
+        "evidence_anchor": {
+          "anchor_type": "absence",
+          "locator": "§4.1 equations 2–3 and field-of-study paragraph",
+          "absence_scope": "an explicit field-adjustment transformation and corresponding allocation to education level",
+          "check_performed": "main methods, Table 2 notes, Tables A3 and A5 notes, and Appendix J with Table A18."
+        },
+        "confidence": 5,
+        "competence_basis": "linear projection decompositions.",
+        "corroborating_sources": []
+      },
+      {
+        "id": "REV-08",
+        "source_refs": [
+          {
+            "seat": "R1",
+            "channel": "finding",
+            "ordinal": 4,
+            "subclaim_ordinal": 0
+          },
+          {
+            "seat": "DA",
+            "channel": "finding",
+            "ordinal": 3,
+            "subclaim_ordinal": 0
+          }
+        ],
+        "description": "Bound the mediation-sensitivity claim to its cumulative-model estimand",
+        "reviewer": "R1, DA",
+        "sub_claim_ids": [
+          "SC-8"
+        ],
+        "obligation_class": "must_fix",
+        "cost_scope": {
+          "kind": "section",
+          "locator": "§§5.4 and 6.2; Appendix G/Figure A4"
+        },
+        "consequence_if_unaddressed": {
+          "code": "claim_scope_unsupported",
+          "target": {
+            "kind": "claim",
+            "locator": "§§5.4 and 6.2; Appendix G/Figure A4"
+          }
+        },
+        "target_section": "§§5.4 and 6.2; Appendix G/Figure A4",
+        "suggested_action": "Identify the Figure A4 treatment, outcome, conditioning set, index construction and country aggregation. Restrict its robustness statement to cumulative mediator-index models and state that it does not validate Table 2’s separate components or opposite signs.",
+        "consensus_level": "SINGLE-REVIEWER",
+        "verification_criteria": "The caption/appendix identify the analysed trait and model, and main-text claims no longer extend the cumulative diagnostic to separate channels; a matching new sensitivity analysis is unnecessary when claims are narrowed.",
+        "proposed_targets": [
+          {
+            "block_id": "B0042",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0043",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0048",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0173",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0185",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          }
+        ],
+        "severity": "major",
+        "evidence_anchor": {
+          "anchor_type": "figure",
+          "locator": "Figure A4, cumulative-block panels and caption, with the immediately preceding Appendix G model description."
+        },
+        "confidence": 5,
+        "competence_basis": "mediation sensitivity estimands.",
+        "corroborating_sources": [
+          {
+            "reviewer": "DA",
+            "severity": "major",
+            "evidence_anchor": {
+              "anchor_type": "text",
+              "locator": "Appendix G, Figure A4 introduction, \"these effects are not the block components of Table 2.\"",
+              "quote": "these effects are not the block components of Table 2."
+            },
+            "confidence": 5,
+            "competence_basis": "explicit main-text versus appendix estimand comparison"
+          }
+        ]
+      },
+      {
+        "id": "REV-09",
+        "source_refs": [
+          {
+            "seat": "R1",
+            "channel": "finding",
+            "ordinal": 5,
+            "subclaim_ordinal": 0
+          }
+        ],
+        "description": "Label auxiliary robustness specifications accurately",
+        "reviewer": "R1",
+        "sub_claim_ids": [
+          "SC-9"
+        ],
+        "obligation_class": "should_fix",
+        "cost_scope": {
+          "kind": "section",
+          "locator": "§5.4; Tables A7–A8 and A12; Figure A1"
+        },
+        "consequence_if_unaddressed": {
+          "code": "interpretive_ambiguity_remains",
+          "target": {
+            "kind": "table",
+            "locator": "§5.4; Tables A7–A8 and A12; Figure A1"
+          }
+        },
+        "target_section": "§5.4; Tables A7–A8 and A12; Figure A1",
+        "suggested_action": "Identify six- versus seven-block models, six versus seven education categories, and Figure A1’s adjusted regression estimand. Correct the A8 note and describe the extraversion reallocation under supervision. Update an existing check only if retaining a robustness claim for the final seven-block specification.",
+        "consensus_level": "SINGLE-REVIEWER",
+        "verification_criteria": "Each auxiliary result is tied to its actual specification; no general claim masks the occupation/sector change from 0.30 to 0.76 or treats auxiliary results as tests of every central component.",
+        "proposed_targets": [
+          {
+            "block_id": "B0042",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0043",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0119",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0120",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0130",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0157",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0169",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0170",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          }
+        ],
+        "severity": "minor",
+        "evidence_anchor": {
+          "anchor_type": "table",
+          "locator": "Table A7, six-block model note and occupation/sector rows; Table A8, six-block note; Table A12, education categories and six-block note."
+        },
+        "confidence": 5,
+        "competence_basis": "comparison of stated specifications and reported cells.",
+        "corroborating_sources": []
+      },
+      {
+        "id": "REV-10",
+        "source_refs": [
+          {
+            "seat": "R1",
+            "channel": "finding",
+            "ordinal": 6,
+            "subclaim_ordinal": 0
+          },
+          {
+            "seat": "R3",
+            "channel": "finding",
+            "ordinal": 2,
+            "subclaim_ordinal": 0
+          }
+        ],
+        "description": "Restrict the split-half correction to the evidence and assumptions supplied",
+        "reviewer": "R1, R3",
+        "sub_claim_ids": [
+          "SC-10"
+        ],
+        "obligation_class": "should_fix",
+        "cost_scope": {
+          "kind": "section",
+          "locator": "§§4.2, 5.4 and 6.2; Appendix Figure A1"
+        },
+        "consequence_if_unaddressed": {
+          "code": "claim_scope_unsupported",
+          "target": {
+            "kind": "claim",
+            "locator": "§§4.2, 5.4 and 6.2; Appendix Figure A1"
+          }
+        },
+        "target_section": "§§4.2, 5.4 and 6.2; Appendix Figure A1",
+        "suggested_action": "Replace blanket conservative-bias language with the seven-country adjusted-extraversion finding under parallel-item assumptions. State reconstruction, scaling, cross-half error independence and exclusion assumptions in the appendix; retain uncertainty for other traits, decomposition products and interactions.",
+        "consensus_level": "CORROBORATED",
+        "verification_criteria": "No passage claims that all estimates are lower bounds; the specific correction and its assumptions are reproducible and its scope is explicit.",
+        "proposed_targets": [
+          {
+            "block_id": "B0023",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0042",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0043",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0048",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0119",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0130",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          }
+        ],
+        "severity": "minor",
+        "evidence_anchor": {
+          "anchor_type": "text",
+          "locator": "§5.4, \"The main estimates, and still more the interactions, are therefore conservative.\"",
+          "quote": "The main estimates, and still more the interactions, are therefore conservative."
+        },
+        "confidence": 4,
+        "competence_basis": "errors-in-variables interpretation, without item-level validation.",
+        "corroborating_sources": [
+          {
+            "reviewer": "R3",
+            "severity": "minor",
+            "evidence_anchor": {
+              "anchor_type": "text",
+              "locator": "§5.4, measurement error paragraph, \"main estimates, and still more the interactions, are therefore conservative.\"",
+              "quote": "main estimates, and still more the interactions, are therefore conservative."
+            },
+            "confidence": 4,
+            "competence_basis": "psychometric interpretation; estimator implementation not audited."
+          }
+        ]
+      },
+      {
+        "id": "REV-11",
+        "source_refs": [
+          {
+            "seat": "R1",
+            "channel": "finding",
+            "ordinal": 7,
+            "subclaim_ordinal": 0
+          }
+        ],
+        "description": "Interpret interaction checks as auxiliary descriptive evidence",
+        "reviewer": "R1",
+        "sub_claim_ids": [
+          "SC-11"
+        ],
+        "obligation_class": "should_fix",
+        "cost_scope": {
+          "kind": "section",
+          "locator": "§5.4 and Table A14"
+        },
+        "consequence_if_unaddressed": {
+          "code": "interpretive_ambiguity_remains",
+          "target": {
+            "kind": "claim",
+            "locator": "§5.4 and Table A14"
+          }
+        },
+        "target_section": "§5.4 and Table A14",
+        "suggested_action": "Call Table A14 an exploratory auxiliary specification, identifying its omitted field/job blocks and joint literacy–numeracy index. Retain the additive decomposition as a descriptive approximation, without treating nonsignificance as constancy or projection components as identified average causal effects.",
+        "consensus_level": "SINGLE-REVIEWER",
+        "verification_criteria": "The main text distinguishes exploratory heterogeneity checks from the complete mediation model and does not infer a causal averaging property.",
+        "proposed_targets": [
+          {
+            "block_id": "B0042",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0043",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0187",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          }
+        ],
+        "severity": "minor",
+        "evidence_anchor": {
+          "anchor_type": "table",
+          "locator": "Table A14, model-definition note and conscientiousness interaction rows, Panels A and B."
+        },
+        "confidence": 4,
+        "competence_basis": "linear projection interpretation under omitted interactions.",
+        "corroborating_sources": []
+      },
+      {
+        "id": "REV-12",
+        "source_refs": [
+          {
+            "seat": "R1",
+            "channel": "finding",
+            "ordinal": 8,
+            "subclaim_ordinal": 0
+          }
+        ],
+        "description": "Qualify and document pooled coefficient-stability sensitivity",
+        "reviewer": "R1",
+        "sub_claim_ids": [
+          "SC-12"
+        ],
+        "obligation_class": "should_fix",
+        "cost_scope": {
+          "kind": "section",
+          "locator": "§5.4; Table A13"
+        },
+        "consequence_if_unaddressed": {
+          "code": "method_reproducibility_unresolved",
+          "target": {
+            "kind": "table",
+            "locator": "§5.4; Table A13"
+          }
+        },
+        "target_section": "§5.4; Table A13",
+        "suggested_action": "Name the pooled country-demeaned sensitivity estimand and proportional-selection assumption, replace pass/fail language with conditional results, and report short/long R-squared and the bounded maximum in the appendix. Preserve the reported sensitivity of agreeableness to the alternative bound.",
+        "consensus_level": "SINGLE-REVIEWER",
+        "verification_criteria": "Readers can reproduce the sensitivity inputs and distinguish pooled conditional evidence from country-mean claims; negative delta is not treated as excluding all confounding.",
+        "proposed_targets": [
+          {
+            "block_id": "B0042",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0043",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0171",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0172",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          }
+        ],
+        "severity": "minor",
+        "evidence_anchor": {
+          "anchor_type": "table",
+          "locator": "Table A13, pooled-sample delta note and country-specific sign-retention column."
+        },
+        "confidence": 4,
+        "competence_basis": "selection-sensitivity estimands.",
+        "corroborating_sources": []
+      },
+      {
+        "id": "REV-13",
+        "source_refs": [
+          {
+            "seat": "R2",
+            "channel": "finding",
+            "ordinal": 2,
+            "subclaim_ordinal": 0
+          }
+        ],
+        "description": "Rename supplementary education groups to match their membership",
+        "reviewer": "R2",
+        "sub_claim_ids": [
+          "SC-13"
+        ],
+        "obligation_class": "should_fix",
+        "cost_scope": {
+          "kind": "sentence",
+          "locator": "Appendix K; Tables A19–A20"
+        },
+        "consequence_if_unaddressed": {
+          "code": "interpretive_ambiguity_remains",
+          "target": {
+            "kind": "section",
+            "locator": "Appendix K; Tables A19–A20"
+          }
+        },
+        "target_section": "Appendix K; Tables A19–A20",
+        "suggested_action": "Use labels such as vocational/professional below bachelor and bachelor or above, retaining constituent categories. Do not frame the contrast as purely vocational versus general schooling; leave the main seven-category model intact.",
+        "consensus_level": "SINGLE-REVIEWER",
+        "verification_criteria": "Appendix prose and table labels consistently reflect post-secondary/professional tertiary membership and the bachelor threshold.",
+        "proposed_targets": [
+          {
+            "block_id": "B0205",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0206",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0207",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0208",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          }
+        ],
+        "severity": "minor",
+        "evidence_anchor": {
+          "anchor_type": "text",
+          "locator": "Appendix §K, “secondary vocational education (vocational upper secondary, post-secondary non-tertiary and professional tertiary programmes)”",
+          "quote": "secondary vocational education (vocational upper secondary, post-secondary non-tertiary and professional tertiary programmes)"
+        },
+        "confidence": 5,
+        "competence_basis": "the inconsistency is explicit in the manuscript's own category definition.",
+        "corroborating_sources": []
+      },
+      {
+        "id": "REV-14",
+        "source_refs": [
+          {
+            "seat": "R3",
+            "channel": "finding",
+            "ordinal": 1,
+            "subclaim_ordinal": 0
+          }
+        ],
+        "description": "Define broad personality traits without assuming proficiency or productivity",
+        "reviewer": "R3",
+        "sub_claim_ids": [
+          "SC-14"
+        ],
+        "obligation_class": "should_fix",
+        "cost_scope": {
+          "kind": "sentence",
+          "locator": "§1 opening paragraph and §3"
+        },
+        "consequence_if_unaddressed": {
+          "code": "interpretive_ambiguity_remains",
+          "target": {
+            "kind": "section",
+            "locator": "§1 opening paragraph and §3"
+          }
+        },
+        "target_section": "§1 opening paragraph and §3",
+        "suggested_action": "Define non-cognitive skills here as Big Five personality traits measured as broad dispositions rather than task proficiency. Present malleability as a literature proposition, not a finding of the adult wage observations.",
+        "consensus_level": "SINGLE-REVIEWER",
+        "verification_criteria": "The opening definition does not make productivity or trainability intrinsic measured properties of all five domains.",
+        "proposed_targets": [
+          {
+            "block_id": "B0006",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0014",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          }
+        ],
+        "severity": "minor",
+        "evidence_anchor": {
+          "anchor_type": "text",
+          "locator": "§1, opening paragraph, \"because they raise productivity in school and at work\"",
+          "quote": "because they raise productivity in school and at work"
+        },
+        "confidence": 5,
+        "competence_basis": "personality measurement and construct interpretation.",
+        "corroborating_sources": []
+      },
+      {
+        "id": "REV-15",
+        "source_refs": [
+          {
+            "seat": "R3",
+            "channel": "finding",
+            "ordinal": 3,
+            "subclaim_ordinal": 0
+          }
+        ],
+        "description": "Limit task-sorting generalisation to the replicated patterns",
+        "reviewer": "R3",
+        "sub_claim_ids": [
+          "SC-15"
+        ],
+        "obligation_class": "should_fix",
+        "cost_scope": {
+          "kind": "sentence",
+          "locator": "§5.2; Appendix Tables A16–A17"
+        },
+        "consequence_if_unaddressed": {
+          "code": "claim_scope_unsupported",
+          "target": {
+            "kind": "claim",
+            "locator": "§5.2; Appendix Tables A16–A17"
+          }
+        },
+        "target_section": "§5.2; Appendix Tables A16–A17",
+        "suggested_action": "Name extraversion/influencing and open-mindedness/learning as the replicated patterns; avoid a statement covering all five matches. Briefly distinguish sorting from the absence of a clear positive match premium in A16 without claiming complementarity is absent.",
+        "consensus_level": "SINGLE-REVIEWER",
+        "verification_criteria": "The text preserves the two supported examples and does not generalise over the emotional-stability sign change or insignificant agreeableness/cooperation job-cell association.",
+        "proposed_targets": [
+          {
+            "block_id": "B0026",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          },
+          {
+            "block_id": "B0027",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          }
+        ],
+        "severity": "minor",
+        "evidence_anchor": {
+          "anchor_type": "text",
+          "locator": "§5.2, tasks paragraph, \"Workers perform the tasks associated with their traits.\"",
+          "quote": "Workers perform the tasks associated with their traits."
+        },
+        "confidence": 5,
+        "competence_basis": "occupational task and personality interpretation.",
+        "corroborating_sources": []
+      },
+      {
+        "id": "REV-16",
+        "source_refs": [
+          {
+            "seat": "R3",
+            "channel": "finding",
+            "ordinal": 4,
+            "subclaim_ordinal": 0
+          }
+        ],
+        "description": "Keep tenure comparisons agnostic about selection versus prior change",
+        "reviewer": "R3",
+        "sub_claim_ids": [
+          "SC-16"
+        ],
+        "obligation_class": "should_fix",
+        "cost_scope": {
+          "kind": "sentence",
+          "locator": "Appendix I before Table A17"
+        },
+        "consequence_if_unaddressed": {
+          "code": "claim_scope_unsupported",
+          "target": {
+            "kind": "claim",
+            "locator": "Appendix I before Table A17"
+          }
+        },
+        "target_section": "Appendix I before Table A17",
+        "suggested_action": "State that the cross-sectional tenure pattern is compatible with selection into current jobs but cannot distinguish selection from prior personality change.",
+        "consensus_level": "SINGLE-REVIEWER",
+        "verification_criteria": "The tenure interpretation does not treat an insignificant interaction as ruling out adaptation or prior educational/job influences.",
+        "proposed_targets": [
+          {
+            "block_id": "B0199",
+            "allowed_operations": [
+              "replace_block"
+            ]
+          }
+        ],
+        "severity": "minor",
+        "evidence_anchor": {
+          "anchor_type": "text",
+          "locator": "Appendix §I, before Table A17, \"more consistent with selection into jobs\"",
+          "quote": "more consistent with selection into jobs"
+        },
+        "confidence": 4,
+        "competence_basis": "longitudinal personality and occupational selection interpretation.",
+        "corroborating_sources": []
+      }
+    ],
+    "total_items": 16,
+    "obligation_counts": {
+      "must_fix": 5,
+      "should_fix": 11,
+      "consider": 0
+    },
+    "editorial_decision": "Major Revision",
+    "consensus_summary": "SC-2 has three non-DA supporters (EIC, R1, R2; R3 silent). SC-1 and SC-10 have two; other items have one. DA M1–M3 corroborate SC-1, SC-2 and SC-8 without changing counts. No explicit non-DA dispute. These labels do not drive the sprint decision.",
+    "dissenting_opinions": []
+  },
+  "calibration_status": "NOT_CALIBRATED",
+  "review_panel_provenance": {
+    "artifact_path": "panel_provenance.json",
+    "artifact_sha256": "49c21db05ed9d184adb34d17594619bb66b2908d9b2e164562377fa0fe0d4698",
+    "axes": {
+      "blind_to_peer_outputs": true,
+      "fresh_context": true,
+      "human_distinct": false,
+      "model_family_distinct": "unknown",
+      "provider_distinct": "unknown",
+      "role_separated": true
+    },
+    "execution_topology_sha256": "8895570c8806c0bde409128d54e4d4356c4c5c7115a8043ce7bdf44ece19cc58",
+    "fresh_context_scope": "within_panel_attempt_only",
+    "normalized_manifest_sha256": "390f12ced6af93f4aeaa7d1e01d94f8774a3484f4ead66efb44dfe733acc69d1",
+    "review_mode": "reviewer_full",
+    "schema_version": "review-panel-provenance-carrier/1.0",
+    "status": "valid"
+  }
+}

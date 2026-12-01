@@ -1,0 +1,24 @@
+# Raw PIAAC public-use files (download from the OECD; ~1.2 GB)
+01_data/*.sav
+01_data/*.zip
+01_data/*/
+
+# Prepared data (rebuild with `make data`)
+02_derived/*.rds
+
+# Cached estimates and rendered output (rebuild with `make paper`)
+papers/*/results/*.rds
+papers/*/results_demo/
+papers/*/output/
+papers/*/output_demo/
+papers/*/manuscript/*_files/
+papers/*/manuscript/*.html
+papers/*/manuscript/*.pdf
+papers/*/manuscript/*.docx
+papers/*/manuscript/.quarto/
+
+# System files
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/

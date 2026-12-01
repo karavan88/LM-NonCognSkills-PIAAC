@@ -1,0 +1,819 @@
+---
+title: "Appendix"
+csl: harvard.csl
+subtitle: "Where do the returns to non-cognitive skills arise? Channels and complementarity with cognitive skills in high-income countries"
+bibliography:
+  - references.bib
+  - packages.bib
+crossref:
+  fig-title: Figure
+  tbl-title: Table
+  fig-prefix: Figure
+  tbl-prefix: Table
+format:
+  pdf:
+    documentclass: article
+    papersize: a4
+    fontsize: 11pt
+    geometry:
+      - margin=2.5cm
+    pdf-engine: xelatex
+    # TeX Gyre loaded by file name: fontconfig does not always index the TeX Live fonts.
+    mainfont: texgyretermes
+    mainfontoptions: [Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+    sansfont: texgyreheros
+    sansfontoptions: [Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+    colorlinks: true
+    number-sections: false
+    tbl-cap-location: top
+    include-in-header:
+      - preamble_job_supp.tex
+      - text: |
+          \usepackage{placeins}
+          \renewcommand{\thetable}{A\arabic{table}}
+          \renewcommand{\thefigure}{A\arabic{figure}}
+execute:
+  echo: false
+  warning: false
+  message: false
+params:
+  n_sim_median: 20000
+---
+
+```{r}
+#| label: setup
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
+library(ggplot2)
+library(knitr)
+here::i_am("papers/personality_wages/ijm/ijm_appendix.qmd")
+root <- here::here()
+source(file.path(root, "R", "piaac_prepare.R"))
+source(file.path(root, "R", "piaac_estimators.R"))
+paper <- file.path(root, "papers", "personality_wages")
+source(file.path(paper, "R", "article_estimators.R"))
+source(file.path(paper, "R", "country_summaries.R"))
+source(file.path(paper, "R", "figures.R"))
+summary_rows <- "Mean"
+source(file.path(paper, "R", "latex_tables.R"))
+fig_dir <- file.path(paper, "output", "figures_ijm")
+latex <- knitr::is_latex_output()
+options(piaac.stars = "ilr")
+knitr::write_bib(c("base", "haven", "ggplot2", "patchwork", "knitr"), file = "packages.bib")
+
+# Every number in this file is read from papers/personality_wages/results/,
+# written by `make paper` (personality_wages_paper.qmd) and
+# `make article-estimates` (R/run_article.R). Nothing is typed in.
+R <- function(f) readRDS(file.path(paper, "results", paste0(f, ".rds")))
+res <- list(
+  seq = R("art_sequence"), ch = R("art_channels"), rho = R("art_rho"), yard = R("art_yardstick"),
+  rv0 = R("rv_M0"), rv1 = R("rv_full"), sc = R("art_skills_compl"), pc = R("art_pc_variants"),
+  A = R("art_mp_A"), B = R("art_mp_B"), C = R("art_mp_C"), A0 = R("art_mp_nojob_A"), B0 = R("art_mp_nojob_B"),
+  own = R("art_alloc_own"), job = R("art_alloc_job"), cell = R("art_alloc_cell"), tenure = R("art_alloc_tenure"),
+  gch = R("art_g_channels"), gseq = R("art_g_sequence"), galloc = R("art_g_alloc"),
+  gap = R("art_gap"), gapt = R("art_gap_traits"),
+  sup = R("art_channels_sup"), occ2 = R("art_channels_occ2"), broadA = R("art_channels_broadA"),
+  m1 = R("m1"))
+# Extended sample: earnings decile in nineteen countries (papers/personality_wages/results_decile/,
+# written by run_article.R with PIAAC_VARIANT=decile). Coefficients on the decile (1-10) are
+# divided by ten, so that 100 x estimate is in percentile points of the national earnings
+# distribution. Allocation results have tasks as the outcome and are not rescaled.
+RD <- function(f, rescale = TRUE) {
+  x <- readRDS(file.path(paper, "results_decile", paste0("art_", f, ".rds")))
+  if (rescale) lapply(x, function(d) { d$estimate <- d$estimate / 10; d$se <- d$se / 10; d }) else x
+}
+res <- c(res, list(
+  d_seq = RD("sequence"), d_ch = RD("channels"), d_sc = RD("skills_compl"), d_pc = RD("pc_variants"),
+  d_A = RD("mp_A"), d_B = RD("mp_B"), d_C = RD("mp_C"), d_A0 = RD("mp_nojob_A"), d_B0 = RD("mp_nojob_B"),
+  d_own = RD("alloc_own", FALSE), d_cell = RD("alloc_cell", FALSE), d_tenure = RD("alloc_tenure", FALSE),
+  d_gch = RD("g_channels"), d_gseq = RD("g_sequence"), d_galloc = RD("g_alloc", FALSE),
+  d_gap = RD("gap"), d_gapt = RD("gap_traits")))
+# Mediation estimates from mediation::mediate() (R/run_mediation.R).
+med_dir <- file.path(paper, "results_mediation"); med_ddir <- file.path(paper, "results_mediation_decile")
+use_mediate <- file.exists(file.path(med_dir, "art_channels.rds"))
+if (use_mediate) {
+  res$ch <- readRDS(file.path(med_dir, "art_channels.rds"))
+  if (file.exists(file.path(med_ddir, "art_channels.rds")))
+    res$d_ch <- lapply(readRDS(file.path(med_ddir, "art_channels.rds")),
+                       function(d) { d$estimate <- d$estimate / 10; d$se <- d$se / 10; d })
+  med_info <- readRDS(file.path(med_dir, "run_info.rds"))
+  # Every mediation quantity in the text comes from the mediate() run: the total effects also
+  # replace the baseline coefficients (M0) and the direct effects the full-model coefficients (M4).
+  med_into_seq <- function(seq_res, ch_res) {
+    for (cc in intersect(names(seq_res), names(ch_res))) for (tr in trait_names) {
+      for (pair in list(c("M0", "total"), c("M4", "direct"))) {
+        i <- seq_res[[cc]]$term == paste0(tr, "|", pair[1]); j <- ch_res[[cc]]$term == paste0("mean|", tr, "|", pair[2])
+        seq_res[[cc]]$estimate[i] <- ch_res[[cc]]$estimate[j]; seq_res[[cc]]$se[i] <- ch_res[[cc]]$se[j]
+      }
+    }
+    seq_res
+  }
+  res$seq <- med_into_seq(res$seq, res$ch)
+  if (file.exists(file.path(med_ddir, "art_channels.rds"))) res$d_seq <- med_into_seq(res$d_seq, res$d_ch)
+  for (v in c("sup", "occ2", "broadA")) {   # robustness variants of the occupation and sector block
+    f <- file.path(med_dir, paste0("art_channels_", v, ".rds")); if (file.exists(f)) res[[v]] <- readRDS(f)
+  }
+  res$ind <- R("art_industry_split")   # indirect effect through industry, split by industry
+  # Sensitivity to unobserved confounding of the mediators, from medsens()
+  res$rho  <- readRDS(file.path(med_dir, "art_rho.rds"))
+  res$sens <- readRDS(file.path(med_dir, "med_sens_grid.rds"))
+  lp <- "%"
+}
+val <- R("art_validation")
+flow <- utils::read.csv(file.path(paper, "results", "sample_flow.csv"))
+# Indirect effect through industry by sector, without the education industry and by country
+# (replicate weights and plausible values). Decile results are in percentile points / 100.
+dec10 <- function(x, pattern) lapply(x, function(d) { i <- grepl(pattern, d$term); d$estimate[i] <- d$estimate[i] / 10; d$se[i] <- d$se[i] / 10; d })
+res <- c(res, list(
+  e_all = R("art_effects_all"), e_noedu = R("art_effects_no_education"), e_sec = R("art_effects_sector"),
+  e_occ = R("art_effects_occ"), e_occ2 = R("art_effects_occ2"), e_noteach = R("art_effects_occ2_noteach"),
+  d_e_all = RD("effects_all"), d_e_noedu = RD("effects_no_education"), d_e_sec = RD("effects_sector"),
+  d_e_occ = RD("effects_occ"), d_e_occ2 = RD("effects_occ2"), d_e_noteach = RD("effects_occ2_noteach"),
+  d_ind = dec10(RD("industry_split", FALSE), "contrib$|^premium")))
+if (is.null(res$ind)) res$ind <- R("art_industry_split")
+gsize <- utils::read.csv(file.path(paper, "results", "group_sizes.csv"))
+gsize_d <- utils::read.csv(file.path(paper, "results_decile", "group_sizes.csv"))
+hom_edu <- utils::read.csv(file.path(paper, "results", "homogeneity_education.csv"))
+hom_edu_d <- utils::read.csv(file.path(paper, "results_decile", "homogeneity_education.csv"))
+hom_counts <- function(f) { h <- utils::read.csv(f)
+  list(premium = h$rejected[h$quantity == "premium"], industries = seq_len(h$tested[1]),
+       sorting = setNames(h$rejected[-1], sub("sorting[|]", "", h$quantity[-1]))) }
+hc <- hom_counts(file.path(paper, "results", "homogeneity_industries.csv"))
+hc_d <- hom_counts(file.path(paper, "results_decile", "homogeneity_industries.csv"))
+descr <- utils::read.csv(file.path(paper, "results", "descriptives.csv"))
+# Returns in separate samples (R/03_estimate.R) for Table A12; the linear interactions are res$sc.
+# 12: deciles in the countries of the log-wage sample; 7: the countries that release deciles only.
+res$ss <- R("art_split_samples"); res$d_ss <- RD("split_samples")
+# Tertiary wage premium with and without the skills (R/03_estimate.R), Table A14.
+res$er <- R("art_education_return"); res$d_er <- RD("education_return")
+res$sq <- R("art_sequential"); res$d_sq <- RD("sequential")   # stepwise shares of education and literacy (R/03_estimate.R)
+sorting_pay <- rbind(cbind(sample = "log", utils::read.csv(file.path(paper, "results", "sorting_vs_pay.csv"))),
+                     cbind(sample = "decile", utils::read.csv(file.path(paper, "results_decile", "sorting_vs_pay.csv"))))
+in12 <- names(res$ss); in7 <- setdiff(names(res$d_ss), in12)
+res$d_ss12 <- res$d_ss[in12]; res$d_ss7 <- res$d_ss[in7]; res$d_sc12 <- res$d_sc[in12]; res$d_sc7 <- res$d_sc[in7]
+# RQ2: complementarity with cognitive skills (R/run_compl_cog.R); decile results divided by 10, as above.
+# Coefficient-stability bounds: R/run_oster.R.
+rq2_dir <- file.path(paper, "results_rq2check")
+dec_scale <- function(x) lapply(x, function(d) { d$estimate <- d$estimate / 10; d$se <- d$se / 10; d })
+res$cc <- readRDS(file.path(rq2_dir, "compl_cog.rds")); res$d_cc <- dec_scale(readRDS(file.path(rq2_dir, "compl_cog_decile.rds")))
+oster <- utils::read.csv(file.path(paper, "results_oster", "oster_summary.csv"))
+os <- function(tr, col, k = 1.3, spec = "total") oster[oster$spec == spec & oster$trait == tr & oster$rmax_mult == k, col]
+# Field of study added to the full wage equation (R/run_field.R). Decile results: wage terms divided by 10.
+fld <- readRDS(file.path(paper, "results_field", "field.rds")); res$fld <- fld$res
+res$d_fld <- dec10(readRDS(file.path(paper, "results_field", "field_decile.rds"))$res, "direct|via_field|contrib|^pay")
+countries <- names(res$seq)
+K <- length(countries)
+A_countries <- names(res$A)
+countries_d <- names(res$d_seq)
+K_d <- length(countries_d)
+added_d <- setdiff(countries_d, countries)
+N_d <- sum(utils::read.csv(file.path(paper, "results_decile", "countries.csv"))$n)
+# Bridge between the outcomes: mediation estimates in the twelve countries with both.
+bridge <- local({
+  a <- unlist(lapply(countries, function(cc) res$ch[[cc]]$estimate))
+  b <- unlist(lapply(countries, function(cc) res$d_ch[[cc]]$estimate[match(res$ch[[cc]]$term, res$d_ch[[cc]]$term)]))
+  c(r = cor(a, b), slope = sum(a * b) / sum(a^2)) })
+trait_names <- names(trait_label)
+
+# Summary rows (twelve countries, Mean, Median) for one term, memoised.
+.memo <- new.env()
+S <- function(r, term) {
+  key <- paste(r, term)
+  if (is.null(.memo[[key]])) .memo[[key]] <- country_and_summary(res[[r]], term)
+  .memo[[key]]
+}
+row_of <- function(r, term, stat = "Mean") { x <- S(r, term); x[x$country == stat, ] }
+# Numbers for display, with a true minus sign (U+2212).
+f <- function(x, d = 1) { x <- round(x, d); x[x == 0] <- 0
+  sub("^-", "−", formatC(x, format = "f", digits = d)) }
+# v(): estimate; vc(): estimate [95% CI] -- x100 by default.
+# Negative scale reverses the sign (e.g. to describe a gap that widens).
+v  <- function(r, term, stat = "Mean", d = 1, scale = 100) f(scale * row_of(r, term, stat)$estimate, d)
+vc <- function(r, term, stat = "Mean", d = 1, scale = 100) {
+  x <- row_of(r, term, stat)
+  b <- sort(scale * c(x$lo, x$hi))
+  paste0(f(scale * x$estimate, d), " [", f(b[1], d), ", ", f(b[2], d), "]")
+}
+# Table cells: estimate with stars over (SE); median over [95% interval].
+est_star <- function(x, d = 2, scale = 100) paste0(f(scale * x$estimate, d), sig(x$p))
+se_par   <- function(x, d = 2, scale = 100) paste0("(", f(scale * x$se, d), ")")
+ci_br    <- function(x, d = 2, scale = 100) {
+  b <- sort(scale * c(x$lo, x$hi)); paste0("[", f(b[1], d), ", ", f(b[2], d), "]") }
+npos <- function(r, term) row_of(r, term)$n_pos
+nneg <- function(r, term) row_of(r, term)$n_neg
+i2 <- function(r, term) round(100 * row_of(r, term)$I2)
+words <- c("none", "one", "two", "three", "four", "five", "six", "seven", "eight",
+           "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen",
+           "seventeen", "eighteen", "nineteen")
+w <- function(n) format(n)   # JOB version: numbers as digits
+country_name <- function(cc) unname(country_label[cc])
+listc <- function(x) if (length(x) < 2) x else if (length(x) == 2) paste(x, collapse = " and ") else
+  paste0(paste(x[-length(x)], collapse = ", "), ", and ", x[length(x)])   # serial comma
+which_c <- function(r, term, side = c("pos", "neg")) {
+  side <- match.arg(side); x <- S(r, term); x <- x[!x$country %in% c("Mean", "Median"), ]
+  country_name(x$country[if (side == "pos") x$lo > 0 else x$hi < 0])
+}
+share <- function(num, den, r = "ch") round(100 * row_of(r, num)$estimate / row_of(r, den)$estimate)
+pp <- "percentile points"
+# vcp(): estimate with the % sign before the interval, e.g. "3.9% [3.2, 4.6]".
+vcp <- function(...) sub("^(\\S+) ", "\\1% ", vc(...))
+stars_note <- "\\* p < 0.10, \\*\\* p < 0.05, \\*\\*\\* p < 0.01."
+
+N_total <- sum(descr$n)
+fmtN <- function(n) format(n, big.mark = ",")
+
+fig <- function(p, name, width = 6.5, height = 4) {
+  save_figure(p, name, fig_dir, width, height)
+  knitr::include_graphics(file.path(fig_dir, paste0(name, if (latex) ".pdf" else ".png")), dpi = if (latex) NA else if (knitr::pandoc_to("docx")) 300 else 110)
+}
+```
+
+# Appendix {.unnumbered}
+
+*Where do the returns to non-cognitive skills arise? Channels and complementarity with cognitive skills in high-income countries*
+
+This appendix accompanies the study. Section A reports the sample construction (Table A1). Section B reports the total, indirect and direct effects for every country, for log hourly wages in the 12 main countries and for the earnings decile in the 19 countries of the decile sample (Tables A2–A5). Section C reports the skill × job-demand interactions under 3 demand measures and the sensitivity of the mediation estimates to the occupation and sector block (Tables A6 and A7). Section D reports the robustness checks (Figure A1) and the indirect effect through industry split by industry (Figure A2). Section E reports the indirect effect through industry by sector, without the education industry and with 2-digit occupations (Table A8), the direct effects by sector (Table A9), the tests of homogeneity across countries (Table A10), the sizes of the groups compared (Table A11), and the education term of each country against the wage differential of its education industry (Figure A3). Section F compares the mediation estimates with stepwise estimates (Table A12). Section G reports the sensitivity to unobserved confounding: coefficient-stability bounds for the total effects (Table A13) and the sensitivity of the indirect effects to confounding of the mediators (Figure A4). Section H reports the complementarity results by measure of cognitive skills (Table A14), the comparison of workers above and below the medians (Table A15) and the match premium for job demands (Table A16). Section I reports the sorting of workers into tasks (Table A17). Section J reports the direct effects with the field of study added to the wage equation (Table A18). Significance marks (\* p < 0.10, \*\* p < 0.05, \*\*\* p < 0.01) and all definitions follow the study.
+
+**Interpretation of units.** Wage-return estimates are reported as approximate percentage wage differences, calculated as 100 times the log-wage coefficient. Differences between these returns and changes in the wage premium are expressed in percentage points. The same scaling is used for standard errors, confidence intervals and mediation components, preserving the additive decomposition. These are first-order approximations, which are less accurate for larger coefficients; no exponential transformation is applied. Earnings-decile estimates remain in percentile points of the national earnings distribution.
+
+# A. Sample construction
+
+```{r}
+#| label: parts
+parts_all <- c(total = "Total effect", education = "Education", cognitive = "Cognitive skills",
+               experience = "Experience and tenure", job_sorting = "Occupation and sector",
+               industry = "Industry", tasks = "Tasks", direct = "Direct effect")
+```
+
+```{r}
+#| label: tbl-s01
+#| tbl-cap: "Sample construction"
+stages <- c(all = "Records in the 12 public-use files",
+            age = "Aged 25–54",
+            employee = "Currently employed as an employee",
+            wage = "Positive hourly earnings and survey weight",
+            skills = "Valid gender, education, personality scores, and plausible values",
+            tasks = "Complete responses to the 9 task items",
+            job = "Valid occupation group, workplace sector, and establishment size",
+            final = "After the wage-quality rules (analysis sample)")
+notes_flow <- "*Notes:* Each row applies one further condition to the row above. Wage-quality rules: the weighted bottom and top 1% of hourly earnings and values below 1/20 or above 20 times the weighted country median are dropped. Unweighted counts."
+ltable(data.frame(unname(stages), fmtN(colSums(flow[, names(stages)])),
+                  fmtN(sapply(names(stages), function(s) min(flow[[s]]))),
+                  fmtN(sapply(names(stages), function(s) max(flow[[s]])))),
+       header = c("Stage", "Total", "Smallest\ncountry", "Largest\ncountry"), align = "lrrr",
+       space_before = length(stages), notes = notes_flow)
+```
+
+`r table_notes(notes_flow)`
+
+```{=latex}
+\FloatBarrier
+```
+
+# B. Country-level estimates
+
+```{r}
+#| label: tbl-s07
+#| tbl-cap: "Country-specific mediation estimates: total effect and direct effect of each non-cognitive skill (%, 95% intervals)"
+spec_cols <- c(M0 = "A. Total effect", M4 = "B. Direct effect (net of all 6 blocks)")
+ord_rows <- c(countries[order(country_name(countries))], "Mean")
+ret_rows <- do.call(rbind, lapply(names(spec_cols), function(m) {
+  x <- country_and_summary(res$seq, paste0(trait_names, "|", m))
+  t(sapply(ord_rows, function(cc) c(if (cc %in% countries) country_name(cc) else cc,
+    sapply(trait_names, function(tr) { y <- x[x$country == cc & x$term == paste0(tr, "|", m), ]
+      paste0(f(100 * y$estimate), " ", ci_br(y, 1)) })))) }))
+notes_ar <- paste("*Notes:* Total effect (regression with the baseline controls and the 5 non-cognitive skills) and",
+  "direct effect (net of education, cognitive skills, experience and tenure, occupation and sector, industry, and tasks) per SD of each",
+  "skill, from mediate (Tingley et al. 2014) with the mean of the 10 plausible values of literacy; 95%",
+  "quasi-Bayesian intervals.")
+ltable(ret_rows, header = c("", trait_label), align = "lccccc", long = TRUE,
+       panels = setNames(c(1, 14), spec_cols),
+       space_before = 13, tabcolsep = 4, notes = notes_ar)
+```
+
+```{r}
+#| label: tbl-s08
+#| tbl-cap: "Mediation estimates by country: total effect, indirect effects through each block, and direct effect (%, standard errors in parentheses)"
+ord13 <- c(countries[order(country_name(countries))], "Mean")
+dec_rows <- do.call(rbind, lapply(trait_names, function(tr) {
+  x <- country_and_summary(res$ch, paste0("mean|", tr, "|", names(parts_all)))
+  t(sapply(ord13, function(cc) c(if (cc %in% countries) country_name(cc) else cc,
+    sapply(names(parts_all), function(pt) { y <- x[x$country == cc & x$term == paste0("mean|", tr, "|", pt), ]
+      paste0(f(100 * y$estimate, 2), " ", se_par(y)) })))) }))
+notes_ac <- paste("*Notes:* Average indirect effect through each block of mediators and average direct effect from",
+  "mediate (Tingley et al. 2014), mean of the 10 plausible values of literacy; they add up to the total",
+  "effect. Standard errors are the standard deviation of the quasi-Bayesian draws; the mean row averages the 12 countries.")
+ltable(dec_rows, header = c("", "Total\neffect", "Education", "Cognitive\nskills",
+                            "Experience\nand tenure", "Occupation\nand sector", "Industry", "Tasks", "Direct\neffect"),
+       align = "lcccccccc", long = TRUE,
+       groups = list(list(list(label = "Indirect effect through", from = 3, to = 8))),
+       panels = setNames(seq(1, by = 13, length.out = 5), trait_label),
+       space_before = seq(13, by = 13, length.out = 5), tabcolsep = 2, notes = notes_ac)
+```
+
+```{r}
+#| label: tbl-s09
+#| tbl-cap: "Country-specific mediation estimates, earnings decile: total effect and direct effect of each non-cognitive skill (19 countries; percentile points, 95% intervals)"
+spec_cols <- c(M0 = "A. Total effect", M4 = "B. Direct effect (net of all 6 blocks)")
+ord_rows <- c(countries_d[order(country_name(countries_d))], "Mean")
+dret_rows <- do.call(rbind, lapply(names(spec_cols), function(m) {
+  x <- country_and_summary(res$d_seq, paste0(trait_names, "|", m))
+  t(sapply(ord_rows, function(cc) c(if (cc %in% countries_d) country_name(cc) else cc,
+    sapply(trait_names, function(tr) { y <- x[x$country == cc & x$term == paste0(tr, "|", m), ]
+      paste0(f(100 * y$estimate), " ", ci_br(y, 1)) })))) }))
+notes_dr <- paste("*Notes:* Total effect (regression with the baseline controls and the 5 non-cognitive skills) and",
+  "direct effect (net of education, cognitive skills, experience and tenure, occupation and sector, industry, and tasks) per SD of each",
+  "skill, from mediate (Tingley et al. 2014) with the mean of the 10 plausible values of literacy; 95%",
+  "quasi-Bayesian intervals. Outcome: earnings decile × 10.")
+ltable(dret_rows, header = c("", trait_label), align = "lccccc", long = TRUE,
+       panels = setNames(c(1, 21), spec_cols),
+       space_before = 20, tabcolsep = 4, notes = notes_dr)
+```
+
+```{r}
+#| label: tbl-s10
+#| tbl-cap: "Mediation estimates by country, earnings decile: total effect, indirect effects through each block, and direct effect (19 countries; percentile points, standard errors in parentheses)"
+ord13 <- c(countries_d[order(country_name(countries_d))], "Mean")
+ddec_rows <- do.call(rbind, lapply(trait_names, function(tr) {
+  x <- country_and_summary(res$d_ch, paste0("mean|", tr, "|", names(parts_all)))
+  t(sapply(ord13, function(cc) c(if (cc %in% countries_d) country_name(cc) else cc,
+    sapply(names(parts_all), function(pt) { y <- x[x$country == cc & x$term == paste0("mean|", tr, "|", pt), ]
+      paste0(f(100 * y$estimate, 2), " ", se_par(y)) })))) }))
+notes_dc <- paste("*Notes:* Average indirect effect through each block of mediators and average direct effect from",
+  "mediate (Tingley et al. 2014), mean of the 10 plausible values of literacy; they add up to the total",
+  "effect. Standard errors are the standard deviation of the quasi-Bayesian draws; the mean row averages the 19 countries. Outcome: earnings decile × 10.")
+ltable(ddec_rows, header = c("", "Total\neffect", "Education", "Cognitive\nskills",
+                            "Experience\nand tenure", "Occupation\nand sector", "Industry", "Tasks", "Direct\neffect"),
+       align = "lcccccccc", long = TRUE,
+       groups = list(list(list(label = "Indirect effect through", from = 3, to = 8))),
+       panels = setNames(seq(1, by = 20, length.out = 5), trait_label),
+       space_before = seq(20, by = 20, length.out = 5), tabcolsep = 2, notes = notes_dc)
+```
+
+```{=latex}
+\FloatBarrier
+```
+
+# C. Job-demand interactions and the occupation block
+
+```{r}
+#| label: tbl-s05
+#| tbl-cap: "Wage-regression interactions between matched skills and job demands under 3 demand measures (%)"
+pairs <- paste(trait_names, c("influence", "organisation", "learning", "pressure", "cooperation"), sep = ":")
+pr_rows <- c(pairs, "matched_mean", "mismatched_mean", "match_premium")
+pr_lab <- c(paste(trait_label, "×", tolower(matched_task_label[trait_names])),
+            "Mean of matched interactions", "Mean of mismatched interactions", "Match premium")
+pr_grid <- function(fun) cbind(pr_lab, sapply(c("A", "C", "B", "A0", "B0"), function(r)
+  sapply(pr_rows, function(t) fun(row_of(r, t)))))
+notes_pairs <- paste("*Notes:* Interaction between each non-cognitive skill and the demand for its matched task,",
+  "mean of countries with standard errors in parentheses. A: job-cell demand (other respondents) in two-digit",
+  "occupation cells with two-digit occupation fixed effects (7 countries). C: job-cell demand",
+  "in broad job cells. B: the respondent's own report. Job controls: experience and tenure, occupation group, sector,",
+  "establishment size, and industry (two-digit occupations for A). The match premium is the mean of the 5",
+  "matched interactions minus the mean of the 20 mismatched ones. Job cells need at least 15",
+  "respondents; broad job cells fall back from occupation × sector × establishment size to occupation × sector and then to occupation.",
+  stars_note)
+ltable(pr_grid(est_star), sub = pr_grid(se_par),
+       header = c("", "Job cell,\ntwo-digit (A)", "Broad job\ncell (C)", "Own\nreport (B)",
+                  "Job cell,\ntwo-digit (A)", "Own\nreport (B)"),
+       align = "lccccc", space_before = 6,
+       groups = list(list(list(label = "With job controls", from = 2, to = 4),
+                          list(label = "Without job controls", from = 5, to = 6))),
+       notes = notes_pairs)
+```
+
+`r table_notes(notes_pairs)`
+
+```{r}
+#| label: tbl-s06
+#| tbl-cap: "Mediation estimates under alternative occupation and sector blocks (%)"
+sens_specs <- c("ch", "sup", "broadA", "occ2")
+sens_grid <- function(fun, part) do.call(rbind, lapply(trait_names, function(tr)
+  c(trait_label[[tr]], sapply(sens_specs, function(r) {
+    x <- country_and_summary(res[[r]], paste0("mean|", tr, "|", part)); fun(x[x$country == "Mean", ]) }))))
+notes_sens <- paste("*Notes:* Indirect effect through the occupation and sector block and direct effect from mediate, with all 6 blocks in the model;",
+  "mean of countries with quasi-Bayesian standard errors in parentheses. Main: occupation and sector block with 4 occupation groups, sector, and",
+  "establishment size (12 countries). With supervision: adds an indicator for supervising",
+  "other employees to the block. The 7 countries are Chile, Czechia, France, Italy, Latvia, Poland,",
+  "and Spain, with the 4 occupation groups or with two-digit ISCO-08 occupations in the block.")
+ltable(rbind(sens_grid(function(x) f(100 * x$estimate, 2), "job_sorting"),
+             sens_grid(function(x) f(100 * x$estimate, 2), "direct")),
+       sub = rbind(sens_grid(se_par, "job_sorting"), sens_grid(se_par, "direct")),
+       header = c("", "Main", "With\nsupervision", "Occupation\ngroups", "Two-digit\noccupations"),
+       align = "lcccc",
+       groups = list(list(list(label = "12 countries", from = 2, to = 3),
+                          list(label = "7 countries", from = 4, to = 5))),
+       panels = c("A. Indirect effect through occupation and sector" = 1, "B. Direct effect" = 6),
+       notes = notes_sens)
+```
+
+`r table_notes(notes_sens)`
+
+```{=latex}
+\FloatBarrier
+```
+
+# D. Robustness
+
+```{r}
+#| label: sens-data
+oriv <- lapply(R("rob_oriv"), function(r) transform(r, term = paste0("mean|", term)))
+B_c <- names(oriv)
+checks <- list(
+  "Main estimate" = res$m1,
+  "Numeracy instead of literacy" = R("rob_numeracy"),
+  "Literacy and numeracy" = R("rob_both"),
+  "Untrimmed earnings" = R("rob_untrimmed"),
+  "Earnings without bonuses" = R("rob_nobonus"),
+  "Without Poland" = res$m1[setdiff(countries, "POL")],
+  "Six-item countries, uncorrected" = res$m1[B_c],
+  "Six-item countries, split-half IV" = oriv)
+rob_m <- function(lab, tr) { x <- country_and_summary(checks[[lab]], paste0("mean|", tr)); x[x$country == "Mean", ] }
+rv_ <- function(lab, tr) f(100 * rob_m(lab, tr)$estimate)
+loo <- sapply(countries, function(cc) { p <- country_and_summary(res$m1[setdiff(countries, cc)], paste0("mean|", trait_names))
+  p <- p[p$country == "Mean", ]; 100 * p$estimate[match(paste0("mean|", trait_names), p$term)] })
+main_m1 <- sapply(trait_names, function(tr) 100 * rob_m("Main estimate", tr)$estimate)
+loo_dev <- max(abs(loo - main_m1))
+re <- pool_terms(res$m1); re <- re[match(paste0("mean|", trait_names), re$term), ]
+re_dev <- max(abs(100 * re$pooled - main_m1))
+bench_w <- row_of("rv1", "bench_wage")$estimate
+bench_t <- max(sapply(trait_names, function(tr) row_of("rv1", paste0("bench_trait|", tr))$estimate))
+rv_min <- min(sapply(trait_names, function(tr) row_of("rv1", paste0("rv|", tr))$estimate))
+rv_max <- max(sapply(trait_names, function(tr) row_of("rv1", paste0("rv|", tr))$estimate))
+sup_ <- function(tr, pt) f(100 * row_of("sup", paste0("mean|", tr, "|", pt))$estimate, 2)
+occ_ <- function(r, tr, pt) { x <- country_and_summary(res[[r]], paste0("mean|", tr, "|", pt)); f(100 * x$estimate[x$country == "Mean"], 2) }
+occ_num <- function(r, tr, pt) { x <- country_and_summary(res[[r]], paste0("mean|", tr, "|", pt)); 100 * x$estimate[x$country == "Mean"] }
+occ_rem_dev <- max(sapply(trait_names, function(tr) abs(occ_num("occ2", tr, "direct") - occ_num("broadA", tr, "direct"))))
+```
+
+The returns net of education and cognitive skills change little under alternative specifications: numeracy instead of literacy, literacy and numeracy together, untrimmed earnings, earnings without bonuses, and the sample without Poland (@fig-s2). No single country moves a mean return by more than `r f(loo_dev, 1)`%, and a random-effects pooling of the 12 countries differs from the simple mean by at most `r f(re_dev, 1)`%. Measurement error in the 3-item scores works in the other direction: in the 7 countries with 6-item scales, a split-half instrumental-variable correction [@gillen2019] raises the extraversion return from `r rv_("Six-item countries, uncorrected", "EXTR")` to `r rv_("Six-item countries, split-half IV", "EXTR")`%.
+
+```{r}
+#| label: fig-s2
+#| fig-cap: "Adjusted wage-regression estimates (net of education and cognitive skills) under alternative specifications and samples. Mean of countries with 95% intervals (%); the dashed line marks the main estimate. The last 2 rows use the 7 countries with 6-item scales; the split-half instrumental-variable estimate corrects for measurement error in the 3-item scores. The second 3-item half is reconstructed from the published 3-item and 6-item scores under the assumption of parallel items, so this check is approximate."
+fig(fig_robustness_checks(checks, unit = "%"), "fig8_robustness", 6.5, 3.3)
+```
+
+```{r}
+#| label: fig-s4
+#| fig-cap: "Indirect effect through industry, split by industry. For each ISIC Rev. 4 section, the contribution is the effect of the skill on the probability of working in that industry times the industry's wage differential, which is shown in parentheses relative to the average job of workers with comparable education, cognitive skills, experience and tenure, occupation, sector and tasks. Mean of 12 countries with 95% intervals from the replicate weights and plausible values (%). Industries are ordered by their wage differential. Diamond: the indirect effect through industry from mediate, estimated separately; the industry terms add up to it up to the averaging of plausible values and the omitted not-reported category."
+fig(fig_industry_split(res$ind, res$ch), "fig10_industry_split", 6.8, 5.6)
+```
+
+```{=latex}
+\FloatBarrier
+```
+
+# E. Industry, sector and country
+
+```{r}
+#| label: sector-data
+grp_grid <- function(rows, fun, pre, part) do.call(rbind, lapply(rows, function(r)
+  c(r[1], sapply(trait_names, function(tr) fun(row_of(paste0(pre, r[2]), paste0(r[3], "|", tr, "|", part)))))))
+k_occ <- length(res$e_occ2); k_occ_d <- length(res$d_e_occ2)
+rng <- function(x) paste(format(min(x), big.mark = ","), "to", format(max(x), big.mark = ","))
+```
+
+Table A8 reports the indirect effect through industry in groups of employees, and Table A9 the direct effects by sector. Table A10 reports the homogeneity test of @cochran1954 for the wage differential of each industry and for the effect of each skill on working in it, with the education industry shown separately. Table A11 gives the number of employees in each group by country. Figure A4 compares, country by country, the education term with the wage differential.
+
+```{r}
+#| label: tbl-s11
+#| tbl-cap: "Indirect effect of each non-cognitive skill through industry: without the education industry, by sector, and with 2-digit occupations"
+ie_rows <- list(c("All employees", "e_all", "all"), c("Without the education industry", "e_noedu", "all"),
+  c("Public employees", "e_sec", "public"), c("Private employees", "e_sec", "private"), c("Public minus private", "e_sec", "diff"),
+  c("Occupation groups", "e_occ", "all"), c("2-digit occupations", "e_occ2", "all"),
+  c("2-digit occupations, without teaching professionals", "e_noteach", "all"))
+notes_ie <- paste("*Notes:* Indirect effect through the industry block from the linear mediator and outcome equations of the study,",
+  "estimated in each group of employees with all 6 blocks in the model; mean of countries, with standard errors from the replicate weights and the 10 plausible",
+  "values in parentheses.", stars_note, "The estimates for all employees differ slightly from Table 2, which uses the mean of the plausible values.",
+  "The education industry is ISIC Rev. 4 section P. Public minus private is the indirect effect among public employees minus that among private employees, and its stars test whether this difference is zero;",
+  "a negative difference means that sorting across industries lowers the return to the skill more in public than in private employment. The non-profit sector is left out; public employees per country:",
+  rng(gsize$public), "(log wages) and", rng(gsize_d$public), "(earnings decile). The last 3 rows cover the", k_occ, "countries of the log-wage sample and the", k_occ_d,
+  "countries of the decile sample that release 2-digit ISCO-08 codes, with the 4 occupation groups or the 2-digit occupations in the occupation and sector block;",
+  "teaching professionals are sub-major group 23.")
+ltable(rbind(grp_grid(ie_rows, est_star, "", "industry"), grp_grid(ie_rows, est_star, "d_", "industry")),
+       sub = rbind(grp_grid(ie_rows, se_par, "", "industry"), grp_grid(ie_rows, se_par, "d_", "industry")),
+       header = c("", "Extraversion", "Conscien-\ntiousness", "Open-\nmindedness", "Emotional\nstability", "Agreeable-\nness"), align = "lccccc",
+       panels = setNames(c(1, length(ie_rows) + 1), c(sprintf("A. Log hourly wages, %d countries (%%)", K), sprintf("B. Earnings decile, %d countries (percentile points)", K_d))),
+       tabcolsep = 4, notes = notes_ie)
+```
+
+`r table_notes(notes_ie)`
+
+```{=latex}
+\FloatBarrier
+```
+
+```{r}
+#| label: tbl-s12
+#| tbl-cap: "Direct effect of each non-cognitive skill by sector of employment"
+de_rows <- list(c("Public employees", "e_sec", "public"), c("Private employees", "e_sec", "private"), c("Public minus private", "e_sec", "diff"))
+notes_de <- paste("*Notes:* Direct effect (net of education, cognitive skills, experience and tenure, occupation and sector, industry, and tasks) from the outcome",
+  "equation of the study estimated separately for public and private employees; mean of countries, with standard errors from the replicate weights and the 10",
+  "plausible values in parentheses.", stars_note, "Public minus private is the direct effect among public employees minus the direct effect among private employees, and its stars test whether this difference is zero.",
+  "A positive difference means that the skill is rewarded more (or penalized less) in public than in private employment; a negative difference means that it is rewarded less (or penalized more).",
+  "The non-profit sector is left out. Public employees per country:", rng(gsize$public), "(log wages) and",
+  rng(gsize_d$public), "(earnings decile).")
+ltable(rbind(grp_grid(de_rows, est_star, "", "direct"), grp_grid(de_rows, est_star, "d_", "direct")),
+       sub = rbind(grp_grid(de_rows, se_par, "", "direct"), grp_grid(de_rows, se_par, "d_", "direct")),
+       header = c("", "Extraversion", "Conscien-\ntiousness", "Open-\nmindedness", "Emotional\nstability", "Agreeable-\nness"), align = "lccccc",
+       panels = setNames(c(1, length(de_rows) + 1), c(sprintf("A. Log hourly wages, %d countries (%%)", K), sprintf("B. Earnings decile, %d countries (percentile points)", K_d))),
+       tabcolsep = 4, notes = notes_de)
+```
+
+`r table_notes(notes_de)`
+
+```{=latex}
+\FloatBarrier
+```
+
+```{r}
+#| label: tbl-s13
+#| tbl-cap: "Homogeneity across countries of industry wage differentials and of the sorting of non-cognitive skills into industries"
+of <- function(a, n, unit = "industries") paste(a, "of", n, unit)
+q_cell <- function(h, term) { q <- h[h$term == term, ]
+  paste0("Q = ", formatC(q$Q, format = "f", digits = 1), ", p ", if (q$p < 0.001) "< 0.001" else paste("=", formatC(q$p, format = "f", digits = 3))) }
+sp_val <- function(smp, tr, col) { x <- sorting_pay[sorting_pay$sample == smp & sorting_pay$skill == tr, col]
+  if (col == "spearman") f(x, 2) else formatC(x, format = "f", digits = 2) }
+q_edu <- list(c("Wage differential of the education industry", "premium|P"),
+  c("Education term: open-mindedness", "OPEM|P|contrib"), c("Education term: agreeableness", "AGRE|P|contrib"),
+  c("Sorting into education: open-mindedness", "OPEM|P|sorting"), c("Sorting into education: agreeableness", "AGRE|P|sorting"))
+q_body <- rbind(
+  c("Industry wage differential", of(hc$premium, length(hc$industries)), of(hc_d$premium, length(hc_d$industries))),
+  do.call(rbind, lapply(trait_names, function(tr) c(paste("Sorting into the industry:", tolower(trait_label[[tr]])),
+    of(hc$sorting[[tr]], length(hc$industries)), of(hc_d$sorting[[tr]], length(hc_d$industries))))),
+  c("Sorting into the industry: all 5 skills", of(sum(hc$sorting), 5 * length(hc$industries), "pairs"), of(sum(hc_d$sorting), 5 * length(hc_d$industries), "pairs")),
+  do.call(rbind, lapply(q_edu, function(r) c(r[1], q_cell(hom_edu, r[2]), q_cell(hom_edu_d, r[2])))),
+  do.call(rbind, lapply(c("OPEM", "AGRE"), function(tr) rbind(
+    c(paste0(trait_label[[tr]], ": rank correlation"), sp_val("log", tr, "spearman"), sp_val("decile", tr, "spearman")),
+    c(paste0(trait_label[[tr]], ": p-value of the rank correlation"), sp_val("log", tr, "spearman_p"), sp_val("decile", tr, "spearman_p")),
+    c(paste0(trait_label[[tr]], ": p-value of the weighted slope"), sp_val("log", tr, "slope_p"), sp_val("decile", tr, "slope_p"))))))
+notes_q <- paste("*Notes:* Q statistic of Cochran (1954) for the equality of a quantity across countries, from the country estimates and their standard errors",
+  "(replicate weights and the 10 plausible values); under equality, Q follows a chi-square distribution with the number of countries minus 1 degrees of freedom",
+  paste0("(", hom_edu$df[1], " and ", hom_edu_d$df[1], ")."),
+  "Columns are the 2 samples. Panel A: of the industries tested in a sample (ISIC Rev. 4 sections with at least 2% of employment on average and an estimate in every country),",
+  "the number in which equality across the countries of that sample is rejected at the 5% level; the last row counts skill–industry pairs. The counts are descriptive and are not adjusted for the number of tests.",
+  "The wage differential of an industry is measured against the average job of workers with comparable education, cognitive skills,",
+  "experience and tenure, occupation, sector and tasks; sorting is the effect of the skill on the probability of working in the industry.",
+  "The education term is the sorting into the education industry (section P) times its wage differential.",
+  "Panel C: Spearman rank correlation, across countries, between the effect of the skill on working in education and the wage differential of the education industry,",
+  "and the p-value of the slope of a weighted regression of the former on the latter (weights: inverse squared standard error of the sorting estimate).",
+  "A negative correlation means stronger sorting into education where it pays less; a positive slope would mean that workers sort away from education where it pays less.")
+ltable(q_body, header = c("", sprintf("Log hourly wages,\n%d countries", K), sprintf("Earnings decile,\n%d countries", K_d)), align = "lcc",
+       panels = setNames(c(1, 8, 13), c("A. Number of industries in which equality across countries is rejected", "B. Education industry: test statistics",
+                                        "C. Sorting into education against the education wage differential, across countries")),
+       tabcolsep = 6, notes = notes_q)
+```
+
+`r table_notes(notes_q)`
+
+```{=latex}
+\FloatBarrier
+```
+
+```{r}
+#| label: tbl-s14
+#| tbl-cap: "Employees by sector, in the education industry and in teaching occupations, by country (unweighted)"
+gs_all <- sort(setNames(nm = union(gsize$country, gsize_d$country)))
+gs_all <- gs_all[order(country_name(gs_all))]
+gs_cells <- function(g, cc) { r <- g[g$country == cc, ]
+  if (!nrow(r)) return(rep("–", 4))
+  c(format(c(r$public, r$private, r$education), big.mark = ","), if (r$teachers > 0) format(r$teachers, big.mark = ",") else "–") }
+notes_gs <- paste("*Notes:* Unweighted numbers of respondents in the analysis samples. Public and private: sector of the workplace (the non-profit sector is not shown).",
+  "Education industry: ISIC Rev. 4 section P. Teaching professionals: ISCO-08 sub-major group 23, in the countries that release 2-digit occupation codes.",
+  "A dash marks a country outside the log-wage sample or without 2-digit codes.")
+ltable(do.call(rbind, lapply(gs_all, function(cc) c(country_name(cc), gs_cells(gsize, cc), gs_cells(gsize_d, cc)))),
+       header = c("Country", rep(c("Public", "Private", "Education\nindustry", "Teaching\nprofessionals"), 2)), align = "lrrrrrrrr",
+       groups = list(list(list(label = "Log hourly wages", from = 2, to = 5), list(label = "Earnings decile", from = 6, to = 9))),
+       tabcolsep = 4, notes = notes_gs)
+```
+
+`r table_notes(notes_gs)`
+
+```{=latex}
+\FloatBarrier
+```
+
+```{r}
+#| label: fig-s5
+#| fig-cap: "Education term of the indirect effect through industry and the wage differential of the education industry, by country. Horizontal axis: the wage differential of the education industry (ISIC Rev. 4 section P) against the average job of workers with comparable education, cognitive skills, experience and tenure, occupation, sector and tasks. Vertical axis: the education term, that is, the effect of the skill on the probability of working in education times that wage differential, with 95% intervals from the replicate weights and plausible values. Panels a and b: log hourly wages (%); panels c and d: earnings decile (percentile points). Countries are labeled with their ISO codes."
+fig(fig_education_pay(res$ind, res$d_ind), "fig11_education_pay", 6.5, 5.2)
+```
+
+```{=latex}
+\FloatBarrier
+```
+
+# F. Stepwise estimates and the order of entry
+
+Table A12 reports the shares of the return to each skill that education and literacy absorb when they are added one at a time, in both orders, next to the indirect effect through education with all blocks in one equation.
+
+```{r}
+#| label: tbl-s17
+#| tbl-cap: "Shares of the return to each non-cognitive skill absorbed by education and literacy, by order of entry"
+sq_rows <- list(c("Total effect", "sq", "%s|total"), c("Education, entered first", "sq", "%s|edu_first"),
+  c("Literacy, entered after education", "sq", "%s|lit_after_edu"), c("Literacy, entered first", "sq", "%s|lit_first"),
+  c("Education, entered after literacy", "sq", "%s|edu_after_lit"), c("Education, all 6 blocks in one equation", "e_all", "all|%s|education"))
+sq_grid <- function(fun, pre = "") do.call(rbind, lapply(sq_rows, function(r) c(r[1], sapply(trait_names, function(tr) fun(row_of(paste0(pre, r[2]), sprintf(r[3], tr)))))))
+notes_sq <- paste("*Notes:* Wage equation with the 5 skills and the baseline controls, to which education (6 categories) and the literacy quadratic are added one at a time, on the same respondents.",
+  "Each share is the fall in the coefficient of the skill when the block is added; the stars test whether it is zero. Education entered first includes the occupations, industries and tasks that a degree leads to;",
+  "the last row is the indirect effect through education when all 6 blocks enter one outcome equation, which does not depend on the order of entry.",
+  "Mean of countries per SD of the skill, with standard errors from the replicate weights and the 10 plausible values in parentheses.", stars_note,
+  "Panel A in %; Panel B in percentile points of the national earnings distribution.")
+ltable(rbind(sq_grid(est_star), sq_grid(est_star, "d_")), sub = rbind(sq_grid(se_par), sq_grid(se_par, "d_")),
+       header = c("", "Extraversion", "Conscien-\ntiousness", "Open-\nmindedness", "Emotional\nstability", "Agreeable-\nness"), align = "lccccc",
+       panels = setNames(c(1, length(sq_rows) + 1), c(sprintf("A. Log hourly wages, %d countries", K), sprintf("B. Earnings decile, %d countries", K_d))),
+       tabcolsep = 4, notes = notes_sq)
+```
+
+`r table_notes(notes_sq)`
+
+```{=latex}
+\FloatBarrier
+```
+
+# G. Sensitivity to unobserved confounding
+
+Table A13 reports the coefficient-stability bounds of @oster2019 for the total effects. The short regression contains the 5 skills only, and the long regression adds the baseline controls. δ is the strength of selection on unobservables, relative to selection on the baseline controls, at which the return would be zero. β\* is the return if unobservables were as strongly related to the skill as the controls are (δ = 1). A negative δ arises where the controls move the coefficient away from zero: selection on unobservables proportional to selection on the controls would then raise the return.
+
+```{r}
+#| label: tbl-oster
+#| tbl-cap: "Coefficient stability of the total effects (Oster, 2019)"
+os_grid <- do.call(rbind, lapply(trait_names, function(tr) c(trait_label[[tr]],
+  f(100 * os(tr, "beta_short"), 2), f(100 * os(tr, "beta_long"), 2), f(100 * os(tr, "beta_star"), 2),
+  paste0(os(tr, "n_keep_sign"), " / ", os(tr, "K")), f(os(tr, "pooled_delta"), 1), f(os(tr, "pooled_delta", 2), 1))))
+notes_os <- paste("*Notes:* Weighted least squares with the final survey weight; point estimates. Short regression: log hourly wages on the 5 skills. Long regression: adds age group, gender, nativity and parental education (the wage equation of the total effect).",
+  "Returns are means of the 12 country estimates, in % per SD; they differ slightly from the mediation estimates of the total effect, which average the model draws.",
+  "β\\*: return at δ = 1 with R² bounded at 1.3 times the R² of the long regression. Countries: number in which β\\* keeps the sign of the mean return.",
+  "δ: from the pooled sample of 12 countries, with country indicators, wages demeaned within country and each country weighted equally, for R² bounded at 1.3 and at 2 times the R² of the long regression.")
+ltable(os_grid, header = c("", "Short\nregression", "Long\nregression", "β*", "Countries\nkeeping the sign", "δ\n(1.3 R²)", "δ\n(2 R²)"),
+       align = "lcccccc", tabcolsep = 4, notes = notes_os)
+```
+
+`r table_notes(notes_os)`
+
+```{=latex}
+\FloatBarrier
+```
+
+Figure A4 reports the sensitivity analysis of @imai2010 for the indirect effects. Each cumulative set of blocks is the mediator in its own model, so these effects are not the block components of Table 2. Panel a shows ρ\*, the correlation between the errors of the mediator and wage equations at which the indirect effect is zero. Panel b shows the share of the indirect effect that remains as the assumed correlation rises.
+
+```{r}
+#| label: fig-sens
+#| fig-cap: "Sensitivity of the indirect effects to unobserved confounding of the mediators, from medsens. Panel a: ρ*, the correlation between the errors of the mediator and wage equations at which the indirect effect through the listed blocks is zero (Imai, Keele and Yamamoto, 2010), by country; diamond: mean of countries; dashed lines mark correlations of 0.1, 0.2 and 0.3. Panel b: share of each cumulative indirect effect that remains under an assumed correlation ρ, mean of 12 countries (line) and range across countries (band)."
+fig(fig_channel_sensitivity(res$rho, sens = res$sens), "figA4_channel_sensitivity", 6.5, 5.4)
+```
+
+```{=latex}
+\FloatBarrier
+```
+
+# H. Complementarity with cognitive skills and job demands
+
+Table A14 repeats the interactions of Table 3 with literacy and numeracy as separate measures of cognitive skills, next to the joint index. Table A15 compares workers above and below the national medians of each skill and of the joint index.
+
+```{r}
+#| label: tbl-measures
+#| tbl-cap: "Interactions between each non-cognitive skill and cognitive skills, by measure of cognitive skills"
+m_cols <- list(c("noedu", "lit"), c("edu", "lit"), c("noedu", "num"), c("edu", "num"), c("noedu", "cog"), c("edu", "cog"))
+m_grid <- function(fun, r, lab = TRUE) rbind(
+  do.call(rbind, lapply(trait_names, function(tr) c(if (lab) paste(trait_label[[tr]], "× cognitive skills") else "",
+    sapply(m_cols, function(cl) fun(row_of(r, paste0("int|", cl[1], ":", cl[2], "|", tr))))))),
+  c(if (lab) "Cognitive skills (return per SD)" else "", sapply(m_cols, function(cl) fun(row_of(r, paste0("int|", cl[1], ":", cl[2], "|return_m"))))))
+notes_m <- paste("*Notes:* Weighted least squares in each country; mean of the country estimates, with standard errors from the replicate weights and the 10 plausible values in parentheses.",
+  "Each model includes the 5 skills, the cognitive measure and its square, the 5 interactions and the baseline controls; the second column of each pair adds the 6 education categories.",
+  "Each measure is standardized within country. Joint index: mean of the literacy and numeracy scores.", stars_note,
+  "Panel A in %; Panel B in percentile points of the national earnings distribution.")
+ltable(rbind(m_grid(est_star, "cc"), m_grid(est_star, "d_cc")), sub = rbind(m_grid(se_par, "cc", FALSE), m_grid(se_par, "d_cc", FALSE)),
+       header = c("", "Baseline", "+ Education", "Baseline", "+ Education", "Baseline", "+ Education"), align = "lcccccc",
+       groups = list(list(list(label = "Literacy", from = 2, to = 3), list(label = "Numeracy", from = 4, to = 5),
+                          list(label = "Joint index", from = 6, to = 7))),
+       panels = setNames(c(1, length(trait_names) + 2), c(sprintf("A. Log hourly wages, %d countries", K), sprintf("B. Earnings decile, %d countries", K_d))),
+       tabcolsep = 4, notes = notes_m)
+```
+
+`r table_notes(notes_m)`
+
+```{=latex}
+\FloatBarrier
+```
+
+```{r}
+#| label: tbl-quadrants
+#| tbl-cap: "Wage premiums for workers above the national median of a non-cognitive skill, of cognitive skills, and of both"
+q_cols <- list(c("cc", "hiT"), c("cc", "hiM"), c("cc", "both"), c("d_cc", "hiT"), c("d_cc", "hiM"), c("d_cc", "both"))
+q_grid <- function(fun, lab = TRUE) do.call(rbind, lapply(trait_names, function(tr) c(if (lab) trait_label[[tr]] else "",
+  sapply(q_cols, function(cl) fun(row_of(cl[1], paste0("quad|edu:cog|", tr, "|", cl[2])))))))
+notes_q <- paste("*Notes:* One model per skill and country: wages on an indicator for a score above the weighted national median of the skill, an indicator for a joint index of literacy and numeracy above its median, their interaction, the other 4 skills, the baseline controls and education.",
+  "High skill: premium among workers below the median of cognitive skills. High cognitive skills: premium among workers below the median of the skill. Both: the premium for being above both medians beyond the sum of the 2 separate premiums.",
+  "Mean of the country estimates, with standard errors from the replicate weights and the 10 plausible values in parentheses.", stars_note)
+ltable(q_grid(est_star), sub = q_grid(se_par, FALSE),
+       header = c("", "High\nskill", "High cognitive\nskills", "Both", "High\nskill", "High cognitive\nskills", "Both"), align = "lcccccc",
+       groups = list(list(list(label = sprintf("Log hourly wages, %d countries (%%)", K), from = 2, to = 4),
+                          list(label = sprintf("Earnings decile, %d countries (percentile points)", K_d), from = 5, to = 7))),
+       tabcolsep = 4, notes = notes_q)
+```
+
+`r table_notes(notes_q)`
+
+```{=latex}
+\FloatBarrier
+```
+
+Table A16 asks whether a skill pays more in jobs that demand it. Each skill is interacted with 5 standardized measures of job demands, controlling for the baseline, education, cognitive skills, experience and tenure, occupation and sector, and industry. 5 of the 25 interactions match a skill to the task it is expected to reward: influencing for extraversion, organizing for conscientiousness, learning for open-mindedness, time pressure for emotional stability and cooperation for agreeableness. The match premium is the mean of the matched interactions minus the mean of the other 20. Demand is measured from other respondents in the same job cell, to limit shared reporting style [@nizalova2016], or from the respondent. The interaction between assessed numeracy and numeracy use at work serves as a positive control. Table A6 reports the 5 matched interactions.
+
+```{r}
+#| label: tbl-premium
+#| tbl-cap: "Does the return to a non-cognitive skill depend on job demands? Match premium and positive control"
+specs <- list(
+  c("Positive control: own report", "pc", "own_full"),
+  c("Positive control: job-cell demand", "pc", "cell_full"),
+  c("Match premium (A): job cell, 2-digit occupation", "A", "match_premium"),
+  c("Match premium (C): broad job cell", "C", "match_premium"),
+  c("Match premium (B): own report", "B", "match_premium"),
+  c("(A) without job controls", "A0", "match_premium"),
+  c("(B) without job controls", "B0", "match_premium"))
+cmp <- lapply(specs, function(s) list(m = row_of(s[2], s[3]), d = row_of(paste0("d_", s[2]), s[3])))
+notes_compl <- paste(stars_note, "*Notes:* Positive control: numeracy (per 50 assessment points) × numeracy use (per SD). The match premium is the mean of the 5 matched skill × demand interactions minus the mean of the 20 mismatched ones, with demand measured from other respondents in 2-digit occupation cells (A, 7 countries) or in broad job cells (C), or from the respondent (B); controls are the baseline, education, cognitive skills, experience and tenure, occupation and sector, and industry (2-digit occupation fixed effects for A) unless stated. Countries: number with the 95% interval above / below zero. Earnings decile: the same estimates in the sample of 19 countries (12 for A), in percentile points.")
+ltable(data.frame(sapply(specs, `[`, 1),
+                  sapply(cmp, function(z) est_star(z$m)),
+                  sapply(cmp, function(z) paste0(z$m$n_pos, " / ", z$m$n_neg, " of ", z$m$k)),
+                  sapply(cmp, function(z) est_star(z$d)),
+                  sapply(cmp, function(z) paste0(z$d$n_pos, " / ", z$d$n_neg, " of ", z$d$k))),
+       sub = data.frame("", sapply(cmp, function(z) se_par(z$m)),
+                        "", sapply(cmp, function(z) se_par(z$d)), ""),
+       header = c("", "Mean\n(SE)", "Countries\nabove / below", "Mean\n(SE)", "Countries\nabove / below"),
+       align = "lcccc", tabcolsep = 3,
+       groups = list(list(list(label = "Log hourly wages, 12 countries (%)", from = 2, to = 3),
+                          list(label = "Earnings decile, 19 countries", from = 4, to = 5))),
+       notes = notes_compl)
+```
+
+`r table_notes(notes_compl)`
+
+```{=latex}
+\FloatBarrier
+```
+
+# I. Sorting into tasks
+
+Table A17 reports the association between each skill and its matched task. The task is regressed on the 5 skills, the baseline controls, education and the literacy quadratic. The outcome is the worker's own report or the demand reported by other respondents in the same job cell. A further specification adds the interaction of the skill with years with the current employer. The associations are present among recent hires and do not vary with tenure, which is more consistent with selection into jobs than with a gradual change of personality in the current job [@roberts2005].
+
+```{r}
+#| label: tbl-alloc
+#| tbl-cap: "Do workers with a non-cognitive skill perform its matched task? Association between each skill and its matched task, by measure"
+al_cols <- list(c("own", "|alloc", 100), c("job", "|alloc", 100), c("cell", "|alloc", 100),
+                c("tenure", "|x_tenure", 1000), c("d_own", "|alloc", 100), c("d_cell", "|alloc", 100))
+al_grid <- function(fun) do.call(rbind, lapply(trait_names, function(tr)
+  c(paste(trait_label[[tr]], "→", tolower(matched_task_label[[tr]])),
+    sapply(al_cols, function(cl) fun(row_of(cl[1], paste0(tr, cl[2])), as.numeric(cl[3]))))))
+stopifnot(all(sapply(trait_names, function(tr) row_of("tenure", paste0(tr, "|x_tenure"))$p) > 0.05))   # "do not vary with tenure"
+notes_alloc <- paste(stars_note, "*Notes:* Coefficient on the non-cognitive skill in a regression of the matched task on the 5 non-cognitive skills, the baseline, education, and the literacy quadratic; mean of countries with standard errors in parentheses. Own report: 0–1 index × 100. Job-cell demand: leave-one-out mean among other respondents in the cell, SD × 100. Tenure: interaction of the skill with years with the current employer, per 10 years, 11 countries. 19 countries: the decile sample.")
+ltable(rbind(al_grid(function(x, s) est_star(x, 2, s)), al_grid(function(x, s) paste0(x$n_pos, " / ", x$n_neg))),
+       sub = rbind(al_grid(function(x, s) se_par(x, 2, s)), al_grid(function(x, s) "")),
+       header = c("Non-cognitive skill → matched task", "Own\nreport", "Own report,\njob controls", "Job-cell\ndemand",
+                  "Interaction\nwith tenure", "Own\nreport", "Job-cell\ndemand"),
+       align = "lcccccc", tabcolsep = 3,
+       groups = list(list(list(label = "12 countries", from = 2, to = 5),
+                          list(label = "19 countries", from = 6, to = 7))),
+       panels = c("A. Mean of countries (standard error)" = 1,
+                  "B. Number of countries with the 95% interval above / below zero" = 6),
+       notes = notes_alloc)
+```
+
+`r table_notes(notes_alloc)`
+
+```{=latex}
+\FloatBarrier
+```
+
+# J. Field of study and the direct effects
+
+Table A18 adds the field of study of the highest qualification to the wage equation that contains the 5 skills, the baseline controls and every mediator of the 6 blocks. PIAAC records 16 fields; respondents with no recorded field form a further category, so the sample does not change. Open-minded workers are more likely to have studied humanities and arts (`r v("fld", "OPEM|sort_15", d = 1)` percentage points per SD) and social sciences (`r v("fld", "OPEM|sort_5", d = 1)`), and less likely to have studied business (`r v("fld", "OPEM|sort_1", d = 1)`) and engineering (`r v("fld", "OPEM|sort_9", d = 1)`).
+
+```{r}
+#| label: tbl-field
+#| tbl-cap: "Direct effect of each non-cognitive skill with and without the field of study"
+fl_cols <- list(c("fld", "direct"), c("fld", "direct_f"), c("fld", "via_field"), c("d_fld", "direct"), c("d_fld", "direct_f"), c("d_fld", "via_field"))
+fl_grid <- function(fun, lab = TRUE) do.call(rbind, lapply(trait_names, function(tr) c(if (lab) trait_label[[tr]] else "",
+  sapply(fl_cols, function(cl) fun(row_of(cl[1], paste0(tr, "|", cl[2])))))))
+notes_fl <- paste("*Notes:* Weighted least squares in each country; mean of the country estimates per SD of the skill, with standard errors from the replicate weights and the 10 plausible values in parentheses.",
+  "Direct effect: coefficient on the skill in the wage equation with the 5 skills, the baseline controls and every mediator entered individually; it differs slightly from the mediation estimate of Table 2, which uses an index for each block.",
+  "With field: the same equation with indicators for the field of study of the highest qualification. Through field: the difference between the 2.",
+  sprintf("The decile sample has %d countries, because the field of study is not available for Korea.", length(res$d_fld)), stars_note)
+ltable(fl_grid(est_star), sub = fl_grid(se_par, FALSE),
+       header = c("", "Direct\neffect", "With\nfield", "Through\nfield", "Direct\neffect", "With\nfield", "Through\nfield"), align = "lcccccc",
+       groups = list(list(list(label = sprintf("Log hourly wages, %d countries (%%)", K), from = 2, to = 4),
+                          list(label = sprintf("Earnings decile, %d countries (percentile points)", length(res$d_fld)), from = 5, to = 7))),
+       tabcolsep = 4, notes = notes_fl)
+```
+
+`r table_notes(notes_fl)`
+
+```{=latex}
+\FloatBarrier
+```
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

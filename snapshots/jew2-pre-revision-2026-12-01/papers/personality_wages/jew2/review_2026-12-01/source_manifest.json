@@ -1,0 +1,13 @@
+{
+  "review_date": "2026-12-01",
+  "panel_accepted": true,
+  "selected_subtitle": "Education, job allocation and wage differences across high-income countries",
+  "subtitle_status": "Author-selected for review; source manuscript unchanged",
+  "sources": {
+    "jew2_ncs_wages.qmd": "513bb865a8695ae4026c3a8db625d238b3f536aacfedbba5c135fc99abcf8b06",
+    "jew2_ncs_wages.docx": "ceb2b45f4466b6342071fc61719d6f27a2c6ec3b5a1fbb689093c637c196014c",
+    "jew2_ncs_wages.pdf": "63e3b2e9e581468950fbf0920a725b4a390661abfb2b62a3e333d94e017f62d2",
+    "jew2_appendix.qmd": "ee602d59de63d3e502c41b3573cc654c45206d62de11923486aa53dc99367487",
+    "jew2_appendix.pdf": "d900dedc7343d55f3af17cfb53d5c6a87097e55d829d4f9b3539cde0b47c129c"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "checker": "verify_panel_recommendations/1",
+  "status": "partial",
+  "reports": [
+    {
+      "seat": "R2",
+      "input": "domain_phase2.md",
+      "input_sha256": "8fa18b928c840538f4fc55c379cfb33ce7a859671c2d3d4313577186c7348a50",
+      "blocks": 1,
+      "problems": []
+    },
+    {
+      "seat": "R3",
+      "input": "perspective_phase2.md",
+      "input_sha256": "68f1b15f553a452ae652fd6d21aa4768a6194f062e7a36c66050149e71186bb6",
+      "blocks": 1,
+      "problems": []
+    }
+  ],
+  "items": [
+    {
+      "seat": "R2",
+      "index": 1,
+      "title": "Credentials, Signals, and Screens: Explaining the Relationship Between Schooling and Job Assignment",
+      "authors": [
+        "Bills, D. B."
+      ],
+      "year": 2003,
+      "doi": "10.3102/00346543073004441",
+      "arxiv_id": null,
+      "result": "no_answer",
+      "resolver_outcomes": {
+        "crossref": {
+          "status": "unreachable",
+          "queried_by": null,
+          "response_summary": null
+        },
+        "openalex": {
+          "status": "unreachable",
+          "queried_by": null,
+          "response_summary": null
+        },
+        "semantic_scholar": {
+          "status": "unreachable",
+          "queried_by": null,
+          "response_summary": null
+        },
+        "arxiv": {
+          "status": "skipped",
+          "queried_by": null,
+          "response_summary": null
+        }
+      }
+    },
+    {
+      "seat": "R2",
+      "index": 2,
+      "title": "Do Adults Have the Skills They Need to Thrive in a Changing World? Survey of Adult Skills 2023",
+      "authors": [
+        "OECD"
+      ],
+      "year": 2024,
+      "doi": null,
+      "arxiv_id": null,
+      "result": "no_answer",
+      "resolver_outcomes": {
+        "crossref": {
+          "status": "unreachable",
+          "queried_by": null,
+          "response_summary": null
+        },
+        "openalex": {
+          "status": "unreachable",
+          "queried_by": null,
+          "response_summary": null
+        },
+        "semantic_scholar": {
+          "status": "unreachable",
+          "queried_by": null,
+          "response_summary": null
+        },
+        "arxiv": {
+          "status": "skipped",
+          "queried_by": null,
+          "response_summary": null
+        }
+      }
+    },
+    {
+      "seat": "R3",
+      "index": 1,
+      "title": "Short and extra-short forms of the Big Five Inventory–2: The BFI-2-S and BFI-2-XS",
+      "authors": [
+        "Soto, C. J.",
+        "John, O. P."
+      ],
+      "year": 2017,
+      "doi": "10.1016/j.jrp.2017.02.004",
+      "arxiv_id": null,
+      "result": "no_answer",
+      "resolver_outcomes": {
+        "crossref": {
+          "status": "unreachable",
+          "queried_by": null,
+          "response_summary": null
+        },
+        "openalex": {
+          "status": "unreachable",
+          "queried_by": null,
+          "response_summary": null
+        },
+        "semantic_scholar": {
+          "status": "unreachable",
+          "queried_by": null,
+          "response_summary": null
+        },
+        "arxiv": {
+          "status": "skipped",
+          "queried_by": null,
+          "response_summary": null
+        }
+      }
+    },
+    {
+      "seat": "R3",
+      "index": 2,
+      "title": "Experimenting with Measurement Error: Techniques with Applications to the Caltech Cohort Study",
+      "authors": [
+        "Gillen, B.",
+        "Snowberg, E.",
+        "Yariv, L."
+      ],
+      "year": 2019,
+      "doi": "10.1086/701681",
+      "arxiv_id": null,
+      "result": "no_answer",
+      "resolver_outcomes": {
+        "crossref": {
+          "status": "unreachable",
+          "queried_by": null,
+          "response_summary": null
+        },
+        "openalex": {
+          "status": "unreachable",
+          "queried_by": null,
+          "response_summary": null
+        },
+        "semantic_scholar": {
+          "status": "unreachable",
+          "queried_by": null,
+          "response_summary": null
+        },
+        "arxiv": {
+          "status": "skipped",
+          "queried_by": null,
+          "response_summary": null
+        }
+      }
+    }
+  ],
+  "item_problems": []
+}

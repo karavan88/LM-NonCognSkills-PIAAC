@@ -1,0 +1,76 @@
+{
+  "axes": {
+    "blind_to_peer_outputs": true,
+    "fresh_context": true,
+    "human_distinct": false,
+    "model_family_distinct": "unknown",
+    "provider_distinct": "unknown",
+    "role_separated": true
+  },
+  "contract_id": "reviewer/reviewer_full/v2",
+  "contract_sha256": "d958bc2ade7d9d154954c33fd424766697a8b6ef664854800a3106d804ee7e5c",
+  "correlated_error_disclosure": {
+    "reason": "model_family_unknown",
+    "required": true,
+    "text": "Model-family provenance is incomplete; cross-family separation is unknown, so correlated-error risk cannot be ruled out."
+  },
+  "execution_topology_sha256": "8895570c8806c0bde409128d54e4d4356c4c5c7115a8043ce7bdf44ece19cc58",
+  "fresh_context_scope": "within_panel_attempt_only",
+  "independence_claim": "not_computed_from_personas",
+  "mode": "reviewer_full",
+  "normalized_manifest_sha256": "390f12ced6af93f4aeaa7d1e01d94f8774a3484f4ead66efb44dfe733acc69d1",
+  "panel_id": "jew2-2026-12-01-round1",
+  "schema_version": "review-panel-provenance/1.0",
+  "seats": [
+    {
+      "actor_type": "model",
+      "context_id": "/root/eic",
+      "human_reviewer_id": null,
+      "model_family": null,
+      "peer_outputs_visible": false,
+      "provider": null,
+      "role_id": "eic",
+      "seat_id": "EIC"
+    },
+    {
+      "actor_type": "model",
+      "context_id": "/root/methodology",
+      "human_reviewer_id": null,
+      "model_family": null,
+      "peer_outputs_visible": false,
+      "provider": null,
+      "role_id": "methodology",
+      "seat_id": "R1"
+    },
+    {
+      "actor_type": "model",
+      "context_id": "/root/domain",
+      "human_reviewer_id": null,
+      "model_family": null,
+      "peer_outputs_visible": false,
+      "provider": null,
+      "role_id": "domain",
+      "seat_id": "R2"
+    },
+    {
+      "actor_type": "model",
+      "context_id": "/root/perspective",
+      "human_reviewer_id": null,
+      "model_family": null,
+      "peer_outputs_visible": false,
+      "provider": null,
+      "role_id": "perspective",
+      "seat_id": "R3"
+    },
+    {
+      "actor_type": "model",
+      "context_id": "/root/da",
+      "human_reviewer_id": null,
+      "model_family": null,
+      "peer_outputs_visible": false,
+      "provider": null,
+      "role_id": "da",
+      "seat_id": "DA"
+    }
+  ]
+}
